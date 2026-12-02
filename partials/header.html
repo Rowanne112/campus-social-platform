@@ -1,0 +1,100 @@
+<!-- ==========================================================================
+     公共 Header · 片段（复制到每个页面 <body> 的第一行）
+     --------------------------------------------------------------------------
+     配套样式在 css/theme.css 的「8. 公共 Header」段，请勿在页面里另写 header 样式。
+     页面引入顺序：<link rel="stylesheet" href="css/theme.css"> 放在 <head> 里最前。
+
+     【每个页面只需要改两处】
+       1. 给当前页对应的 .site-nav__link 加 is-active（并同步 aria-current="page"）
+       2. 未登录时把 .header-user 换成 .btn--primary / .btn--ghost 登录注册按钮组
+     ========================================================================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container site-header__inner">
+    <!-- 品牌区：点击回首页 -->
+    <a class="site-brand" href="index.html" aria-label="五 w 匠队 · 校园生活交友平台，返回首页">
+      <span class="site-brand__mark" aria-hidden="true">W</span>
+      <span class="site-brand__text">
+        校园圈
+        <small>Campus Social</small>
+      </span>
+    </a>
+
+    <!-- 主导航 -->
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a class="site-nav__link is-active" href="index.html" aria-current="page">首页</a>
+      <a class="site-nav__link" href="search.html">发现</a>
+      <a class="site-nav__link" href="compose.html">发动态</a>
+      <a class="site-nav__link" href="user.html">我的关注</a>
+      <a class="site-nav__link" href="profile.html">个人主页</a>
+    </nav>
+
+    <!-- 右侧操作区 -->
+    <div class="site-header__actions">
+      <!-- 站内搜索外壳（成员 E 的 search.html 可直接复用，或改成跳转链接） -->
+      <form class="header-search" action="search.html" method="get" role="search">
+        <span aria-hidden="true">🔍</span>
+        <label class="sr-only" for="headerSearchInput">站内搜索</label>
+        <input id="headerSearchInput" type="search" name="q" placeholder="搜动态 / 找人" autocomplete="off" />
+      </form>
+
+      <!-- 已登录：头像 + 昵称（昵称和头像由 JS 按 campus_session 填入） -->
+      <a class="header-user" href="profile.html" title="个人主页">
+        <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar />
+        <span class="header-user__name" data-user-nickname>游客</span>
+      </a>
+
+      <!-- 未登录时改用下面这组按钮（把上面 .header-user 注释掉）:
+      <a class="btn btn--ghost btn--sm" href="login.html">登录</a>
+      <a class="btn btn--primary btn--sm" href="register.html">注册</a>
+      -->
+
+      <!-- 夜间模式开关（成员 E 负责实现，样式变量已就绪） -->
+      <button class="btn-icon" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
+        <span aria-hidden="true">🌙</span>
+      </button>
+    </div>
+
+    <!-- 移动端汉堡按钮 -->
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-label="展开导航菜单" aria-controls="siteNav" aria-expanded="false">
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<!-- 公共 header 交互脚本：共 20 行，各页面原样保留即可（不要重复写） -->
+<script>
+  (function () {
+    var header = document.getElementById('siteHeader');
+    var toggle = document.getElementById('navToggle');
+    if (!header) return;
+
+    // 1. 滚动加深描边
+    var onScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 4);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // 2. 移动端菜单展开 / 收起
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        var open = header.getAttribute('data-nav-open') === 'true';
+        header.setAttribute('data-nav-open', String(!open));
+        toggle.setAttribute('aria-expanded', String(!open));
+        toggle.setAttribute('aria-label', open ? '展开导航菜单' : '收起导航菜单');
+      });
+    }
+
+    // 3. 点击菜单外区域自动收起（手机上体验更好）
+    document.addEventListener('click', function (e) {
+      if (header.getAttribute('data-nav-open') !== 'true') return;
+      if (!header.contains(e.target)) {
+        header.setAttribute('data-nav-open', 'false');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>
