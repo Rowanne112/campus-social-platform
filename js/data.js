@@ -1,0 +1,156 @@
+/* 全组共享：时间用 ISO 8601，id 为字符串，likes 存用户 id。
+ * campus_session = { userId }；无会话即游客。好友定义为双向关注。
+ * 教学种子用户的 pwdHash 为 Campus2026! 的 SHA-256 十六进制摘要。
+ * 校园配图来自深圳大学官网「校园风光 / 粤海校区」。
+ */
+window.CampusData = (() => {
+  'use strict';
+  const keys = Object.freeze({
+    users: 'campus_users',
+    posts: 'campus_posts',
+    comments: 'campus_comments',
+    follows: 'campus_follows',
+    session: 'campus_session',
+  });
+  const base = Date.now() - 1000 * 60 * 18;
+  const time = (hours) => new Date(base - hours * 3600000).toISOString();
+  const users = [
+    ['林小满', '喜欢带着相机散步', '校园随拍'],
+    ['彭坚鑫', '在荔园写代码', '学习日常'],
+    ['阿禾', '运动场见', '运动搭子'],
+    ['南风', '收集好看的建筑', '校园随拍'],
+    ['校园圈管理员', '校园圈值日生', '校园生活'],
+  ].map(([nickname, bio, tag], i) => ({
+    id: 'u' + (i + 1),
+    sid: String(2026000001 + i),
+    nickname,
+    bio,
+    tags: [tag],
+    avatar: 'assets/avatar-default.svg',
+    role: i === 4 ? 'admin' : 'user',
+    pwdHash: 'c7477ec3bfa2aadb7452e8f08b606f024a036946fb2812fd5057c7a7e16bfc52',
+    status: 'active',
+    regTime: time(240),
+    lastActive: time(i),
+    views: 0,
+  }));
+  const posts = [
+    [
+      'u1',
+      '从高处看，荔园藏着一片绿。\n绕着中央草坪走了一圈，把今天最喜欢的校园视角分享给大家。你平时从哪条路去上课？',
+      '校园随拍',
+      'public',
+      'https://www.szu.edu.cn/images/my/240626campusview9.jpg',
+    ],
+    [
+      'u2',
+      '今晚的自习桌还空一个位置\n准备复习 DOM 事件和本地存储，有一起写 Web 作业的吗？',
+      '学习日常',
+      'public',
+    ],
+    [
+      'u3',
+      '傍晚六点，田径场慢跑三公里。按自己的速度跑，结束后一起拉伸！',
+      '运动搭子',
+      'public',
+    ],
+    [
+      'u4',
+      '蓝天下的教学楼，转个弯就是另一幅画。',
+      '校园随拍',
+      'public',
+      'https://www.szu.edu.cn/images/my/240626campusview6.jpg',
+    ],
+    ['u1', '明天下午一起去拍校园建筑吧，老地方见。', '校园随拍', 'friends'],
+    [
+      'u4',
+      '路过校名石，总想再按一次快门。',
+      '校园随拍',
+      'public',
+      'https://www.szu.edu.cn/images/my/240626campusview12.jpg',
+    ],
+    [
+      'u2',
+      '给自己留个备忘：下次联调要试一下手机上传照片。',
+      '学习日常',
+      'private',
+    ],
+    [
+      'u3',
+      '周末羽毛球双打还差一位，想来的同学评论里见。',
+      '运动搭子',
+      'public',
+    ],
+    [
+      'u5',
+      '欢迎来到校园圈！在这里记录第一条属于你的荔园日常吧。',
+      '校园生活',
+      'public',
+    ],
+  ].map(([authorId, text, topic, visibility, photo], i) => ({
+    id: 'p' + (i + 1),
+    authorId,
+    text,
+    topic,
+    visibility,
+    images: photo ? [photo] : [],
+    createTime: time(i * 3),
+    likes: i === 0 ? ['u3', 'u4'] : [],
+  }));
+  const comments = [
+    ['u3', '绕草坪那条！傍晚特别舒服。'],
+    ['u4', '这个视角好漂亮。'],
+  ].map(([userId, text], i) => ({
+    id: 'c' + i,
+    postId: 'p1',
+    userId,
+    text,
+    createTime: new Date(base + (i + 1) * 60000).toISOString(),
+  }));
+  const follows = [
+    ['u1', 'u2'],
+    ['u2', 'u1'],
+    ['u3', 'u1'],
+  ].map(([followerId, followeeId]) => ({
+    followerId,
+    followeeId,
+    createTime: time(48),
+  }));
+  const save = (name, value) =>
+    localStorage.setItem(keys[name], JSON.stringify(value));
+  const read = (name) => JSON.parse(localStorage.getItem(keys[name]));
+  for (const [name, records] of Object.entries({
+    users,
+    posts,
+    comments,
+    follows,
+  })) {
+    if (localStorage.getItem(keys[name]) === null) save(name, records);
+  }
+  function currentUser() {
+    const session = read('session');
+    return (
+      read('users').find(
+        (u) => u.id === session?.userId && u.status === 'active',
+      ) || null
+    );
+  }
+  function visiblePosts() {
+    const me = currentUser()?.id;
+    const follows = read('follows');
+    const followsUser = (from, to) =>
+      follows.some((f) => f.followerId === from && f.followeeId === to);
+    return read('posts')
+      .filter(
+        (p) =>
+          p.visibility === 'public' ||
+          (me &&
+            (p.authorId === me ||
+              (p.visibility === 'friends' &&
+                followsUser(me, p.authorId) &&
+                followsUser(p.authorId, me)))),
+      )
+      .sort((a, b) => Date.parse(b.createTime) - Date.parse(a.createTime));
+  }
+  return { keys, read, save, currentUser, visiblePosts };
+})();
