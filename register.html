@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注册 · 校园圈</title>
+<link rel="icon" href="assets/avatar-default.svg"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/user.css">
+<script defer src="js/data.js"></script><script defer src="js/user.js"></script>
+</head><body>
+<header class="site-header"><div class="container site-header__inner"><a class="site-brand" href="index.html"><span class="site-brand__mark">W</span><span>校园圈</span></a><nav aria-label="用户导航" id="user-nav"></nav></div></header>
+<main class="container user-main" data-page="register"><section class="card card__body"><h1>注册校园圈账号</h1><form id="register"><div class="fields"><label>学号<input name="sid" type="text" inputmode="numeric" autocomplete="username" required maxlength="20"></label><label>密码（至少 8 位，含字母和数字）<input name="password" type="password" required autocomplete="new-password"></label></div><div class="fields"><label>昵称<input name="nickname" type="text" required maxlength="32"></label><label>头像链接<input name="avatar" type="url" placeholder="https://…（可选）"></label></div>
+<label>个人简介<textarea name="bio" rows="2" maxlength="300"></textarea></label>
+<label>兴趣标签<input name="tags" type="text" placeholder="用逗号或顿号分隔" maxlength="120"></label><button class="btn btn--primary">注册</button></form><a href="login.html">已有账号，前往登录</a></section>
+<p id="notice" role="status" aria-live="polite"></p></main>
+<footer class="site-footer"><div class="container">五 w 匠队 · 校园生活交友平台</div></footer>
+</body></html>

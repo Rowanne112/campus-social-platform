@@ -1,0 +1,26 @@
+[hidden] { display: none !important; }
+.user-main { max-width: 740px; padding-block: var(--space-10); }
+.user-main:has(#management) { max-width: 960px; }
+.auth { max-width: 420px; margin: auto; }
+.user-main form, .user-main label { display: grid; gap: var(--space-2); }
+.user-main form { gap: var(--space-4); margin-block: var(--space-4); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,200px),1fr)); gap: var(--space-4); }
+.user-main input:not([type=checkbox]), .user-main textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--color-border-strong); background: var(--color-surface); border-radius: var(--radius-sm); }
+.actions, #user-nav, .user-main .check { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.actions { margin-block: var(--space-3); justify-content: space-between; }
+.site-header__inner { height: auto; min-height: var(--header-h); flex-wrap: wrap; }
+.cover { height: clamp(150px, 30vw, 240px); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-primary-soft) url("../assets/szu-campus.png") center 40% / cover no-repeat; }
+.portrait { width: 72px; height: 72px; object-fit: cover; margin-top: -50px; border: 4px solid var(--color-surface); border-radius: 50%; background: var(--color-surface); }
+#tags span { display: inline-block; margin-right: 6px; padding: 2px 9px; background: var(--color-primary-soft); color: var(--color-primary); border-radius: var(--radius-pill); }
+.history, #notice:not(:empty) { margin-top: var(--space-5); }
+.history article { border-top: 1px solid var(--color-border); padding-block: 12px; white-space: pre-line; }
+.history img { max-height: 220px; border-radius: var(--radius-sm); }
+.user-main { overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--color-border); }
+td button { margin: 2px; }
+.banned { color: var(--color-danger); }
+.site-footer { padding-block: var(--space-4); }
+#notice { white-space: pre-line; }
+#notice:not(:empty) { padding: 12px; background: var(--color-primary-soft); border-radius: var(--radius-sm); }
