@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D 社交组件浏览器回归测试</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/social.css">
+<main class="container">
+  <h1>D 社交组件浏览器回归测试</h1>
+  <p>测试真实数据层与 DOM，结束后恢复当前站点的原始存储。此文件仅用于测试。</p>
+  <p id="result" role="status">测试运行中…</p>
+  <ol id="results"></ol>
+  <p id="social-notice" role="status"></p>
+  <div id="fixture" class="d-social"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/post-card.js"></script>
+<script src="js/social.js"></script>
+<script src="js/social-ui.js"></script>
+<script src="tests/social-ui.browser.js"></script>
+</html>
