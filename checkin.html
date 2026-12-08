@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>打卡 · 校园圈</title>
+  <meta name="description" content="每日签到、连续天数和月历。今日不可重复签到。">
+  <script src="js/e-theme.js"></script>
+  <link rel="icon" href="assets/avatar-default.svg">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/e-innovation.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/e-ui.js"></script>
+  <script defer src="js/e-checkin.js"></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html" aria-label="校园圈，返回首页">
+        <span class="site-brand__mark" aria-hidden="true">W</span>
+        <span class="site-brand__text">校园圈<small>Campus Social</small></span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a class="site-nav__link" href="index.html">首页</a>
+        <a class="site-nav__link" href="search.html">发现</a>
+        <a class="site-nav__link" href="compose.html">发动态</a>
+        <a class="site-nav__link is-active" href="checkin.html" aria-current="page">打卡</a>
+        <a class="site-nav__link" href="profile.html">个人主页</a>
+        <a class="site-nav__link" href="settings.html">设置</a>
+      </nav>
+      <div class="site-header__actions">
+        <form class="header-search" action="search.html" method="get" role="search">
+          <label class="sr-only" for="headerSearchInput">站内搜索</label>
+          <input id="headerSearchInput" type="search" name="q" placeholder="搜动态 / 找人" autocomplete="off">
+        </form>
+        <a class="header-user" href="login.html" title="个人主页">
+          <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar>
+          <span class="header-user__name" data-user-nickname>游客</span>
+        </a>
+        <button class="btn-icon" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
+          <span data-theme-mark aria-hidden="true">夜</span>
+        </button>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-controls="siteNav" aria-expanded="false">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page e-page">
+    <div class="container container--narrow">
+      <h1>每日打卡</h1>
+      <p class="e-lead">一天只能签一次。连续天数按本地日历计算，记录写在 <code>campus_checkin</code>，按登录账号分开。</p>
+
+      <section class="e-stat-grid" aria-label="签到统计">
+        <article class="card e-stat">
+          <div class="e-stat-label">连续签到</div>
+          <div class="e-stat-value"><span id="statStreak">0</span><small> 天</small></div>
+        </article>
+        <article class="card e-stat">
+          <div class="e-stat-label">本月已签</div>
+          <div class="e-stat-value"><span id="statMonth">0</span><small> 天</small></div>
+        </article>
+        <article class="card e-stat">
+          <div class="e-stat-label">累计签到</div>
+          <div class="e-stat-value"><span id="statTotal">0</span><small> 天</small></div>
+        </article>
+      </section>
+
+      <section class="card" aria-labelledby="actionTitle">
+        <div class="card__body">
+          <h2 id="actionTitle" class="card__title">今日签到</h2>
+          <p id="checkinWho" class="text-muted text-sm">当前记录归属：游客</p>
+          <p id="todayText" class="text-muted">今天：加载中…</p>
+          <div class="e-checkin-action">
+            <button id="checkinBtn" class="btn btn--primary btn--lg" type="button">今日签到</button>
+            <button id="resetBtn" class="btn btn--ghost" type="button">清空本账号记录</button>
+          </div>
+          <p id="checkinMsg" class="e-msg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="card mt-6" aria-labelledby="calTitle">
+        <div class="card__body">
+          <div class="e-cal-bar">
+            <span id="calTitle" class="e-cal-title">签到日历</span>
+            <div class="e-cal-nav">
+              <button id="prevMonth" class="btn btn--secondary btn--sm" type="button">上个月</button>
+              <button id="nextMonth" class="btn btn--secondary btn--sm" type="button">下个月</button>
+            </div>
+          </div>
+          <div id="calendar" class="e-calendar" aria-label="签到日历"></div>
+          <div class="e-legend">
+            <span><i></i> 未签到</span>
+            <span><i class="is-checked"></i> 已签到</span>
+            <span><i class="is-today"></i> 今天</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="site-brand" href="index.html">
+          <span class="site-brand__mark" aria-hidden="true">W</span>
+          <span class="site-brand__text">校园圈<small>Campus Social</small></span>
+        </a>
+        <p class="site-footer__desc">五 w 匠队出品。签到只写 campus_checkin，不改 C 的动态数据。</p>
+      </div>
+      <nav class="site-footer__col" aria-label="页面导航">
+        <h2 class="site-footer__title">逛逛</h2>
+        <a href="index.html">首页动态</a>
+        <a href="search.html">发现 / 搜索</a>
+        <a href="checkin.html">打卡签到</a>
+        <a href="compose.html">发布动态</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="账号导航">
+        <h2 class="site-footer__title">我的</h2>
+        <a href="profile.html">个人主页</a>
+        <a href="settings.html">设置</a>
+        <a href="login.html">登录</a>
+        <a href="register.html">注册</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="关于本站">
+        <h2 class="site-footer__title">关于</h2>
+        <a href="docs/demo-script.md">演示脚本</a>
+        <a href="CONTRIBUTING.md">协作规范</a>
+        <a href="admin-users.html">用户管理</a>
+      </nav>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>© 2026 五 w 匠队 · 数据仅存于浏览器本地</p>
+      <p>HTML5 + CSS3 + 原生 JS · UTF-8</p>
+    </div>
+  </footer>
+</body>
+</html>
