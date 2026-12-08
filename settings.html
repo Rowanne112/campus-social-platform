@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设置 · 校园圈</title>
+  <meta name="description" content="夜间模式一键切换，偏好写入 campus_theme。">
+  <script src="js/e-theme.js"></script>
+  <link rel="icon" href="assets/avatar-default.svg">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/e-innovation.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/e-ui.js"></script>
+  <script defer src="js/e-settings.js"></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html" aria-label="校园圈，返回首页">
+        <span class="site-brand__mark" aria-hidden="true">W</span>
+        <span class="site-brand__text">校园圈<small>Campus Social</small></span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a class="site-nav__link" href="index.html">首页</a>
+        <a class="site-nav__link" href="search.html">发现</a>
+        <a class="site-nav__link" href="compose.html">发动态</a>
+        <a class="site-nav__link" href="checkin.html">打卡</a>
+        <a class="site-nav__link" href="profile.html">个人主页</a>
+        <a class="site-nav__link is-active" href="settings.html" aria-current="page">设置</a>
+      </nav>
+      <div class="site-header__actions">
+        <form class="header-search" action="search.html" method="get" role="search">
+          <label class="sr-only" for="headerSearchInput">站内搜索</label>
+          <input id="headerSearchInput" type="search" name="q" placeholder="搜动态 / 找人" autocomplete="off">
+        </form>
+        <a class="header-user" href="login.html" title="个人主页">
+          <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar>
+          <span class="header-user__name" data-user-nickname>游客</span>
+        </a>
+        <button class="btn-icon" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
+          <svg class="e-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+          <svg class="e-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-controls="siteNav" aria-expanded="false">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page e-page">
+    <div class="container container--narrow">
+      <h1>设置</h1>
+      <p class="e-lead">夜间模式保存在本机，刷新后三个亮点页都会跟上。换色走全站变量，本页只负责开关。</p>
+
+      <section class="card" aria-labelledby="themeTitle">
+        <div class="card__body">
+          <div class="e-setting-row">
+            <div class="e-setting-copy">
+              <h2 id="themeTitle">夜间模式</h2>
+              <p id="themeDesc" class="mb-0">当前为日间模式。打开开关后全站走暗色变量。</p>
+            </div>
+            <button id="themeSwitch" class="e-switch" type="button" role="switch" aria-checked="false" aria-label="切换夜间模式">
+              <span id="themeThumb" class="e-switch-thumb">日</span>
+            </button>
+          </div>
+          <div class="e-meta-line">
+            <span id="themeStatus" role="status" aria-live="polite">当前主题：日间</span>
+            <button id="resetTheme" class="btn btn--secondary btn--sm" type="button">恢复日间</button>
+          </div>
+          <div class="e-previews">
+            <button type="button" class="e-preview" id="previewLight" data-theme-choice="light">
+              <strong>日间</strong>
+              <span>浅底，适合教室投影</span>
+            </button>
+            <button type="button" class="e-preview is-dark" id="previewDark" data-theme-choice="dark">
+              <strong>夜间</strong>
+              <span>深底，适合晚上刷动态</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card mt-6" aria-labelledby="storeTitle">
+        <div class="card__body">
+          <h2 id="storeTitle" class="card__title">E 模块新增的键</h2>
+          <p class="card__meta mb-4">只新增下面两个，不改 C 的 campus_users / campus_posts / campus_session。</p>
+          <dl class="e-kv-grid">
+            <div class="e-kv">
+              <dt>campus_theme</dt>
+              <dd><code id="kvTheme">light</code></dd>
+            </div>
+            <div class="e-kv">
+              <dt>campus_checkin</dt>
+              <dd><code id="kvCheckin">尚未使用</code></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="card mt-6" aria-labelledby="hookTitle">
+        <div class="card__body">
+          <h2 id="hookTitle" class="card__title">给 A 的接入说明</h2>
+          <p class="e-note">
+            每个页面 <code>&lt;head&gt;</code> 加一行
+            <code>&lt;script src="js/e-theme.js"&gt;&lt;/script&gt;</code>
+            （建议放在 <code>css/theme.css</code> 之前）。
+            脚本会给 <code>&lt;html&gt;</code> 写 <code>data-theme="dark"</code>，
+            并绑定公共 header 的 <code>#themeToggle</code>。
+            A 的 theme.css 已覆盖该选择器，不必另做皮肤。
+          </p>
+          <div class="e-chips mt-4">
+            <a class="e-chip" href="search.html">打开发现</a>
+            <a class="e-chip" href="checkin.html">打开打卡</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="site-brand" href="index.html">
+          <span class="site-brand__mark" aria-hidden="true">W</span>
+          <span class="site-brand__text">校园圈<small>Campus Social</small></span>
+        </a>
+        <p class="site-footer__desc">五 w 匠队出品。夜间模式跨 E 页面保持；其他模块挂上 e-theme.js 后即可全站生效。</p>
+      </div>
+      <nav class="site-footer__col" aria-label="页面导航">
+        <h2 class="site-footer__title">逛逛</h2>
+        <a href="index.html">首页动态</a>
+        <a href="search.html">发现 / 搜索</a>
+        <a href="checkin.html">打卡签到</a>
+        <a href="compose.html">发布动态</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="账号导航">
+        <h2 class="site-footer__title">我的</h2>
+        <a href="profile.html">个人主页</a>
+        <a href="settings.html">设置</a>
+        <a href="login.html">登录</a>
+        <a href="register.html">注册</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="关于本站">
+        <h2 class="site-footer__title">关于</h2>
+        <a href="docs/demo-script.md">演示脚本</a>
+        <a href="CONTRIBUTING.md">协作规范</a>
+        <a href="admin-users.html">用户管理</a>
+      </nav>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>© 2026 五 w 匠队 · 数据仅存于浏览器本地</p>
+      <p>HTML5 + CSS3 + 原生 JS · UTF-8</p>
+    </div>
+  </footer>
+</body>
+</html>
