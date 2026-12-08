@@ -1,6 +1,6 @@
 # 演示脚本（E · 创新亮点）
 
-> 负责人：刘名芝（组长 E） · 队名：五 w 匠队 / World Wide Web Working Wright  
+> 负责人：组长 E · 队名：五 w 匠队 / World Wide Web Working Wright  
 > 状态：**E 三个页面已接 main 的 `css/theme.css` + `js/data.js`，不是 12-01 的独立演示版。**  
 > 全站联调尚未完成：`index.html`（A）以及 C 的 `feed.html` / `compose.html` / `post-detail.html` 远端仍可能 404。卡住时用文末备用截图位，不要现场假装首页已通。
 
