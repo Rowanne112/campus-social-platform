@@ -141,6 +141,11 @@
         mark.className = 'e-cal-mark';
         mark.textContent = '已签';
         cell.appendChild(mark);
+      } else if (k === todayKey) {
+        var todayMark = document.createElement('span');
+        todayMark.className = 'e-cal-mark';
+        todayMark.textContent = '今天';
+        cell.appendChild(todayMark);
       }
       calendar.appendChild(cell);
     }
@@ -166,6 +171,10 @@
 
     whoEl.textContent = '当前记录归属：' + actorName() + (id === '_guest' ? '（未登录，记在本机游客名下）' : '');
     todayText.textContent = '今天 ' + todayKey + (set[todayKey] ? ' · 已签到' : ' · 还未签到');
+    var weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+    document.getElementById('punchWeekday').textContent = weekdays[today.getDay()];
+    document.getElementById('punchDay').textContent = String(today.getDate());
+    document.getElementById('punchMonth').textContent = today.getFullYear() + ' 年 ' + (today.getMonth() + 1) + ' 月';
     checkinBtn.disabled = !!set[todayKey];
     checkinBtn.textContent = set[todayKey] ? '今日已签到' : '今日签到';
     msg.textContent = message || '';

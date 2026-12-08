@@ -39,6 +39,12 @@
     themeStatus.textContent = '当前主题：' + (isDark ? '夜间' : '日间');
     kvTheme.textContent = theme;
     kvCheckin.textContent = readCheckin();
+    var light = document.getElementById('previewLight');
+    var dark = document.getElementById('previewDark');
+    if (light && dark) {
+      light.classList.toggle('is-active', !isDark);
+      dark.classList.toggle('is-active', isDark);
+    }
   }
 
   themeSwitch.addEventListener('click', function () {
@@ -46,6 +52,11 @@
   });
   resetTheme.addEventListener('click', function () {
     window.ETheme.set('light');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-theme-choice]'), function (btn) {
+    btn.addEventListener('click', function () {
+      window.ETheme.set(btn.getAttribute('data-theme-choice'));
+    });
   });
   window.ETheme.onChange(sync);
   sync();

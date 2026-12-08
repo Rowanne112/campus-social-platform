@@ -40,7 +40,8 @@
           <span class="header-user__name" data-user-nickname>游客</span>
         </a>
         <button class="btn-icon" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
-          <span data-theme-mark aria-hidden="true">夜</span>
+          <svg class="e-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+          <svg class="e-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
       </div>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-controls="siteNav" aria-expanded="false">
@@ -54,7 +55,7 @@
   <main id="main" class="page e-page">
     <div class="container container--narrow">
       <h1>每日打卡</h1>
-      <p class="e-lead">一天只能签一次。连续天数按本地日历计算，记录写在 <code>campus_checkin</code>，按登录账号分开。</p>
+      <p class="e-lead">一天签一次，连续天数按本机日历累计。未登录记在游客名下，登录后各账号分开。</p>
 
       <section class="e-stat-grid" aria-label="签到统计">
         <article class="card e-stat">
@@ -72,15 +73,22 @@
       </section>
 
       <section class="card" aria-labelledby="actionTitle">
-        <div class="card__body">
-          <h2 id="actionTitle" class="card__title">今日签到</h2>
-          <p id="checkinWho" class="text-muted text-sm">当前记录归属：游客</p>
-          <p id="todayText" class="text-muted">今天：加载中…</p>
-          <div class="e-checkin-action">
-            <button id="checkinBtn" class="btn btn--primary btn--lg" type="button">今日签到</button>
-            <button id="resetBtn" class="btn btn--ghost" type="button">清空本账号记录</button>
+        <div class="card__body e-punch">
+          <div class="e-punch__date" aria-hidden="true">
+            <span id="punchWeekday" class="e-punch__weekday">星期</span>
+            <span id="punchDay" class="e-punch__day">--</span>
+            <span id="punchMonth" class="e-punch__month">年月</span>
           </div>
-          <p id="checkinMsg" class="e-msg" role="status" aria-live="polite"></p>
+          <div>
+            <h2 id="actionTitle" class="card__title">今日签到</h2>
+            <p id="checkinWho" class="text-muted text-sm">当前记录归属：游客</p>
+            <p id="todayText" class="text-muted">今天：加载中…</p>
+            <div class="e-checkin-action">
+              <button id="checkinBtn" class="btn btn--primary btn--lg" type="button">今日签到</button>
+              <button id="resetBtn" class="btn btn--ghost" type="button">清空本账号记录</button>
+            </div>
+            <p id="checkinMsg" class="e-msg" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </section>
 

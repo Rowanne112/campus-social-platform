@@ -147,8 +147,8 @@
   var emptyEl = document.getElementById('emptyState');
 
   sourceEl.textContent = data.live
-    ? '数据源：localStorage（C 的 campus_users / campus_posts）'
-    : '数据源：demo fallback only（只读种子，未写入 localStorage）';
+    ? '正在使用校园圈里的同学和动态'
+    : '演示数据（未写入本地）';
   sourceEl.classList.toggle('is-fallback', !data.live);
 
   function userHay(user) {
@@ -171,37 +171,30 @@
   }
 
   function userCard(user) {
-    var card = el('article', 'card card--hover e-person');
-    var body = el('div', 'card__body e-person__body');
-    var avatar = el('span', 'avatar', initial(user.nickname));
+    var me = window.CampusData && CampusData.currentUser && CampusData.currentUser();
+    var row = el('a', 'e-roster__item');
+    row.href = me && me.id === user.id ? 'profile.html' : 'user.html?id=' + encodeURIComponent(user.id);
+    var avatar = el('span', 'avatar avatar--sm', initial(user.nickname));
     if (safeImage(user.avatar) && user.avatar !== 'assets/avatar-default.svg') {
-      var img = el('img', 'avatar');
+      var img = el('img', 'avatar avatar--sm');
       img.src = user.avatar;
       img.alt = '';
       avatar = img;
     }
-    var meta = el('div', 'e-person__meta');
-    var name = el('a', 'e-person__name', user.nickname);
-    var me = window.CampusData && CampusData.currentUser && CampusData.currentUser();
-    name.href = me && me.id === user.id ? 'profile.html' : 'user.html?id=' + encodeURIComponent(user.id);
-    meta.append(name, el('p', 'text-muted text-sm mb-0', user.bio || '还没有简介'));
-    var tags = el('div', 'e-person__tags');
-    (user.tags || []).forEach(function (tag) {
-      tags.appendChild(el('span', 'tag tag--primary', tag));
-    });
-    if (user.role === 'admin') tags.appendChild(el('span', 'tag', '管理员'));
-    body.append(avatar, meta);
-    card.append(body);
-    var foot = el('div', 'card__footer');
-    if (user.sid) foot.appendChild(el('span', 'text-subtle text-xs', '学号 ' + user.sid));
-    if (tags.childElementCount) foot.appendChild(tags);
-    card.appendChild(foot);
-    return card;
+    var copy = el('div', 'e-roster__copy');
+    copy.append(
+      el('strong', '', user.nickname),
+      el('span', '', user.bio || (user.sid ? '学号 ' + user.sid : '还没有简介'))
+    );
+    row.append(avatar, copy);
+    var tag = (user.tags && user.tags[0]) || (user.role === 'admin' ? '管理员' : '');
+    if (tag) row.appendChild(el('span', 'tag tag--primary', tag));
+    return row;
   }
 
   function postCard(post) {
     var author = authors[post.authorId] || { nickname: '校园用户' };
-    var card = el('article', 'card card--hover e-post');
+    var card = el('article', 'card e-post');
     var head = el('header', 'card__header');
     var avatar = el('span', 'avatar avatar--sm', initial(author.nickname));
     var by = el('div', 'e-post__by');
@@ -267,7 +260,9 @@
     document.getElementById('postSection').hidden = none || !posts.length;
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-kw]'), function (chip) {
-      chip.classList.toggle('is-active', chip.getAttribute('data-kw') === String(keyword).trim());
+      var on = chip.getAttribute('data-kw') === String(keyword).trim();
+      chip.classList.toggle('is-active', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
     if (persist) writeQuery(keyword);

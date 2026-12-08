@@ -87,8 +87,7 @@
       btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
       btn.setAttribute('aria-label', label);
       btn.title = label;
-      var mark = btn.querySelector('[data-theme-mark]');
-      if (mark) mark.textContent = isDark ? '日' : '夜';
+      /* 图标由 CSS 按 data-theme 切换，这里只同步无障碍状态 */
     });
     var sw = global.document.getElementById('themeSwitch');
     if (sw) sw.setAttribute('aria-checked', isDark ? 'true' : 'false');

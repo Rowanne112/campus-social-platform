@@ -41,7 +41,8 @@
           <span class="header-user__name" data-user-nickname>游客</span>
         </a>
         <button class="btn-icon" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
-          <span data-theme-mark aria-hidden="true">夜</span>
+          <svg class="e-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+          <svg class="e-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
       </div>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-controls="siteNav" aria-expanded="false">
@@ -55,25 +56,28 @@
   <main id="main" class="page e-page">
     <div class="container">
       <h1>发现同学和动态</h1>
-      <p class="e-lead">用昵称、学号、话题或正文里的词筛选。有 C 的种子时读 localStorage；没有时才用内存里的 demo fallback，并且不会写进存储。</p>
+      <p class="e-lead">在荔园找人或找话题。输入昵称、学号，或动态里出现过的词。</p>
 
       <section class="card" aria-labelledby="searchTitle">
         <div class="card__body">
           <h2 id="searchTitle" class="card__title">搜索</h2>
           <form id="searchForm" class="e-toolbar" role="search">
-            <label class="sr-only" for="searchInput">关键词</label>
-            <input id="searchInput" class="e-input" type="search" autocomplete="off" placeholder="试试：荔园、林小满、校园随拍、自习">
+            <label class="e-field" for="searchInput">
+              <span class="sr-only">关键词</span>
+              <svg class="e-field__icon e-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+              <input id="searchInput" class="e-input" type="search" autocomplete="off" placeholder="试试：荔园、林小满、校园随拍、自习">
+            </label>
             <button class="btn btn--primary" type="submit">搜索</button>
             <button id="clearBtn" class="btn btn--ghost" type="button">清空</button>
           </form>
           <div class="e-chips" aria-label="快捷关键词">
             <span class="text-subtle text-sm">快捷词</span>
-            <button class="e-chip" type="button" data-kw="荔园">荔园</button>
-            <button class="e-chip" type="button" data-kw="林小满">林小满</button>
-            <button class="e-chip" type="button" data-kw="校园随拍">校园随拍</button>
-            <button class="e-chip" type="button" data-kw="自习">自习</button>
-            <button class="e-chip" type="button" data-kw="运动">运动</button>
-            <button class="e-chip" type="button" data-kw="羽毛球">羽毛球</button>
+            <button class="e-chip" type="button" data-kw="荔园" aria-pressed="false">荔园</button>
+            <button class="e-chip" type="button" data-kw="林小满" aria-pressed="false">林小满</button>
+            <button class="e-chip" type="button" data-kw="校园随拍" aria-pressed="false">校园随拍</button>
+            <button class="e-chip" type="button" data-kw="自习" aria-pressed="false">自习</button>
+            <button class="e-chip" type="button" data-kw="运动" aria-pressed="false">运动</button>
+            <button class="e-chip" type="button" data-kw="羽毛球" aria-pressed="false">羽毛球</button>
           </div>
         </div>
       </section>
@@ -85,18 +89,24 @@
 
       <div id="emptyState" class="e-empty" hidden>
         <strong>没有找到相关内容</strong>
-        换个词试试，例如「荔园」「林小满」「校园随拍」。
+        换个词，或点下面试试。
+        <div class="e-chips">
+          <button class="e-chip" type="button" data-kw="荔园" aria-pressed="false">荔园</button>
+          <button class="e-chip" type="button" data-kw="林小满" aria-pressed="false">林小满</button>
+          <button class="e-chip" type="button" data-kw="校园随拍" aria-pressed="false">校园随拍</button>
+        </div>
       </div>
 
-      <section id="peopleSection" aria-labelledby="peopleTitle">
-        <h2 id="peopleTitle" class="e-section-title">同学</h2>
-        <div id="peopleResults" class="grid--cards"></div>
-      </section>
-
-      <section id="postSection" aria-labelledby="postTitle">
-        <h2 id="postTitle" class="e-section-title">动态</h2>
-        <div id="postResults" class="grid--cards"></div>
-      </section>
+      <div class="e-results">
+        <section id="peopleSection" aria-labelledby="peopleTitle">
+          <h2 id="peopleTitle" class="e-section-title">同学</h2>
+          <div id="peopleResults" class="e-roster"></div>
+        </section>
+        <section id="postSection" aria-labelledby="postTitle">
+          <h2 id="postTitle" class="e-section-title">动态</h2>
+          <div id="postResults" class="e-feed"></div>
+        </section>
+      </div>
     </div>
   </main>
 
