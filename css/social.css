@@ -1,0 +1,91 @@
+@charset "UTF-8";
+/* D 模块局部样式；基础色、字体和按钮均由 A 的 theme.css 提供。 */
+.d-social { color: var(--color-text); overflow-wrap: anywhere; }
+.d-page { min-height: 70vh; padding-top: var(--space-8); padding-bottom: var(--space-16); }
+.d-social .d-breadcrumb { color: var(--color-text-3); font-size: var(--fs-sm); margin-bottom: var(--space-4); }
+.d-social .d-breadcrumb a { color: var(--color-text-2); }
+.d-social .d-notice { margin: 0 0 var(--space-4); color: var(--color-primary); white-space: pre-wrap; }
+.d-social .d-notice:empty { margin: 0; }
+.d-social .d-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+.d-social .d-profile { overflow: hidden; position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+.d-social .d-cover { height: 120px; background: linear-gradient(135deg, var(--color-primary-soft), var(--color-primary)); }
+.d-social .d-profile-body { padding: 0 var(--space-6) var(--space-5); }
+.d-social .d-avatar { display: inline-grid; place-items: center; background: var(--color-primary-soft); color: var(--color-primary); }
+.d-social .d-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.d-social .d-avatar-large { width: 88px; height: 88px; border: 5px solid var(--color-surface); margin-top: -44px; position: relative; display: grid; margin-bottom: var(--space-4); font-size: var(--fs-2xl); }
+.d-social .d-eyebrow { display: block; color: var(--color-primary); font-size: var(--fs-xs); letter-spacing: .08em; font-weight: var(--fw-semibold); }
+.d-social h1 { margin: var(--space-2) 0 var(--space-3); font-size: var(--fs-2xl); line-height: var(--lh-tight); }
+.d-social .d-bio { color: var(--color-text-2); margin-bottom: var(--space-4); white-space: pre-wrap; }
+.d-social .d-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.d-social .d-tags .tag { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.d-social .d-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--color-border); margin: var(--space-6) 0; padding-block: var(--space-4); }
+.d-social .d-stat { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); border: 0; background: transparent; cursor: pointer; border-radius: var(--radius-sm); color: var(--color-text-2); padding: var(--space-1); }
+.d-social .d-stat strong { color: var(--color-text); font-size: var(--fs-xl); }
+.d-social .d-stat[aria-pressed="true"], .d-social .d-stat:hover { color: var(--color-primary); background: var(--color-primary-soft); }
+.d-social .d-stat[aria-pressed="true"] strong { color: var(--color-primary); }
+.d-social .d-profile-action { display: flex; flex-direction: column; gap: var(--space-3); text-align: center; }
+.d-social .d-profile-action .btn { min-height: var(--btn-h); }
+.d-social .d-profile-action small { color: var(--color-text-3); }
+.d-social .d-secondary-link { font-size: var(--fs-sm); }
+.d-social .d-profile-foot { font-size: var(--fs-xs); color: var(--color-text-3); text-align: center; margin: var(--space-6) 0 0; }
+.d-social .d-content { min-width: 0; }
+.d-social .d-content-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5); min-height: var(--btn-h); }
+.d-social .d-content-header h2 { margin: 0; font-size: var(--fs-xl); }
+.d-social .d-count-note, .d-social .d-feed-status { color: var(--color-text-3); font-size: var(--fs-sm); }
+.d-social .d-stream { display: grid; gap: var(--space-5); }
+.d-social .d-post { min-width: 0; }
+.d-social .d-post .stream-card { padding: var(--space-5); gap: var(--space-4); }
+.d-social .d-author-link { display: block; padding: var(--space-2) var(--space-4); font-size: var(--fs-xs); text-align: right; }
+.d-social .byline { display: flex; gap: var(--space-3); align-items: center; }
+.d-social .post-avatar { width: var(--avatar-md); height: var(--avatar-md); flex: none; border-radius: var(--radius-pill); display: grid; place-items: center; color: var(--color-primary); background: var(--color-primary-soft); font-weight: var(--fw-bold); overflow: hidden; }
+.d-social .post-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.d-social .author-meta { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: var(--space-1); }
+.d-social .muted, .d-social .scope { color: var(--color-text-3); font-size: var(--fs-xs); }
+.d-social .scope { flex: none; background: var(--color-surface-2); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-2); }
+.d-social .post-copy h2 { font-size: var(--fs-lg); margin: 0 0 var(--space-2); }
+.d-social .post-copy p { white-space: pre-wrap; margin: 0; line-height: var(--lh-relaxed); }
+.d-social .topic-tag { display: inline-block; color: var(--color-primary); margin-top: var(--space-3); font-size: var(--fs-sm); }
+.d-social .post-gallery { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.d-social .post-gallery img { width: 100%; max-height: 340px; object-fit: cover; border-radius: var(--radius-md); }
+.d-social .post-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); border-top: 1px solid var(--color-border); padding-top: var(--space-4); font-size: var(--fs-sm); }
+.d-social .post-actions .action { border: 0; background: transparent; color: var(--color-text-2); cursor: pointer; padding: var(--space-1) 0; }
+.d-social .post-actions .like[aria-pressed="true"] { color: var(--color-accent); }
+.d-social .post-actions .detail-link { margin-left: auto; }
+.d-social .notice { margin: 0; color: var(--color-danger); font-size: var(--fs-sm); }
+.d-social .notice:empty { display: none; }
+.d-social .d-empty { text-align: center; align-items: center; padding: var(--space-12) var(--space-6); gap: var(--space-3); }
+.d-social .d-empty-mark { color: var(--color-primary); font-size: var(--fs-3xl); }
+.d-social .d-empty h3, .d-social .d-empty p { margin: 0; }
+.d-social .d-empty p { color: var(--color-text-2); max-width: 380px; }
+.d-social .d-empty .btn { margin-top: var(--space-3); }
+.d-social .d-person { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-5); }
+.d-social .d-person + .d-person { border-top: 1px solid var(--color-border); }
+.d-social .d-person-identity { display: flex; gap: var(--space-3); align-items: center; min-width: 0; flex: 1; color: var(--color-text); }
+.d-social .d-person-identity:hover strong { color: var(--color-primary); }
+.d-social .d-person-copy { min-width: 0; }
+.d-social .d-person-copy p { margin: var(--space-1) 0 0; color: var(--color-text-3); font-size: var(--fs-sm); white-space: pre-wrap; }
+.d-social .d-person > .btn { flex: none; }
+.d-social .d-directory-heading { padding: var(--space-6) 0 var(--space-8); max-width: 650px; }
+.d-social .d-directory-heading h1 { font-size: var(--fs-3xl); margin-block: var(--space-3) var(--space-4); }
+.d-social .d-directory-heading p { color: var(--color-text-2); margin: 0; }
+.d-social .d-tabs { display: flex; gap: var(--space-2); border-bottom: 1px solid var(--color-border); }
+.d-social .d-tab { border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--color-text-2); padding: var(--space-4) var(--space-5); cursor: pointer; font-weight: var(--fw-semibold); }
+.d-social .d-tab[aria-pressed="true"] { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.d-social .d-feed-status { margin: var(--space-3) 0; }
+@media (max-width: 899px) {
+  .d-social .d-layout { grid-template-columns: 250px minmax(0, 1fr); gap: var(--space-5); }
+  .d-social .d-profile-body { padding-inline: var(--space-4); }
+}
+@media (max-width: 599px) {
+  .d-page { padding-top: var(--space-5); }
+  .d-social .d-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .d-social .d-profile { position: static; }
+  .d-social .d-cover { height: 96px; }
+  .d-social .d-stats { margin-block: var(--space-4); }
+  .d-social .d-profile-foot { margin-top: var(--space-4); }
+  .d-social .d-person { padding: var(--space-4); gap: var(--space-2); }
+  .d-social .d-person-identity { gap: var(--space-2); }
+  .d-social .d-post .stream-card { padding: var(--space-4); }
+  .d-social .post-actions { gap: var(--space-3); }
+  .d-social .d-empty { padding: var(--space-8) var(--space-4); }
+}
