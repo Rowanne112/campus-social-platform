@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>设置 · 校园圈</title>
-  <meta name="description" content="夜间模式一键切换，偏好写入 campus_theme。">
+  <meta name="description" content="夜间模式一键切换，偏好保存在本机。">
   <script src="js/e-theme.js"></script>
   <link rel="icon" href="assets/avatar-default.svg">
   <link rel="stylesheet" href="css/theme.css">
@@ -55,7 +55,7 @@
   <main id="main" class="page e-page">
     <div class="container container--narrow">
       <h1>设置</h1>
-      <p class="e-lead">夜间模式保存在本机，刷新后三个亮点页都会跟上。换色走全站变量，本页只负责开关。</p>
+      <p class="e-lead">夜间模式保存在这台设备上，刷新后仍然有效。</p>
 
       <section class="card" aria-labelledby="themeTitle">
         <div class="card__body">
@@ -87,36 +87,18 @@
 
       <section class="card mt-6" aria-labelledby="storeTitle">
         <div class="card__body">
-          <h2 id="storeTitle" class="card__title">E 模块新增的键</h2>
-          <p class="card__meta mb-4">只新增下面两个，不改 C 的 campus_users / campus_posts / campus_session。</p>
+          <h2 id="storeTitle" class="card__title">本机偏好</h2>
+          <p class="card__meta mb-4">外观和打卡只记在这台浏览器里，换设备不会带走。</p>
           <dl class="e-kv-grid">
             <div class="e-kv">
-              <dt>campus_theme</dt>
-              <dd><code id="kvTheme">light</code></dd>
+              <dt>当前外观</dt>
+              <dd id="kvTheme">日间</dd>
             </div>
             <div class="e-kv">
-              <dt>campus_checkin</dt>
-              <dd><code id="kvCheckin">尚未使用</code></dd>
+              <dt>打卡记录</dt>
+              <dd id="kvCheckin">尚未使用</dd>
             </div>
           </dl>
-        </div>
-      </section>
-
-      <section class="card mt-6" aria-labelledby="hookTitle">
-        <div class="card__body">
-          <h2 id="hookTitle" class="card__title">给 A 的接入说明</h2>
-          <p class="e-note">
-            每个页面 <code>&lt;head&gt;</code> 加一行
-            <code>&lt;script src="js/e-theme.js"&gt;&lt;/script&gt;</code>
-            （建议放在 <code>css/theme.css</code> 之前）。
-            脚本会给 <code>&lt;html&gt;</code> 写 <code>data-theme="dark"</code>，
-            并绑定公共 header 的 <code>#themeToggle</code>。
-            A 的 theme.css 已覆盖该选择器，不必另做皮肤。
-          </p>
-          <div class="e-chips mt-4">
-            <a class="e-chip" href="search.html">打开发现</a>
-            <a class="e-chip" href="checkin.html">打开打卡</a>
-          </div>
         </div>
       </section>
     </div>
@@ -129,7 +111,7 @@
           <span class="site-brand__mark" aria-hidden="true">W</span>
           <span class="site-brand__text">校园圈<small>Campus Social</small></span>
         </a>
-        <p class="site-footer__desc">五 w 匠队出品。夜间模式跨 E 页面保持；其他模块挂上 e-theme.js 后即可全站生效。</p>
+        <p class="site-footer__desc">五 w 匠队出品。一个属于校园的分享与交友空间。</p>
       </div>
       <nav class="site-footer__col" aria-label="页面导航">
         <h2 class="site-footer__title">逛逛</h2>
