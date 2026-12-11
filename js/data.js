@@ -1,6 +1,7 @@
 /* 全组共享：时间用 ISO 8601，id 为字符串，likes 存用户 id。
  * campus_session = { userId }；无会话即游客。好友定义为双向关注。
  * 教学种子用户的 pwdHash 为 Campus2026! 的 SHA-256 十六进制摘要。
+ * 教学恢复码为 Campus-recover-2026（recoveryHash 同源算法）。
  * 校园配图来自深圳大学官网「校园风光 / 粤海校区」。
  */
 window.CampusData = (() => {
@@ -33,6 +34,8 @@ window.CampusData = (() => {
     regTime: time(240),
     lastActive: time(i),
     views: 0,
+    recoveryHash:
+      '45b1c088f7007234e2018b4e1ba016e57b3e8d014d24480ece53e7a2ca4149d6',
   }));
   const posts = [
     [
@@ -116,40 +119,81 @@ window.CampusData = (() => {
     followeeId,
     createTime: time(48),
   }));
-  const save = (name, value) =>
+  const save = (name, value) => {
     localStorage.setItem(keys[name], JSON.stringify(value));
-  const read = (name) => JSON.parse(localStorage.getItem(keys[name]));
+  };
+  const read = (name) => {
+    try {
+      const raw = localStorage.getItem(keys[name]);
+      if (raw === null) return name === 'session' ? null : [];
+      const value = JSON.parse(raw);
+      if (name === 'session')
+        return value && typeof value === 'object' && !Array.isArray(value)
+          ? value
+          : null;
+      return Array.isArray(value) ? value : [];
+    } catch (e) {
+      return name === 'session' ? null : [];
+    }
+  };
   for (const [name, records] of Object.entries({
     users,
     posts,
     comments,
     follows,
   })) {
-    if (localStorage.getItem(keys[name]) === null) save(name, records);
+    if (localStorage.getItem(keys[name]) === null) {
+      try {
+        save(name, records);
+      } catch (e) {
+        /* 首次写入失败时页面仍可打开，后续 save 会把错误交给调用方 */
+      }
+    }
+  }
+  const seedRecovery =
+    '45b1c088f7007234e2018b4e1ba016e57b3e8d014d24480ece53e7a2ca4149d6';
+  {
+    const storedUsers = read('users');
+    let patched = false;
+    for (const user of storedUsers) {
+      if (user && /^u[1-5]$/.test(user.id) && !user.recoveryHash) {
+        user.recoveryHash = seedRecovery;
+        patched = true;
+      }
+    }
+    if (patched) save('users', storedUsers);
   }
   function currentUser() {
     const session = read('session');
-    return (
-      read('users').find(
-        (u) => u.id === session?.userId && u.status === 'active',
-      ) || null
-    );
+    if (!session || !session.userId) return null;
+    const found = read('users').find((u) => u && u.id === session.userId);
+    if (!found || found.status !== 'active') return null;
+    return found;
   }
   function visiblePosts() {
     const me = currentUser()?.id;
     const follows = read('follows');
     const followsUser = (from, to) =>
-      follows.some((f) => f.followerId === from && f.followeeId === to);
+      follows.some(
+        (f) => f && f.followerId === from && f.followeeId === to,
+      );
     return read('posts')
       .filter(
         (p) =>
-          p.visibility === 'public' ||
-          (me &&
-            (p.authorId === me ||
-              (p.visibility === 'friends' &&
-                followsUser(me, p.authorId) &&
-                followsUser(p.authorId, me)))),
+          p &&
+          (p.visibility === 'public' ||
+            (me &&
+              (p.authorId === me ||
+                (p.visibility === 'friends' &&
+                  followsUser(me, p.authorId) &&
+                  followsUser(p.authorId, me))))),
       )
+      .map((p) => ({
+        ...p,
+        text: typeof p.text === 'string' ? p.text : '',
+        images: Array.isArray(p.images) ? p.images : [],
+        likes: Array.isArray(p.likes) ? p.likes : [],
+      }))
       .sort((a, b) => Date.parse(b.createTime) - Date.parse(a.createTime));
   }
   return { keys, read, save, currentUser, visiblePosts };

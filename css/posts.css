@@ -1,0 +1,212 @@
+@charset "UTF-8";
+/* 动态流 / 详情 / 发布：接 C 的 post-card.js，颜色走 A 的变量。 */
+
+.feed-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: var(--space-8);
+  align-items: start;
+  padding-block: var(--space-8) var(--space-16);
+}
+
+.feed-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.feed-toolbar button[aria-pressed="true"] {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+#stream {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stream-card .byline,
+.card--post .byline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) 0;
+}
+
+.author-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.post-avatar {
+  width: var(--avatar-md);
+  height: var(--avatar-md);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+  overflow: hidden;
+}
+
+.post-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scope,
+.muted {
+  color: var(--color-text-3);
+  font-size: var(--fs-sm);
+}
+
+.post-copy {
+  padding: var(--space-3) var(--space-5);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.topic-tag {
+  display: inline-block;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-pill);
+  padding: 2px 10px;
+  font-size: var(--fs-xs);
+}
+
+.post-gallery {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0 var(--space-5) var(--space-3);
+}
+
+.post-gallery img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.post-actions .action,
+.detail-link {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-2);
+  font-size: var(--fs-sm);
+}
+
+.post-actions .action:hover,
+.detail-link:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.notice:empty { display: none; }
+.notice:not(:empty) {
+  padding: 0 var(--space-5) var(--space-3);
+  color: var(--color-danger);
+  font-size: var(--fs-sm);
+}
+
+.topic-row,
+.topic-clear {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+
+.topic-row:hover,
+.topic-clear:hover {
+  background: var(--color-surface-2);
+}
+
+.hash { color: var(--color-primary); }
+
+.reply {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.editor {
+  padding: var(--space-6);
+  color: var(--color-text-2);
+}
+
+.compose-form label {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-2);
+  font-size: var(--fs-sm);
+}
+
+.compose-form textarea,
+.compose-form input,
+.compose-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.compose-form textarea,
+#reply-form textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+#reply-form textarea {
+  width: 100%;
+  min-height: 5rem;
+  margin: var(--space-3) 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+#image-preview img {
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: var(--radius-sm);
+}
+
+.e-file-warn {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  text-align: center;
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 899px) {
+  .feed-layout { grid-template-columns: 1fr; }
+}

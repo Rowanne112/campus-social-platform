@@ -26,15 +26,19 @@
       <nav class="site-nav" id="siteNav" aria-label="主导航">
         <a class="site-nav__link" href="index.html">首页</a>
         <a class="site-nav__link" href="search.html">发现</a>
+        <a class="site-nav__link" href="compose.html">发动态</a>
         <a class="site-nav__link is-active" href="user.html" aria-current="page">同学与关注</a>
         <a class="site-nav__link" href="profile.html">个人主页</a>
       </nav>
       <div class="site-header__actions">
         <a class="header-user" href="login.html">
-          <span class="avatar avatar--sm" aria-hidden="true">W</span>
+          <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar>
           <span class="header-user__name" data-user-nickname>游客</span>
         </a>
-        <button class="btn-icon" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">◐</button>
+        <button class="btn-icon" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
+          <svg data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+          <svg data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
       </div>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-controls="siteNav" aria-expanded="false">
         <span class="nav-toggle__bar" aria-hidden="true"></span><span class="nav-toggle__bar" aria-hidden="true"></span><span class="nav-toggle__bar" aria-hidden="true"></span>

@@ -50,8 +50,16 @@
         return { version: 1, records: { _guest: parsed } };
       }
       if (parsed && typeof parsed === 'object') {
-        if (parsed.records && typeof parsed.records === 'object') return parsed;
-        return { version: 1, records: parsed };
+        if (
+          parsed.records &&
+          typeof parsed.records === 'object' &&
+          !Array.isArray(parsed.records)
+        ) {
+          return { version: parsed.version || 1, records: parsed.records };
+        }
+        if (!('records' in parsed) && !('version' in parsed)) {
+          return { version: 1, records: parsed };
+        }
       }
       return { version: 1, records: {} };
     } catch (e) {
@@ -64,7 +72,8 @@
   }
 
   function daysOf(store, id) {
-    var list = store.records[id] || [];
+    var list = store && store.records ? store.records[id] : null;
+    if (!Array.isArray(list)) return [];
     return list.filter(function (k) {
       return /^\d{4}-\d{2}-\d{2}$/.test(k);
     });
@@ -81,8 +90,11 @@
     return count;
   }
 
-  var today = new Date();
-  var todayKey = keyOf(today);
+  function nowDate() {
+    return new Date();
+  }
+
+  var today = nowDate();
   var viewYear = today.getFullYear();
   var viewMonth = today.getMonth();
 
@@ -96,7 +108,7 @@
   var prevMonth = document.getElementById('prevMonth');
   var nextMonth = document.getElementById('nextMonth');
 
-  function renderCalendar(set) {
+  function renderCalendar(set, today, todayKey) {
     calTitle.textContent = viewYear + ' 年 ' + (viewMonth + 1) + ' 月';
     nextMonth.disabled = viewYear === today.getFullYear() && viewMonth === today.getMonth();
 
@@ -152,6 +164,8 @@
   }
 
   function render(message) {
+    var today = nowDate();
+    var todayKey = keyOf(today);
     var id = actorId();
     var store = loadStore();
     var days = daysOf(store, id);
@@ -178,10 +192,11 @@
     checkinBtn.disabled = !!set[todayKey];
     checkinBtn.textContent = set[todayKey] ? '今日已签到' : '今日签到';
     msg.textContent = message || '';
-    renderCalendar(set);
+    renderCalendar(set, today, todayKey);
   }
 
   checkinBtn.addEventListener('click', function () {
+    var todayKey = keyOf(nowDate());
     var id = actorId();
     var store = loadStore();
     var days = daysOf(store, id);
@@ -223,6 +238,7 @@
   });
 
   nextMonth.addEventListener('click', function () {
+    var today = nowDate();
     if (viewYear === today.getFullYear() && viewMonth === today.getMonth()) return;
     viewMonth += 1;
     if (viewMonth > 11) {

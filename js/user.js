@@ -27,8 +27,15 @@
   }
 
   async function digest(value) {
-    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
-    return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+    if (!crypto.subtle) {
+      throw Error('请用本地服务器打开本站（不要双击 html 文件），否则无法登录。');
+    }
+    try {
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+      return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+    } catch (e) {
+      throw Error('请用本地服务器打开本站（不要双击 html 文件），否则无法登录。');
+    }
   }
 
   function strong(password) {
@@ -140,15 +147,16 @@
     const portrait = byId('portrait');
     portrait.onerror = () => { portrait.onerror = null; portrait.src = defaultAvatar; };
     try { portrait.src = avatarURL(user.avatar); } catch { portrait.src = defaultAvatar; }
-    for (const name of ['nickname','sid','bio']) byId(name).textContent = user[name];
-    byId('tags').replaceChildren(...user.tags.map(tag => {
+    for (const name of ['nickname','sid','bio']) byId(name).textContent = user[name] || '';
+    const tags = Array.isArray(user.tags) ? user.tags : [];
+    byId('tags').replaceChildren(...tags.map(tag => {
       const span = document.createElement('span');
       span.textContent = tag;
       return span;
     }));
     const form = byId('profile');
     for (const key of ['nickname','avatar','bio','tags']) {
-      form.elements[key].value = key === 'tags' ? user.tags.join('、') : user[key];
+      form.elements[key].value = key === 'tags' ? tags.join('、') : (user[key] || '');
     }
     if (user.avatar === defaultAvatar) form.elements.avatar.value = '';
     byId('edit').onclick = () => { form.hidden = !form.hidden; if (!form.hidden) form.elements.nickname.focus(); };
@@ -215,6 +223,12 @@
             if (!confirm('确定对「' + user.nickname + '」执行' + label + '？')) return;
             const changes = label === '重置资料' ? { ...defaultProfile, nickname: '校园用户' } : { status: banned ? 'active' : 'banned' };
             update(user.id, changes);
+            if (changes.status === 'banned') {
+              const session = db.read('session');
+              if (session && session.userId === user.id) {
+                localStorage.removeItem(db.keys.session);
+              }
+            }
             admin();
             notify('已完成' + label + '。');
           } catch (error) { notify(error.message); }
