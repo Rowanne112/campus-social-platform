@@ -1026,3 +1026,12 @@ html[data-theme="dark"] [data-icon="moon"] {
 
 html[data-theme="dark"] { color-scheme: dark; }
 html[data-theme="light"] { color-scheme: light; }
+
+.e-file-warn {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  text-align: center;
+  font-size: var(--fs-sm);
+}

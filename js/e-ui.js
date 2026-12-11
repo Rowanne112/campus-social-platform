@@ -57,7 +57,18 @@
     });
   }
 
+  function warnFileProtocol() {
+    if (location.protocol !== 'file:') return;
+    if (document.querySelector('.e-file-warn')) return;
+    var bar = document.createElement('p');
+    bar.className = 'e-file-warn';
+    bar.setAttribute('role', 'status');
+    bar.textContent = '请用本地服务器打开本站（例如 python -m http.server 4173），双击 html 会导致登录和夜间模式无法跨页。';
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
   function boot() {
+    warnFileProtocol();
     fillHeader();
     bindChrome();
     if (window.ETheme && ETheme.bindToggles) ETheme.bindToggles();

@@ -23,31 +23,31 @@
   }
 
   function collect() {
-    var storedUsers = readStore('users');
-    var storedPosts = readStore('posts');
-    var storedComments = readStore('comments');
-    var live = !!(storedUsers && storedUsers.length && storedPosts && storedPosts.length);
-
-    if (live) {
-      var posts = CampusData.visiblePosts ? CampusData.visiblePosts() : storedPosts;
+    if (window.CampusData) {
+      var storedUsers = readStore('users') || [];
+      var storedPosts = readStore('posts') || [];
+      var storedComments = readStore('comments') || [];
+      var posts = CampusData.visiblePosts
+        ? CampusData.visiblePosts()
+        : storedPosts;
       return {
-        live: true,
+        live: !!(storedUsers.length && storedPosts.length),
         users: storedUsers.filter(function (u) {
-          return u.status !== 'banned';
+          return u && u.status !== 'banned';
         }),
-        posts: posts,
-        comments: storedComments || []
+        posts: Array.isArray(posts) ? posts : [],
+        comments: storedComments
       };
     }
 
     var fb = window.EFallback || { users: [], posts: [], comments: [] };
     return {
       live: false,
-      users: fb.users.slice(),
-      posts: fb.posts.filter(function (p) {
-        return p.visibility === 'public';
+      users: (fb.users || []).slice(),
+      posts: (fb.posts || []).filter(function (p) {
+        return p && p.visibility === 'public';
       }),
-      comments: fb.comments.slice()
+      comments: (fb.comments || []).slice()
     };
   }
 
@@ -108,7 +108,7 @@
 
   function initial(name) {
     var s = String(name || '校');
-    return s.charAt(0);
+    return Array.from(s)[0] || '校';
   }
 
   function safeImage(value) {
@@ -146,10 +146,13 @@
   var sourceEl = document.getElementById('dataSource');
   var emptyEl = document.getElementById('emptyState');
 
-  sourceEl.textContent = data.live
-    ? '正在使用校园圈里的同学和动态'
-    : '演示数据（未写入本地）';
-  sourceEl.classList.toggle('is-fallback', !data.live);
+  function relabelSource() {
+    sourceEl.textContent = data.live
+      ? '正在使用校园圈里的同学和动态'
+      : '演示数据（未写入本地）';
+    sourceEl.classList.toggle('is-fallback', !data.live);
+  }
+  relabelSource();
 
   function userHay(user) {
     return haystack([
@@ -274,6 +277,7 @@
   });
 
   input.addEventListener('input', function () {
+    if (headerInput) headerInput.value = input.value;
     search(input.value, false);
   });
 
@@ -296,4 +300,14 @@
   input.value = initialQ;
   if (headerInput) headerInput.value = initialQ;
   search(initialQ, false);
+
+  function reloadData() {
+    data = collect();
+    authors = userMap(data.users);
+    replies = commentCount(data.comments);
+    relabelSource();
+    search(input.value, false);
+  }
+  window.addEventListener('storage', reloadData);
+  window.addEventListener('campus:posts', reloadData);
 })();

@@ -72,6 +72,16 @@ window.CampusPosts = (() => {
       : error.message;
   }
   function card(post, full = false) {
+    post = {
+      id: post && post.id,
+      authorId: post && post.authorId,
+      text: post && typeof post.text === 'string' ? post.text : '',
+      images: post && Array.isArray(post.images) ? post.images : [],
+      likes: post && Array.isArray(post.likes) ? post.likes : [],
+      topic: (post && post.topic) || '',
+      visibility: (post && post.visibility) || 'public',
+      createTime: post && post.createTime,
+    };
     const box = el('article', 'card card--post stream-card');
     const by = author(post.authorId);
     const header = el('header', 'byline');

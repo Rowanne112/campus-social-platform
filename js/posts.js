@@ -6,7 +6,8 @@
   const page = document.body.dataset.page;
   const me = () => db.currentUser();
   const identity = () => {
-    $('#identity').textContent = me()?.nickname || '游客浏览';
+    const node = $('#identity');
+    if (node) node.textContent = me()?.nickname || '游客浏览';
   };
   function empty(message) {
     return el('p', 'card editor', message);
@@ -122,6 +123,10 @@
       const text = $('#reply').value.trim();
       if (!text) {
         note.textContent = '请输入评论内容。';
+        return;
+      }
+      if (text.length > 500) {
+        note.textContent = '评论最多 500 字。';
         return;
       }
       try {
@@ -251,6 +256,7 @@
           return;
         }
         if (!text) throw Error('请输入动态正文。');
+        if (text.length > 2000) throw Error('动态最多 2000 字。');
         const image = upload || urlValue();
         const post = {
           id: crypto.randomUUID(),
@@ -263,7 +269,7 @@
           likes: [],
         };
         db.save('posts', [post, ...db.read('posts')]);
-        location.assign('feed.html');
+        location.assign('post-detail.html?id=' + encodeURIComponent(post.id));
       } catch (e) {
         note.textContent = errorText(e);
       }
@@ -275,7 +281,9 @@
       ? timeline()
       : page === 'compose'
         ? compose()
-        : detailPage();
+        : page === 'detail'
+          ? detailPage()
+          : function () {};
   function refresh() {
     identity();
     render();
