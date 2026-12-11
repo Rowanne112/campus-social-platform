@@ -11,7 +11,7 @@
 | `checkin.html` + `js/e-checkin.js` | 连续 / 累计 / 月历 / 今日不可重复 |
 | `js/e-theme.js` | 读写 `campus_theme`，写 `html[data-theme]` |
 | `js/e-data.js` | demo fallback only，不写 localStorage |
-| `js/e-ui.js` | E 页 header 昵称与菜单 |
+| `js/e-ui.js` | 全站 header 昵称与菜单 |
 | `css/e-innovation.css` | 仅零件样式，颜色走 A 的变量 |
 | `docs/demo-script.md` | 演示顺序、测试账号、待联调项 |
 
@@ -30,3 +30,5 @@
 ```
 
 夜间模式 = 给 `<html>` 设置 `data-theme="dark"`。不要再做一套全站皮肤。
+
+登录、注册、个人主页、用户管理已挂 `e-theme.js`，与搜索/设置/打卡共用 `campus_theme`。

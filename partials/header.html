@@ -2,7 +2,9 @@
      公共 Header · 片段（复制到每个页面 <body> 的第一行）
      --------------------------------------------------------------------------
      配套样式在 css/theme.css 的「8. 公共 Header」段，请勿在页面里另写 header 样式。
-     页面引入顺序：<link rel="stylesheet" href="css/theme.css"> 放在 <head> 里最前。
+     页面引入顺序：<script src="js/e-theme.js"></script> 后跟
+         <link rel="stylesheet" href="css/theme.css">
+     夜间开关 #themeToggle 由 e-theme.js 绑定，换色走 [data-theme="dark"]。
 
      【每个页面只需要改两处】
        1. 给当前页对应的 .site-nav__link 加 is-active（并同步 aria-current="page"）
@@ -32,7 +34,7 @@
     <div class="site-header__actions">
       <!-- 站内搜索外壳（成员 E 的 search.html 可直接复用，或改成跳转链接） -->
       <form class="header-search" action="search.html" method="get" role="search">
-        <span aria-hidden="true">🔍</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
         <label class="sr-only" for="headerSearchInput">站内搜索</label>
         <input id="headerSearchInput" type="search" name="q" placeholder="搜动态 / 找人" autocomplete="off" />
       </form>
@@ -50,7 +52,8 @@
 
       <!-- 夜间模式开关（成员 E 负责实现，样式变量已就绪） -->
       <button class="btn-icon" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
-        <span aria-hidden="true">🌙</span>
+        <svg data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+        <svg data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
     </div>
 

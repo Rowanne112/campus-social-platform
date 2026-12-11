@@ -1,5 +1,5 @@
 /*
- * e-ui.js — E 页面公共壳：填 header 昵称、移动端菜单、滚动描边。
+ * e-ui.js — 全站公共壳：填 header 昵称、移动端菜单、滚动描边。
  * 不改 B/C 键名，只读 CampusData.currentUser()。
  */
 (function () {

@@ -987,3 +987,42 @@ hr {
   body { background: #fff; color: #000; }
   .card { box-shadow: none; border-color: #ccc; }
 }
+
+/* ==========================================================================
+   12. 全站补齐（夜间开关 / 图标 / 标题折行）
+   --------------------------------------------------------------------------
+   颜色与圆角仍用上文 token。成员 E 的 e-theme.js 给 html 写 data-theme。
+   ========================================================================== */
+h1 { text-wrap: balance; }
+
+#themeToggle {
+  width: 44px;
+  height: 44px;
+}
+
+.btn-icon svg,
+.header-search svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.header-search svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-3);
+}
+
+html:not([data-theme="dark"]) [data-icon="sun"],
+html[data-theme="dark"] [data-icon="moon"] {
+  display: none;
+}
+
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
