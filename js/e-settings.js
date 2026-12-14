@@ -34,10 +34,10 @@
     themeSwitch.setAttribute('aria-checked', isDark ? 'true' : 'false');
     themeThumb.textContent = isDark ? '夜' : '日';
     themeDesc.textContent = isDark
-      ? '当前为夜间模式。再点一次切回日间。配色走 A 的 css/theme.css 变量。'
-      : '当前为日间模式。打开开关后，A 的 theme.css 会换成暗色变量。';
+      ? '当前为夜间模式。再点一次切回日间。'
+      : '当前为日间模式。打开开关后页面换成深色。';
     themeStatus.textContent = '当前主题：' + (isDark ? '夜间' : '日间');
-    kvTheme.textContent = theme;
+    kvTheme.textContent = isDark ? '夜间' : '日间';
     kvCheckin.textContent = readCheckin();
     var light = document.getElementById('previewLight');
     var dark = document.getElementById('previewDark');

@@ -28,7 +28,10 @@ window.CampusSocialUI = (() => {
   }
   function empty(title, text, action) {
     const box = el('div', 'd-empty card');
-    box.append(el('span', 'd-empty-mark', '✦'), el('h3', '', title), el('p', '', text));
+    const mark = el('span', 'd-empty-mark');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>';
+    box.append(mark, el('h3', '', title), el('p', '', text));
     if (action) box.append(action);
     return box;
   }

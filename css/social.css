@@ -54,7 +54,8 @@
 .d-social .notice { margin: 0; color: var(--color-danger); font-size: var(--fs-sm); }
 .d-social .notice:empty { display: none; }
 .d-social .d-empty { text-align: center; align-items: center; padding: var(--space-12) var(--space-6); gap: var(--space-3); }
-.d-social .d-empty-mark { color: var(--color-primary); font-size: var(--fs-3xl); }
+.d-social .d-empty-mark { color: var(--color-primary); display: grid; place-items: center; }
+.d-social .d-empty-mark svg { width: 40px; height: 40px; fill: currentColor; }
 .d-social .d-empty h3, .d-social .d-empty p { margin: 0; }
 .d-social .d-empty p { color: var(--color-text-2); max-width: 380px; }
 .d-social .d-empty .btn { margin-top: var(--space-3); }
