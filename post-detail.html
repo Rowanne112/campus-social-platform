@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>动态详情 · 校园圈</title>
+  <title>Post details · Campus Circle</title>
   <script src="js/e-theme.js"></script>
   <link rel="icon" href="assets/avatar-default.svg">
   <link rel="stylesheet" href="css/theme.css">
@@ -11,52 +11,31 @@
   <script defer src="js/data.js"></script>
   <script defer src="js/post-card.js"></script>
   <script defer src="js/posts.js"></script>
+  <script defer src="js/layout.js"></script>
   <script defer src="js/e-ui.js"></script>
 </head>
 <body data-page="detail">
-  <a class="sr-only" href="#main">跳到主要内容</a>
-  <header class="site-header" id="siteHeader">
+  <a class="sr-only" href="#main">Skip to main content</a>
+  <header class="site-header" data-shared-header>
     <div class="container site-header__inner">
-      <a class="site-brand" href="index.html" aria-label="Campus Circle — campus social platform, back to Home">
-        <span class="site-brand__mark" aria-hidden="true">W</span>
-        <span class="site-brand__text">Campus Circle<small>Campus Social</small></span>
-      </a>
-      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-        <a class="site-nav__link" href="index.html">Home</a>
-        <a class="site-nav__link" href="search.html">Discover</a>
-        <a class="site-nav__link" href="compose.html">New Post</a>
-        <a class="site-nav__link" href="user.html">Following</a>
-        <a class="site-nav__link" href="profile.html">Profile</a>
-      </nav>
-      <div class="site-header__actions">
-        <a class="header-user" href="login.html">
-          <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar>
-          <span class="header-user__name" data-user-nickname>Guest</span>
-        </a>
-        <button class="btn-icon" id="themeToggle" type="button" aria-label="Toggle dark mode">
-          <svg data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
-          <svg data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        </button>
-      </div>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-controls="siteNav" aria-expanded="false">
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-      </button>
+      <a href="index.html">Home</a>
+      <a href="feed.html">Post Feed</a>
     </div>
   </header>
   <main id="main" class="container page container--narrow">
-    <p class="text-muted text-sm" id="identity">游客浏览</p>
+    <p class="text-muted text-sm" id="identity">Browsing as a guest</p>
     <article id="article"></article>
-    <section id="comments" class="card card__body mt-6">
-      <h2>评论 <span id="reply-count">0</span></h2>
-      <div id="replies"></div>
-      <form id="reply-form">
-        <label class="sr-only" for="reply">评论</label>
-        <textarea id="reply" maxlength="500" rows="3" placeholder="说点什么"></textarea>
-        <p id="reply-note" class="text-muted text-sm" role="status"></p>
-        <button class="btn btn--primary" type="submit">发表评论</button>
-      </form>
+    <section id="comments" hidden>
+      <div class="card card__body mt-6">
+        <h2>Comments <span id="reply-count">0</span></h2>
+        <div id="replies"></div>
+        <form id="reply-form">
+          <label class="sr-only" for="reply">Comment</label>
+          <textarea id="reply" maxlength="500" rows="3" placeholder="Write a comment…"></textarea>
+          <p id="reply-note" class="text-muted text-sm" role="status"></p>
+          <button class="btn btn--primary" type="submit">Post comment</button>
+        </form>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
