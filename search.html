@@ -19,33 +19,33 @@
 
   <header class="site-header" id="siteHeader">
     <div class="container site-header__inner">
-      <a class="site-brand" href="index.html" aria-label="校园圈，返回首页">
+      <a class="site-brand" href="index.html" aria-label="Campus Circle — campus social platform, back to Home">
         <span class="site-brand__mark" aria-hidden="true">W</span>
-        <span class="site-brand__text">校园圈<small>Campus Social</small></span>
+        <span class="site-brand__text">Campus Circle<small>Campus Social</small></span>
       </a>
-      <nav class="site-nav" id="siteNav" aria-label="主导航">
-        <a class="site-nav__link" href="index.html">首页</a>
-        <a class="site-nav__link is-active" href="search.html" aria-current="page">发现</a>
-        <a class="site-nav__link" href="compose.html">发动态</a>
-        <a class="site-nav__link" href="checkin.html">打卡</a>
-        <a class="site-nav__link" href="profile.html">个人主页</a>
-        <a class="site-nav__link" href="settings.html">设置</a>
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a class="site-nav__link" href="index.html">Home</a>
+        <a class="site-nav__link is-active" href="search.html" aria-current="page">Discover</a>
+        <a class="site-nav__link" href="compose.html">New Post</a>
+        <a class="site-nav__link" href="checkin.html">Check-in</a>
+        <a class="site-nav__link" href="profile.html">Profile</a>
+        <a class="site-nav__link" href="settings.html">Settings</a>
       </nav>
       <div class="site-header__actions">
         <form class="header-search" action="search.html" method="get" role="search">
-          <label class="sr-only" for="headerSearchInput">站内搜索</label>
-          <input id="headerSearchInput" type="search" name="q" placeholder="搜动态 / 找人" autocomplete="off">
+          <label class="sr-only" for="headerSearchInput">Search the site</label>
+          <input id="headerSearchInput" type="search" name="q" placeholder="Search posts / people" autocomplete="off">
         </form>
-        <a class="header-user" href="login.html" title="个人主页">
+        <a class="header-user" href="login.html" title="Profile">
           <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar>
-          <span class="header-user__name" data-user-nickname>游客</span>
+          <span class="header-user__name" data-user-nickname>Guest</span>
         </a>
-        <button class="btn-icon" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
+        <button class="btn-icon" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
           <svg class="e-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
           <svg class="e-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
       </div>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-controls="siteNav" aria-expanded="false">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-controls="siteNav" aria-expanded="false">
         <span class="nav-toggle__bar" aria-hidden="true"></span>
         <span class="nav-toggle__bar" aria-hidden="true"></span>
         <span class="nav-toggle__bar" aria-hidden="true"></span>
@@ -115,34 +115,34 @@
       <div class="site-footer__brand">
         <a class="site-brand" href="index.html">
           <span class="site-brand__mark" aria-hidden="true">W</span>
-          <span class="site-brand__text">校园圈<small>Campus Social</small></span>
+          <span class="site-brand__text">Campus Circle<small>Campus Social</small></span>
         </a>
-        <p class="site-footer__desc">五 w 匠队出品。一个属于校园的分享与交友空间。</p>
+        <p class="site-footer__desc">Built by Team 5W — a space for sharing and making friends on campus.</p>
       </div>
-      <nav class="site-footer__col" aria-label="页面导航">
-        <h2 class="site-footer__title">逛逛</h2>
-        <a href="index.html">首页动态</a>
-        <a href="search.html">发现 / 搜索</a>
-        <a href="checkin.html">打卡签到</a>
-        <a href="compose.html">发布动态</a>
+      <nav class="site-footer__col" aria-label="Site navigation">
+        <h2 class="site-footer__title">Explore</h2>
+        <a href="index.html">Home Feed</a>
+        <a href="search.html">Discover / Search</a>
+        <a href="checkin.html">Check-in</a>
+        <a href="compose.html">New Post</a>
       </nav>
-      <nav class="site-footer__col" aria-label="账号导航">
-        <h2 class="site-footer__title">我的</h2>
-        <a href="profile.html">个人主页</a>
-        <a href="settings.html">设置</a>
-        <a href="login.html">登录</a>
-        <a href="register.html">注册</a>
+      <nav class="site-footer__col" aria-label="Account navigation">
+        <h2 class="site-footer__title">My Account</h2>
+        <a href="profile.html">Profile</a>
+        <a href="settings.html">Settings</a>
+        <a href="login.html">Log In</a>
+        <a href="register.html">Sign Up</a>
       </nav>
-      <nav class="site-footer__col" aria-label="关于本站">
-        <h2 class="site-footer__title">关于</h2>
-        <a href="docs/demo-script.md">演示脚本</a>
-        <a href="CONTRIBUTING.md">协作规范</a>
-        <a href="admin-users.html">用户管理</a>
+      <nav class="site-footer__col" aria-label="About this site">
+        <h2 class="site-footer__title">About</h2>
+        <a href="docs/demo-script.md">Demo Script</a>
+        <a href="CONTRIBUTING.md">Contribution Guide</a>
+        <a href="admin-users.html">User Management</a>
       </nav>
     </div>
     <div class="container site-footer__bottom">
-      <p>© 2026 五 w 匠队 · 数据仅存于浏览器本地</p>
-      <p>HTML5 + CSS3 + 原生 JS · UTF-8</p>
+      <p>© 2026 Team 5W · All data stays in your browser</p>
+      <p>HTML5 + CSS3 + Vanilla JS · UTF-8</p>
     </div>
   </footer>
 </body>
