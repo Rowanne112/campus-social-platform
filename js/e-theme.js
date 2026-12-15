@@ -81,7 +81,9 @@
   function syncButtons(theme) {
     var current = theme || get();
     var isDark = current === DARK;
-    var label = isDark ? '切换到日间模式' : '切换到夜间模式';
+    var label = document.documentElement.lang === 'en'
+      ? (isDark ? 'Switch to light mode' : 'Switch to dark mode')
+      : (isDark ? '切换到日间模式' : '切换到夜间模式');
     var nodes = global.document.querySelectorAll('#themeToggle, [data-theme-toggle]');
     Array.prototype.forEach.call(nodes, function (btn) {
       btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');

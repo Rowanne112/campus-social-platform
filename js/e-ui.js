@@ -5,6 +5,8 @@
 (function () {
   'use strict';
 
+  var english = document.documentElement.lang === 'en';
+
   function currentUser() {
     try {
       return window.CampusData && CampusData.currentUser ? CampusData.currentUser() : null;
@@ -17,12 +19,12 @@
     var me = currentUser();
     var names = document.querySelectorAll('[data-user-nickname]');
     Array.prototype.forEach.call(names, function (node) {
-      node.textContent = me ? me.nickname : '游客';
+      node.textContent = me ? me.nickname : (english ? 'Guest' : '游客');
     });
     var avatars = document.querySelectorAll('[data-user-avatar]');
     Array.prototype.forEach.call(avatars, function (img) {
       img.src = me && me.avatar ? me.avatar : 'assets/avatar-default.svg';
-      img.alt = me ? me.nickname + ' 的头像' : '';
+      img.alt = me ? (english ? 'Avatar of ' + me.nickname : me.nickname + ' 的头像') : '';
     });
     var userLink = document.querySelector('.header-user');
     if (userLink) userLink.href = me ? 'profile.html' : 'login.html';
@@ -44,7 +46,9 @@
         var open = header.getAttribute('data-nav-open') === 'true';
         header.setAttribute('data-nav-open', String(!open));
         toggle.setAttribute('aria-expanded', String(!open));
-        toggle.setAttribute('aria-label', open ? '展开导航菜单' : '收起导航菜单');
+        toggle.setAttribute('aria-label', english
+          ? (open ? 'Open navigation menu' : 'Close navigation menu')
+          : (open ? '展开导航菜单' : '收起导航菜单'));
       });
     }
 
@@ -52,7 +56,10 @@
       if (header.getAttribute('data-nav-open') !== 'true') return;
       if (!header.contains(e.target)) {
         header.setAttribute('data-nav-open', 'false');
-        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        if (toggle) {
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', english ? 'Open navigation menu' : '展开导航菜单');
+        }
       }
     });
   }
@@ -63,12 +70,15 @@
     var bar = document.createElement('p');
     bar.className = 'e-file-warn';
     bar.setAttribute('role', 'status');
-    bar.textContent = '请用本地服务器打开本站（例如 python -m http.server 4173），双击 html 会导致登录和夜间模式无法跨页。';
+    bar.textContent = english
+      ? 'Open this site through a local server to keep your login and theme across pages.'
+      : '请用本地服务器打开本站（例如 python -m http.server 4173），双击 html 会导致登录和夜间模式无法跨页。';
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
-  function boot() {
+  async function boot() {
     warnFileProtocol();
+    if (window.campusHeaderReady) await window.campusHeaderReady;
     fillHeader();
     bindChrome();
     if (window.ETheme && ETheme.bindToggles) ETheme.bindToggles();

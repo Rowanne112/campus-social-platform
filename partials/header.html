@@ -1,18 +1,4 @@
-<!-- ==========================================================================
-     公共 Header · 片段（复制到每个页面 <body> 的第一行）
-     --------------------------------------------------------------------------
-     配套样式在 css/theme.css 的「8. 公共 Header」段，请勿在页面里另写 header 样式。
-     页面引入顺序：<script src="js/e-theme.js"></script> 后跟
-         <link rel="stylesheet" href="css/theme.css">
-     夜间开关 #themeToggle 由 e-theme.js 绑定，换色走 [data-theme="dark"]。
-
-     文案规范：页面可见文案与无障碍文本（aria-label / title / placeholder）一律英文，
-     中文只保留在代码注释里。
-
-     【每个页面只需要改两处】
-       1. 给当前页对应的 .site-nav__link 加 is-active（并同步 aria-current="page"）
-       2. 未登录时把 .header-user 换成 .btn--primary / .btn--ghost 登录注册按钮组
-     ========================================================================== -->
+<!-- Shared header for root pages. Load js/layout.js before js/e-ui.js. -->
 <header class="site-header" id="siteHeader">
   <div class="container site-header__inner">
     <!-- 品牌区：点击回首页 -->
@@ -26,11 +12,12 @@
 
     <!-- 主导航 -->
     <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-      <a class="site-nav__link is-active" href="index.html" aria-current="page">Home</a>
+      <a class="site-nav__link" href="index.html">Home</a>
       <a class="site-nav__link" href="search.html">Discover</a>
       <a class="site-nav__link" href="compose.html">New Post</a>
       <a class="site-nav__link" href="user.html">Following</a>
       <a class="site-nav__link" href="profile.html">Profile</a>
+      <a class="site-nav__link" href="feed.html">Post Feed</a>
     </nav>
 
     <!-- 右侧操作区 -->
@@ -43,15 +30,10 @@
       </form>
 
       <!-- 已登录：头像 + 昵称（昵称和头像由 JS 按 campus_session 填入） -->
-      <a class="header-user" href="profile.html" title="Profile">
+      <a class="header-user" href="login.html">
         <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar />
         <span class="header-user__name" data-user-nickname>Guest</span>
       </a>
-
-      <!-- 未登录时改用下面这组按钮（把上面 .header-user 注释掉）:
-      <a class="btn btn--ghost btn--sm" href="login.html">Log In</a>
-      <a class="btn btn--primary btn--sm" href="register.html">Sign Up</a>
-      -->
 
       <!-- 夜间模式开关（成员 E 负责实现，样式变量已就绪） -->
       <button class="btn-icon" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -69,38 +51,3 @@
     </button>
   </div>
 </header>
-
-<!-- 公共 header 交互脚本：共 20 行，各页面原样保留即可（不要重复写） -->
-<script>
-  (function () {
-    var header = document.getElementById('siteHeader');
-    var toggle = document.getElementById('navToggle');
-    if (!header) return;
-
-    // 1. 滚动加深描边
-    var onScroll = function () {
-      header.classList.toggle('is-scrolled', window.scrollY > 4);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    // 2. 移动端菜单展开 / 收起
-    if (toggle) {
-      toggle.addEventListener('click', function () {
-        var open = header.getAttribute('data-nav-open') === 'true';
-        header.setAttribute('data-nav-open', String(!open));
-        toggle.setAttribute('aria-expanded', String(!open));
-        toggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
-      });
-    }
-
-    // 3. 点击菜单外区域自动收起（手机上体验更好）
-    document.addEventListener('click', function (e) {
-      if (header.getAttribute('data-nav-open') !== 'true') return;
-      if (!header.contains(e.target)) {
-        header.setAttribute('data-nav-open', 'false');
-        if (toggle) toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  })();
-</script>

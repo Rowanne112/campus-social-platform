@@ -7,7 +7,7 @@
   const me = () => db.currentUser();
   const identity = () => {
     const node = $('#identity');
-    if (node) node.textContent = me()?.nickname || '游客浏览';
+    if (node) node.textContent = me()?.nickname || 'Browsing as a guest';
   };
   function empty(message) {
     return el('p', 'card editor', message);
@@ -17,7 +17,7 @@
     let mode = 'all',
       topic = '';
     const buttons = [...document.querySelectorAll('[data-mode]')];
-    $('#today').textContent = new Date().toLocaleDateString('zh-CN', {
+    $('#today').textContent = new Date().toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
@@ -38,7 +38,7 @@
         button.append(
           el('span', 'hash', '#'),
           el('strong', '', name),
-          el('small', '', total + ' 条'),
+          el('small', '', total + (total === 1 ? ' post' : ' posts')),
         );
         button.onclick = () => {
           topic = name;
@@ -50,7 +50,7 @@
       $('#active-topic').replaceChildren();
       if (topic) {
         const clear = el('button', 'topic-clear', '# ' + topic + ' ×');
-        clear.ariaLabel = '清除话题筛选';
+        clear.ariaLabel = 'Clear topic filter';
         clear.onclick = () => {
           topic = '';
           render();
@@ -68,8 +68,8 @@
         $('#stream').append(
           empty(
             mode === 'mine' && !me()
-              ? '登录后可查看自己的动态。'
-              : '这里还没有动态。',
+              ? 'Sign in to see your posts.'
+              : 'No posts yet.',
           ),
         );
       buttons.forEach((b) =>
@@ -94,12 +94,12 @@
       const post = db.visiblePosts().find((p) => p.id === id);
       $('#comments').hidden = !post;
       $('#article').replaceChildren(
-        post ? card(post, true) : empty('这条动态已删除，或当前身份无权查看。'),
+        post ? card(post, true) : empty('This post was deleted or is unavailable to you.'),
       );
       if (!post) return;
       const replies = db
         .read('comments')
-        .filter((c) => c.postId === id)
+        .filter((c) => c?.postId === id)
         .sort((a, b) => Date.parse(a.createTime) - Date.parse(b.createTime));
       $('#reply-count').textContent = replies.length;
       $('#replies').replaceChildren(
@@ -114,19 +114,19 @@
         }),
       );
       if (!replies.length)
-        $('#replies').append(el('p', 'reply muted', '还没有评论。'));
+        $('#replies').append(el('p', 'reply muted', 'No comments yet.'));
       $('#reply-form button').disabled = $('#reply').disabled = !me();
-      note.textContent = me() ? '' : '游客可浏览公开评论，登录后可发表评论。';
+      note.textContent = me() ? '' : 'Sign in to leave a comment.';
     }
     $('#reply-form').onsubmit = (event) => {
       event.preventDefault();
       const text = $('#reply').value.trim();
       if (!text) {
-        note.textContent = '请输入评论内容。';
+        note.textContent = 'Please enter a comment.';
         return;
       }
       if (text.length > 500) {
-        note.textContent = '评论最多 500 字。';
+        note.textContent = 'Comments can be up to 500 characters.';
         return;
       }
       try {
@@ -152,8 +152,8 @@
 
   async function thumbnail(file) {
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type))
-      throw Error('请选择 JPG、PNG 或 WebP 图片。');
-    if (file.size > 12 * 1024 * 1024) throw Error('请选择 12 MB 以内的图片。');
+      throw Error('Choose a JPG, PNG or WebP image.');
+    if (file.size > 12 * 1024 * 1024) throw Error('Choose an image up to 12 MB.');
     const bitmap = await createImageBitmap(file);
     const ratio = Math.min(1, 960 / Math.max(bitmap.width, bitmap.height));
     const canvas = document.createElement('canvas');
@@ -176,7 +176,9 @@
       revision = 0;
     function controls() {
       $('#publish').disabled = !me() || loading;
-      if (!me()) note.textContent = '请先登录，再发布动态。';
+      const prompt = 'Sign in to publish a post.';
+      if (!me()) note.textContent = prompt;
+      else if (note.textContent === prompt) note.textContent = '';
     }
     function preview(src) {
       const box = $('#image-preview');
@@ -184,9 +186,9 @@
       if (src) {
         const img = el('img');
         img.src = src;
-        img.alt = '待发布配图预览';
+        img.alt = 'Image preview';
         img.onerror = () =>
-          img.replaceWith(el('p', 'muted', '无法预览图片，请检查链接。'));
+          img.replaceWith(el('p', 'muted', 'Image preview unavailable. Check the URL.'));
         box.append(img);
       }
     }
@@ -194,7 +196,7 @@
       if (!link.value.trim()) return '';
       const url = new URL(link.value.trim());
       if (!['https:', 'http:'].includes(url.protocol))
-        throw Error('请输入 http 或 https 图片链接。');
+        throw Error('Enter an HTTP or HTTPS image URL.');
       return url.href;
     }
     content.oninput = () => {
@@ -221,7 +223,7 @@
           photo.value = '';
           note.textContent =
             e.name === 'InvalidStateError'
-              ? '这张图片无法解码，请重新选择。'
+              ? 'This image could not be read. Choose another file.'
               : errorText(e);
         }
       } finally {
@@ -232,6 +234,7 @@
       }
     };
     link.oninput = () => {
+      note.textContent = '';
       revision++;
       upload = '';
       photo.value = '';
@@ -243,7 +246,7 @@
       try {
         preview(urlValue());
       } catch {
-        note.textContent = '请检查图片链接。';
+        note.textContent = 'Check the image URL.';
       }
     };
     $('#compose').onsubmit = (event) => {
@@ -255,8 +258,8 @@
           controls();
           return;
         }
-        if (!text) throw Error('请输入动态正文。');
-        if (text.length > 2000) throw Error('动态最多 2000 字。');
+        if (!text) throw Error('Please enter some text.');
+        if (text.length > 2000) throw Error('Posts can be up to 2,000 characters.');
         const image = upload || urlValue();
         const post = {
           id: crypto.randomUUID(),

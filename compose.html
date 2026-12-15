@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>发动态 · 校园圈</title>
+  <title>New Post · Campus Circle</title>
   <script src="js/e-theme.js"></script>
   <link rel="icon" href="assets/avatar-default.svg">
   <link rel="stylesheet" href="css/theme.css">
@@ -11,62 +11,39 @@
   <script defer src="js/data.js"></script>
   <script defer src="js/post-card.js"></script>
   <script defer src="js/posts.js"></script>
+  <script defer src="js/layout.js"></script>
   <script defer src="js/e-ui.js"></script>
 </head>
 <body data-page="compose">
-  <a class="sr-only" href="#main">跳到主要内容</a>
-  <header class="site-header" id="siteHeader">
+  <a class="sr-only" href="#main">Skip to main content</a>
+  <header class="site-header" data-shared-header>
     <div class="container site-header__inner">
-      <a class="site-brand" href="index.html" aria-label="Campus Circle — campus social platform, back to Home">
-        <span class="site-brand__mark" aria-hidden="true">W</span>
-        <span class="site-brand__text">Campus Circle<small>Campus Social</small></span>
-      </a>
-      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-        <a class="site-nav__link" href="index.html">Home</a>
-        <a class="site-nav__link" href="search.html">Discover</a>
-        <a class="site-nav__link is-active" href="compose.html" aria-current="page">New Post</a>
-        <a class="site-nav__link" href="user.html">Following</a>
-        <a class="site-nav__link" href="profile.html">Profile</a>
-      </nav>
-      <div class="site-header__actions">
-        <a class="header-user" href="login.html">
-          <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar>
-          <span class="header-user__name" data-user-nickname>Guest</span>
-        </a>
-        <button class="btn-icon" id="themeToggle" type="button" aria-label="Toggle dark mode">
-          <svg data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
-          <svg data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        </button>
-      </div>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-controls="siteNav" aria-expanded="false">
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-      </button>
+      <a href="index.html">Home</a>
+      <a href="feed.html">Post Feed</a>
     </div>
   </header>
   <main id="main" class="container page">
-    <p class="text-muted text-sm" id="identity">游客浏览</p>
+    <p class="text-muted text-sm" id="identity">Browsing as a guest</p>
     <section class="card card__body container--narrow compose-form">
-      <h1>发布动态</h1>
+      <h1>Create a post</h1>
       <form id="compose">
-        <label>正文
-          <textarea id="content" name="content" maxlength="2000" required placeholder="分享一条荔园日常"></textarea>
+        <label>Post text
+          <textarea id="content" name="content" maxlength="2000" required placeholder="Share a moment from campus life…"></textarea>
         </label>
         <p id="counter" class="text-subtle text-sm">0 / 2000</p>
-        <label>话题<input id="topic" name="topic" maxlength="32" placeholder="校园随拍"></label>
-        <label>可见范围
+        <label>Topic<input id="topic" name="topic" maxlength="32" placeholder="Campus photography"></label>
+        <label>Who can see this post?
           <select id="visibility" name="visibility">
-            <option value="public">公开</option>
-            <option value="friends">好友可见</option>
-            <option value="private">仅自己</option>
+            <option value="public">Public</option>
+            <option value="friends">Friends only</option>
+            <option value="private">Only me</option>
           </select>
         </label>
-        <label>本地图片<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
-        <label>或图片链接<input id="link" type="url" placeholder="https://"></label>
+        <label>Upload an image<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label>Or enter an image URL<input id="link" type="url" placeholder="https://"></label>
         <div id="image-preview"></div>
         <p id="form-note" class="notice" role="status"></p>
-        <button class="btn btn--primary" id="publish" type="submit">发布</button>
+        <button class="btn btn--primary" id="publish" type="submit">Publish</button>
       </form>
     </section>
   </main>
