@@ -1,74 +1,264 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>校园圈</title>
+  <title>Campus Circle · Campus Social</title>
+  <meta name="description" content="Campus Circle is a student social space for Shenzhen University — share campus moments, follow classmates and join the conversation.">
+  <!-- 夜间模式：放在 theme.css 之前，先写 data-theme 再上色，避免闪白 -->
   <script src="js/e-theme.js"></script>
   <link rel="icon" href="assets/avatar-default.svg">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/posts.css">
+  <link rel="stylesheet" href="css/home.css">
+  <!-- 数据层 → 动态卡片组件（C）→ 动态流逻辑（C）→ 公共壳：昵称 / 移动端菜单 / 夜间开关（E） -->
   <script defer src="js/data.js"></script>
   <script defer src="js/post-card.js"></script>
   <script defer src="js/posts.js"></script>
   <script defer src="js/e-ui.js"></script>
 </head>
 <body data-page="feed">
-  <a class="sr-only" href="#main">跳到主要内容</a>
+  <a class="sr-only" href="#main">Skip to main content</a>
+
+  <!-- 公共 Header：与 partials/header.html 同一份英文文案；交互由 js/e-ui.js 统一绑定 -->
   <header class="site-header" id="siteHeader">
     <div class="container site-header__inner">
-      <a class="site-brand" href="index.html" aria-label="校园圈，返回首页">
+      <!-- 品牌区：点击回首页 -->
+      <a class="site-brand" href="index.html" aria-label="Campus Circle — campus social platform, back to Home">
         <span class="site-brand__mark" aria-hidden="true">W</span>
-        <span class="site-brand__text">校园圈<small>Campus Social</small></span>
+        <span class="site-brand__text">
+          Campus Circle
+          <small>Campus Social</small>
+        </span>
       </a>
-      <nav class="site-nav" id="siteNav" aria-label="主导航">
-        <a class="site-nav__link is-active" href="index.html" aria-current="page">首页</a>
-        <a class="site-nav__link" href="search.html">发现</a>
-        <a class="site-nav__link" href="compose.html">发动态</a>
-        <a class="site-nav__link" href="user.html">我的关注</a>
-        <a class="site-nav__link" href="profile.html">个人主页</a>
+
+      <!-- 主导航 -->
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a class="site-nav__link is-active" href="index.html" aria-current="page">Home</a>
+        <a class="site-nav__link" href="search.html">Discover</a>
+        <a class="site-nav__link" href="compose.html">New Post</a>
+        <a class="site-nav__link" href="user.html">Following</a>
+        <a class="site-nav__link" href="profile.html">Profile</a>
       </nav>
+
+      <!-- 右侧操作区 -->
       <div class="site-header__actions">
         <form class="header-search" action="search.html" method="get" role="search">
-          <label class="sr-only" for="headerSearchInput">站内搜索</label>
-          <input id="headerSearchInput" type="search" name="q" placeholder="搜动态 / 找人" autocomplete="off">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+          <label class="sr-only" for="headerSearchInput">Search the site</label>
+          <input id="headerSearchInput" type="search" name="q" placeholder="Search posts / people" autocomplete="off">
         </form>
-        <a class="header-user" href="login.html">
+
+        <a class="header-user" href="login.html" title="Profile">
           <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar>
-          <span class="header-user__name" data-user-nickname>游客</span>
+          <span class="header-user__name" data-user-nickname>Guest</span>
         </a>
-        <button class="btn-icon" id="themeToggle" type="button" aria-label="切换夜间模式">
+
+        <button class="btn-icon" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
           <svg data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
           <svg data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
       </div>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-controls="siteNav" aria-expanded="false">
+
+      <!-- 移动端汉堡按钮 -->
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-controls="siteNav" aria-expanded="false">
         <span class="nav-toggle__bar" aria-hidden="true"></span>
         <span class="nav-toggle__bar" aria-hidden="true"></span>
         <span class="nav-toggle__bar" aria-hidden="true"></span>
       </button>
     </div>
   </header>
-  <main id="main" class="container feed-layout">
-    <div>
-      <p class="text-muted text-sm" id="identity">游客浏览</p>
-      <p id="today" class="text-muted text-sm"></p>
-      <div class="feed-toolbar" role="toolbar" aria-label="信息流筛选">
-        <button class="btn btn--ghost btn--sm" type="button" data-mode="all" aria-pressed="true">全部</button>
-        <button class="btn btn--ghost btn--sm" type="button" data-mode="photo" aria-pressed="false">有图</button>
-        <button class="btn btn--ghost btn--sm" type="button" data-mode="mine" aria-pressed="false">我的</button>
+
+  <main id="main">
+    <!-- ==================== 首屏 Hero ==================== -->
+    <section class="home-hero" aria-labelledby="heroTitle">
+      <div class="container home-hero__inner">
+        <div class="home-hero__copy">
+          <p class="home-eyebrow">Shenzhen University · Student social space</p>
+          <h1 class="home-hero__title" id="heroTitle">Campus life, shared in your circle.</h1>
+          <p class="home-hero__lead">
+            Campus Circle is a student-made feed for everyday university life. Post the small
+            moments between classes, follow classmates, and jump into the conversations
+            happening around campus.
+          </p>
+          <div class="home-hero__actions">
+            <a class="btn btn--primary btn--lg" href="register.html">Create an account</a>
+            <a class="btn btn--ghost btn--lg" href="#feed">Browse the feed</a>
+          </div>
+          <p class="home-hero__hint">Already have an account? <a href="login.html">Log in</a></p>
+          <ul class="home-hero__chips" aria-label="What you can do on Campus Circle">
+            <li>Share posts</li>
+            <li>Follow classmates</li>
+            <li>Like &amp; comment</li>
+            <li>Daily check-in</li>
+          </ul>
+        </div>
+
+        <!-- 装饰性示例卡片：纯展示，读屏忽略 -->
+        <div class="home-hero__art" aria-hidden="true">
+          <div class="hero-stack">
+            <div class="hero-back"></div>
+            <article class="hero-note">
+              <header class="hero-note__head">
+                <span class="hero-avatar">L</span>
+                <span class="hero-who">
+                  <strong>Lin Xiaoman</strong>
+                  <span>2 hours ago · Public</span>
+                </span>
+                <span class="hero-chip">#CampusLife</span>
+              </header>
+              <p class="hero-note__text">Golden hour on the Liyuan lawn — autumn is finally here.</p>
+              <div class="hero-photo"></div>
+              <footer class="hero-note__foot">
+                <span>♡ 24 likes</span>
+                <span>6 comments</span>
+              </footer>
+            </article>
+          </div>
+        </div>
       </div>
-      <div id="active-topic"></div>
-      <section id="stream" aria-label="动态流"></section>
-    </div>
-    <aside class="card card__body">
-      <h2 class="card__title">话题</h2>
-      <div id="topics"></div>
-    </aside>
+    </section>
+
+    <!-- ==================== 动态流（posts.js 挂载点，勿改 id）==================== -->
+    <section class="container feed-layout" id="feed" aria-labelledby="feedTitle">
+      <div class="feed-main">
+        <div class="feed-head">
+          <div>
+            <p class="home-eyebrow">Live from campus</p>
+            <h2 class="feed-head__title" id="feedTitle">Campus feed</h2>
+          </div>
+          <!-- 身份与日期由 posts.js 写入；首屏先给英文占位 -->
+          <p class="feed-meta">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span id="identity">Guest browsing</span>
+            <span aria-hidden="true">·</span>
+            <span id="today"></span>
+          </p>
+        </div>
+
+        <!-- 筛选按钮：data-mode 三个值 all / photo / mine 由 posts.js 读取 -->
+        <div class="feed-toolbar" role="group" aria-label="Feed filters">
+          <button class="btn btn--ghost btn--sm" type="button" data-mode="all" aria-pressed="true">All posts</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-mode="photo" aria-pressed="false">With photos</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-mode="mine" aria-pressed="false">My posts</button>
+        </div>
+
+        <div id="active-topic"></div>
+        <section id="stream" aria-label="Posts"></section>
+      </div>
+
+      <aside class="feed-side" aria-label="Sidebar">
+        <section class="card card--side" aria-labelledby="topicsTitle">
+          <h2 class="card__title" id="topicsTitle">Trending topics</h2>
+          <p class="feed-side__hint">Choose a hashtag to filter the feed.</p>
+          <div id="topics"></div>
+        </section>
+
+        <section class="card card--side" aria-labelledby="joinTitle">
+          <h2 class="card__title" id="joinTitle">Join the circle</h2>
+          <p class="feed-side__hint">Create an account to post, like and follow classmates.</p>
+          <div class="feed-side__actions">
+            <a class="btn btn--primary btn--block" href="register.html">Create an account</a>
+            <a class="btn btn--ghost btn--block" href="login.html">Log in</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <!-- ==================== 更多入口 ==================== -->
+    <section class="container home-explore" aria-labelledby="exploreTitle">
+      <div class="home-section-head">
+        <p class="home-eyebrow">More to explore</p>
+        <h2 id="exploreTitle">Find your corner of campus</h2>
+      </div>
+
+      <div class="grid--cards">
+        <article class="card card--hover explore-card">
+          <div class="card__body">
+            <span class="explore-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+            </span>
+            <h3>Discover people and posts</h3>
+            <p>Search by nickname, student ID or a word from a post to find classmates and conversations worth joining.</p>
+            <a class="btn btn--secondary btn--sm" href="search.html">Open Discover</a>
+          </div>
+        </article>
+
+        <article class="card card--hover explore-card">
+          <div class="card__body">
+            <span class="explore-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></svg>
+            </span>
+            <h3>Check in every day</h3>
+            <p>Show up, tap the check-in button and keep a small record of your daily campus routine.</p>
+            <a class="btn btn--secondary btn--sm" href="checkin.html">Open Check-in</a>
+          </div>
+        </article>
+
+        <article class="card card--hover explore-card">
+          <div class="card__body">
+            <span class="explore-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <h3>Share something small</h3>
+            <p>A photo, a thought, a study tip — write it down and post it to your circle in seconds.</p>
+            <a class="btn btn--secondary btn--sm" href="compose.html">Write a post</a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <!-- 公共 Footer：与 partials/footer.html 同一份完整英文版 -->
   <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <!-- 品牌与简介 -->
+      <div class="site-footer__brand">
+        <a class="site-brand" href="index.html" aria-label="Campus Circle — campus social platform, back to Home">
+          <span class="site-brand__mark" aria-hidden="true">W</span>
+          <span class="site-brand__text">
+            Campus Circle
+            <small>Campus Social</small>
+          </span>
+        </a>
+        <p class="site-footer__desc">
+          Built by World Wide Web Working Wright (Team 5W).<br>
+          A course project for Web-Based Programming at Shenzhen University —
+          a space for sharing and making friends on campus.
+        </p>
+      </div>
+
+      <!-- 站点导航 -->
+      <nav class="site-footer__col" aria-label="Site navigation">
+        <h2 class="site-footer__title">Explore</h2>
+        <a href="index.html">Home Feed</a>
+        <a href="search.html">Discover / Search</a>
+        <a href="compose.html">New Post</a>
+        <a href="user.html">Following</a>
+      </nav>
+
+      <!-- 账号相关 -->
+      <nav class="site-footer__col" aria-label="Account navigation">
+        <h2 class="site-footer__title">My Account</h2>
+        <a href="profile.html">Profile</a>
+        <a href="settings.html">Settings</a>
+        <a href="login.html">Log In</a>
+        <a href="register.html">Sign Up</a>
+      </nav>
+
+      <!-- 关于 -->
+      <nav class="site-footer__col" aria-label="About this site">
+        <h2 class="site-footer__title">About</h2>
+        <a href="README.md">Project Info</a>
+        <a href="CONTRIBUTING.md">Contribution Guide</a>
+        <a href="admin-users.html">User Management</a>
+        <a href="#">Feedback</a>
+      </nav>
+    </div>
+
     <div class="container site-footer__bottom">
-      <p>五 w 匠队 · 数据仅存于本机浏览器</p>
+      <p>© 2026 Team 5W · Course project demo — all data stays in your browser</p>
+      <p>HTML5 + CSS3 + Vanilla JS · No frameworks · UTF-8</p>
     </div>
   </footer>
 </body>

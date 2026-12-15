@@ -1,0 +1,331 @@
+@charset "UTF-8";
+/* ==========================================================================
+   home.css — 游客首页专属样式（成员 A · 只被 index.html 引入）
+   --------------------------------------------------------------------------
+   引入顺序：theme.css → posts.css → home.css。
+   · 颜色 / 间距 / 圆角 / 阴影全部取 theme.css 变量，夜间模式自动跟随，不写死色值。
+   · 通用组件（.btn / .card / .tag / .grid--cards）直接用 theme.css，不在这里重复定义。
+   ========================================================================== */
+
+/* ---------- 1. Hero 首屏 ---------- */
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+  /* 两团柔光：左上品牌紫、右上强调粉；深浅色模式都用 token，自动适配 */
+  background-image:
+    radial-gradient(58% 92% at 6% 4%, var(--color-primary-soft) 0%, transparent 62%),
+    radial-gradient(48% 84% at 98% 12%, var(--color-accent-soft) 0%, transparent 60%);
+}
+
+/* 栅格子项允许收缩，长链接不撑破栅格 */
+.home-hero__copy,
+.feed-main { min-width: 0; }
+
+.home-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-10);
+  align-items: center;
+  padding-block: var(--space-12) var(--space-16);
+}
+
+/* 小抬头：大写 + 字距 + 前置短横线 */
+.home-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  color: var(--color-primary);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.home-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+}
+
+.home-hero__title {
+  max-width: 15ch;
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-3xl);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.home-hero__lead {
+  max-width: 52ch;
+  margin: 0 0 var(--space-6);
+  color: var(--color-text-2);
+  font-size: var(--fs-md);
+  line-height: var(--lh-relaxed);
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.home-hero__hint {
+  margin: 0 0 var(--space-6);
+  color: var(--color-text-3);
+  font-size: var(--fs-sm);
+}
+.home-hero__hint a { font-weight: var(--fw-medium); }
+
+.home-hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-hero__chips li {
+  padding: 4px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+/* ---------- 2. Hero 右侧装饰卡片（纯展示，aria-hidden）---------- */
+.home-hero__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+}
+.hero-stack {
+  position: relative;
+  width: min(100%, 360px);
+}
+/* 背后叠一张浅紫卡，露出右下角制造层次 */
+.hero-back {
+  position: absolute;
+  inset: 20px -18px -18px 18px;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-primary-soft);
+  transform: rotate(3deg);
+}
+.hero-note {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+.hero-note__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.hero-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background-image: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+.hero-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+.hero-who strong {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+.hero-who span {
+  font-size: var(--fs-xs);
+  color: var(--color-text-3);
+}
+.hero-chip {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+.hero-note__text {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+}
+/* 纯 CSS 的「配图」：品牌渐变 + 一轮强调色太阳 */
+.hero-photo {
+  height: 132px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-soft);
+  background-image:
+    radial-gradient(circle at 72% 36%, var(--color-accent) 0 18px, transparent 19px),
+    linear-gradient(165deg, var(--color-primary-soft) 10%, var(--color-primary) 130%);
+}
+.hero-note__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-3);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- 3. 动态流区 ---------- */
+/* posts.css 里 .feed-layout 自带上下留白，这里按首页节奏微调并留锚点偏移 */
+#feed.feed-layout {
+  padding-block: var(--space-10) var(--space-12);
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+
+.feed-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.feed-head .home-eyebrow { margin-bottom: var(--space-1); }
+.feed-head__title {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+.feed-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 2px;
+  color: var(--color-text-3);
+  font-size: var(--fs-sm);
+}
+.feed-meta #identity {
+  color: var(--color-text-2);
+  font-weight: var(--fw-medium);
+}
+
+#active-topic { margin-bottom: var(--space-3); }
+#active-topic:empty { display: none; }
+
+/* 侧栏：桌面上跟随滚动，手机端回到普通文档流 */
+.feed-side {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.card--side {
+  padding: var(--space-5);
+  flex: none;
+}
+.card--side .card__title { font-size: var(--fs-md); }
+.feed-side__hint {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--color-text-3);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+.feed-side__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ---------- 4. 更多入口 ---------- */
+.home-explore { padding-block: 0 var(--space-12); }
+.home-section-head { margin-bottom: var(--space-6); }
+.home-section-head .home-eyebrow { margin-bottom: var(--space-2); }
+.home-section-head h2 {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+
+.home-explore .grid--cards { align-items: stretch; } /* 卡片等高，按钮随沉底对齐 */
+.explore-card .card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.explore-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+.explore-card__icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.explore-card h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-md);
+}
+.explore-card p {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+}
+/* 按钮沉底，三张卡按钮等高对齐 */
+.explore-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* ---------- 5. 响应式 ---------- */
+@media (max-width: 899px) {
+  .home-hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    padding-block: var(--space-10) var(--space-12);
+  }
+  .home-hero__art {
+    justify-content: flex-start;
+    min-height: 0;
+  }
+  .feed-side { position: static; }
+}
+
+@media (max-width: 599px) {
+  .home-hero__inner { padding-block: var(--space-8) var(--space-10); }
+  /* 小屏空间有限，装饰卡直接隐藏，不抢首屏 */
+  .home-hero__art { display: none; }
+  .home-hero__actions .btn { flex: 1 1 160px; }
+  .home-explore { padding-bottom: var(--space-10); }
+}
