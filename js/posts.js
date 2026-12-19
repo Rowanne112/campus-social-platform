@@ -1,10 +1,22 @@
-(() => {
+(async () => {
   'use strict';
   const db = CampusData;
-  const { card, el, stamp, author, detail, change, errorText } = CampusPosts;
+  const { el, stamp, author, detail, change, errorText } = CampusPosts;
   const $ = (selector) => document.querySelector(selector);
   const page = document.body.dataset.page;
   const me = () => db.currentUser();
+  // Home, Post Feed and detail share the profile's visibility and card adapter.
+  if (page === 'feed' || page === 'detail') {
+    const root = page === 'feed' ? $('#stream') : $('#article');
+    try {
+      if (!window.CampusSocial) await import('./social.js');
+      if (!window.CampusSocialUI) await import('./social-ui.js');
+    } catch {
+      root.replaceChildren(empty('Could not load posts. Open the site over HTTP and reload.'));
+      return;
+    }
+    CampusSocialUI.watchCards(root);
+  }
   const identity = () => {
     const node = $('#identity');
     if (node) node.textContent = me()?.nickname || 'Browsing as a guest';
@@ -16,6 +28,13 @@
   function timeline() {
     let mode = 'all',
       topic = '';
+    const all = $('[data-mode="all"]');
+    if (!$('[data-mode="following"]')) {
+      const following = el('button', all.className, 'Following');
+      following.type = 'button';
+      following.dataset.mode = 'following';
+      all.after(following);
+    }
     const buttons = [...document.querySelectorAll('[data-mode]')];
     $('#today').textContent = new Date().toLocaleDateString('en-US', {
       year: 'numeric',
@@ -24,7 +43,8 @@
       weekday: 'long',
     });
     function render() {
-      const visible = db.visiblePosts();
+      const visible = CampusSocial.feed('all');
+      const viewer = me();
       const counts = new Map();
       for (const post of visible) {
         if (post.topic)
@@ -57,14 +77,21 @@
         };
         $('#active-topic').append(clear);
       }
-      const posts = visible.filter(
+      const source = mode === 'following' ? CampusSocial.followedPosts(visible) : visible;
+      const posts = source.filter(
         (p) =>
           (!topic || p.topic === topic) &&
           (mode !== 'photo' || p.images.length) &&
-          (mode !== 'mine' || p.authorId === me()?.id),
+          (mode !== 'mine' || p.authorId === viewer?.id),
       );
-      $('#stream').replaceChildren(...posts.map((p) => card(p)));
-      if (!posts.length)
+      $('#stream').replaceChildren(...posts.map(post => CampusSocialUI.postCard(post)));
+      if (!posts.length && mode === 'following') {
+        const message = empty(viewer ? 'No posts from people you follow yet. ' : 'Sign in to see posts from people you follow. ');
+        const link = el('a', '', viewer ? 'Find classmates' : 'Sign in');
+        link.href = viewer ? 'user.html?view=people' : 'login.html';
+        message.append(link);
+        $('#stream').append(message);
+      } else if (!posts.length)
         $('#stream').append(
           empty(
             mode === 'mine' && !me()
@@ -90,13 +117,25 @@
   function detailPage() {
     const id = new URLSearchParams(location.search).get('id');
     const note = $('#reply-note');
+    const input = $('#reply');
+    let viewerId = me()?.id;
+    let saving = false;
     function render() {
-      const post = db.visiblePosts().find((p) => p.id === id);
+      const post = CampusSocial.feed().find(p => p.id === id);
+      const current = me()?.id;
+      if (!post || viewerId !== current) input.value = '';
+      viewerId = current;
       $('#comments').hidden = !post;
       $('#article').replaceChildren(
-        post ? card(post, true) : empty('This post was deleted or is unavailable to you.'),
+        post ? CampusSocialUI.postCard(post, true) : empty('This post was deleted or is unavailable to you.'),
       );
-      if (!post) return;
+      if (!post) {
+        $('#replies').replaceChildren();
+        $('#reply-count').textContent = '0';
+        input.disabled = $('#reply-form button').disabled = true;
+        note.textContent = '';
+        return;
+      }
       const replies = db
         .read('comments')
         .filter((c) => c?.postId === id)
@@ -105,9 +144,10 @@
       $('#replies').replaceChildren(
         ...replies.map((c) => {
           const row = el('div', 'reply');
+          row.style.overflowWrap = 'anywhere';
           row.append(
             el('strong', '', author(c.userId).nickname),
-            stamp(c.createTime),
+            ' · ', stamp(c.createTime),
             el('p', '', c.text),
           );
           return row;
@@ -115,12 +155,19 @@
       );
       if (!replies.length)
         $('#replies').append(el('p', 'reply muted', 'No comments yet.'));
-      $('#reply-form button').disabled = $('#reply').disabled = !me();
+      $('#reply-form button').disabled = input.disabled = !viewerId || saving;
       note.textContent = me() ? '' : 'Sign in to leave a comment.';
     }
-    $('#reply-form').onsubmit = (event) => {
+    $('#reply-form').onsubmit = async (event) => {
       event.preventDefault();
-      const text = $('#reply').value.trim();
+      if (saving) return;
+      const requester = viewerId;
+      if (!requester || requester !== me()?.id) {
+        render();
+        note.textContent = 'Check your account before posting a comment.';
+        return;
+      }
+      const text = input.value.trim();
       if (!text) {
         note.textContent = 'Please enter a comment.';
         return;
@@ -129,9 +176,11 @@
         note.textContent = 'Comments can be up to 500 characters.';
         return;
       }
-      try {
+      const write = () => {
+        if (requester !== me()?.id || !CampusSocial.feed().some(post => post.id === id))
+          throw Error('Your account or access changed. Check the post and try again.');
         change(id, ({ me }) => {
-          const replies = db.read('comments');
+          const replies = CampusSocial.recordsForUpdate('comments');
           replies.push({
             id: crypto.randomUUID(),
             postId: id,
@@ -141,10 +190,20 @@
           });
           db.save('comments', replies);
         });
-        $('#reply').value = '';
-        render();
+      };
+      saving = input.disabled = $('#reply-form button').disabled = true;
+      let failure = '';
+      try {
+        if (navigator.locks?.request) await navigator.locks.request('campus-comments-write', write);
+        else write();
+        input.value = '';
       } catch (e) {
-        note.textContent = errorText(e);
+        failure = errorText(e);
+      } finally {
+        saving = false;
+        render();
+        note.textContent = failure || note.textContent || 'Comment posted.';
+        input.focus({ preventScroll: true });
       }
     };
     return render;
@@ -292,8 +351,13 @@
     render();
   }
   refresh();
-  window.addEventListener('storage', refresh);
-  window.addEventListener('campus:posts', refresh);
+  if (page === 'detail' && location.hash === '#comments')
+    $('#comments').scrollIntoView();
+  window.addEventListener('storage', event => {
+    if (!event.key || Object.values(db.keys).includes(event.key)) refresh();
+  });
+  for (const name of ['posts', 'comments', 'follows', 'session', 'users'])
+    window.addEventListener('campus:' + name, refresh);
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) refresh();
   });

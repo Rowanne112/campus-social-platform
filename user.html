@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="在校园圈认识同学，查看动态与关注关系。">
-  <title>同学主页 · 校园圈</title>
+  <meta name="description" content="Meet classmates, follow their updates and explore campus life.">
+  <title>Classmates · Campus Circle</title>
   <link rel="icon" href="assets/avatar-default.svg">
   <script src="js/e-theme.js"></script>
   <link rel="stylesheet" href="css/theme.css">
@@ -12,44 +12,23 @@
   <script defer src="js/data.js"></script>
   <script defer src="js/post-card.js"></script>
   <script defer src="js/social.js"></script>
+  <script defer src="js/layout.js"></script>
   <script defer src="js/e-ui.js"></script>
   <script defer src="js/social-ui.js"></script>
 </head>
 <body>
-  <a class="sr-only" href="#main">跳到主要内容</a>
-  <header class="site-header" id="siteHeader">
+  <a class="sr-only" href="#main">Skip to main content</a>
+  <header class="site-header" data-shared-header>
     <div class="container site-header__inner">
-      <a class="site-brand" href="index.html" aria-label="Campus Circle — campus social platform, back to Home">
-        <span class="site-brand__mark" aria-hidden="true">W</span>
-        <span class="site-brand__text">Campus Circle<small>Campus Social</small></span>
-      </a>
-      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-        <a class="site-nav__link" href="index.html">Home</a>
-        <a class="site-nav__link" href="search.html">Discover</a>
-        <a class="site-nav__link" href="compose.html">New Post</a>
-        <a class="site-nav__link is-active" href="user.html" aria-current="page">Classmates</a>
-        <a class="site-nav__link" href="profile.html">Profile</a>
-      </nav>
-      <div class="site-header__actions">
-        <a class="header-user" href="login.html">
-          <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar>
-          <span class="header-user__name" data-user-nickname>Guest</span>
-        </a>
-        <button class="btn-icon" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-          <svg data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
-          <svg data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        </button>
-      </div>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-controls="siteNav" aria-expanded="false">
-        <span class="nav-toggle__bar" aria-hidden="true"></span><span class="nav-toggle__bar" aria-hidden="true"></span><span class="nav-toggle__bar" aria-hidden="true"></span>
-      </button>
+      <a href="index.html">Home</a>
+      <a href="feed.html">Post Feed</a>
     </div>
   </header>
   <main id="main" class="container d-social d-page">
-    <div class="d-breadcrumb"><a href="user.html?view=people">校园同学</a><span aria-hidden="true"> / </span><span>同学与关注</span></div>
+    <div class="d-breadcrumb"><a href="user.html?view=people">Classmates</a><span aria-hidden="true"> / </span><a href="feed.html">Post feed</a></div>
     <p id="social-notice" class="d-notice" role="status" aria-live="polite"></p>
     <div data-social-page></div>
-    <noscript><p class="card card__body">请启用 JavaScript 以查看同学和关注关系。</p></noscript>
+    <noscript><p class="card card__body">Enable JavaScript to view classmates and connections.</p></noscript>
   </main>
   <footer class="site-footer"><div class="container">Team 5W · Campus Social Platform</div></footer>
 </body>

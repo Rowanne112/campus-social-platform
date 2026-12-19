@@ -23,8 +23,8 @@ window.CampusSocialUI = (() => {
   }
   function errorText(error) {
     return error.name === 'QuotaExceededError'
-      ? '本地存储空间不足，关注未保存，请腾出空间后重试。'
-      : error.message || '暂时无法读取校园数据，请稍后重试。';
+      ? 'Browser storage is full. Free up space and try again.'
+      : error.message || 'Campus data is unavailable. Please try again.';
   }
   function empty(title, text, action) {
     const box = el('div', 'd-empty card');
@@ -36,10 +36,10 @@ window.CampusSocialUI = (() => {
     return box;
   }
   function avatar(person, large = false) {
-    const initial = Array.from(person.nickname || '同学')[0];
+    const initial = Array.from(person.nickname || '?')[0];
     const portrait = el('span', 'avatar d-avatar' + (large ? ' d-avatar-large' : ''), initial);
     portrait.setAttribute('role', 'img');
-    portrait.setAttribute('aria-label', person.nickname + '的头像');
+    portrait.setAttribute('aria-label', 'Avatar of ' + person.nickname);
     const value = person.avatar;
     if (typeof value !== 'string' || value === 'assets/avatar-default.svg' ||
         !/^(https?:\/\/|assets\/[\w./-]+$|data:image\/(png|jpeg|webp|gif);base64,)/i.test(value)) return portrait;
@@ -51,18 +51,17 @@ window.CampusSocialUI = (() => {
     portrait.replaceChildren(image);
     return portrait;
   }
-  function followButton(person, notify, keyPrefix = '') {
+  function followButton(person, { notify, refresh }, keyPrefix = '') {
     const me = db.currentUser();
-    if (me?.id === person.id) return link('编辑资料', 'profile.html', 'btn btn--secondary btn--sm');
+    if (me?.id === person.id) return link('Edit profile', 'profile.html', 'btn btn--secondary btn--sm');
     const followed = social.isFollowing(person.id);
-    const mutual = followed && social.following(person.id).some(other => other.id === me?.id);
     let busy = false;
-    const control = button(mutual ? '互相关注' : followed ? '已关注' : '＋ 关注',
+    const control = button(followed ? 'Unfollow' : '+ Follow',
       'btn btn--sm ' + (followed ? 'btn--secondary' : 'btn--primary'), async () => {
         if (busy) return;
         if ((db.currentUser()?.id || null) !== (me?.id || null)) {
           window.dispatchEvent(new Event('campus:session'));
-          notify('登录身份已变化，请确认账号后重新操作。', !db.currentUser());
+          notify('Your account changed. Check the account and try again.', !db.currentUser());
           return;
         }
         busy = true;
@@ -70,7 +69,8 @@ window.CampusSocialUI = (() => {
         try {
           // 提交按钮显示的意图；另一页已完成时保持幂等，不能反向切换。
           await social.setFollowing(person.id, !followed);
-          notify(social.isFollowing(person.id) ? '已关注 ' + person.nickname : '已取消关注 ' + person.nickname);
+          if (control.isConnected) refresh();
+          notify(social.isFollowing(person.id) ? 'Following ' + person.nickname : 'Unfollowed ' + person.nickname);
         } catch (error) {
           notify(errorText(error), !db.currentUser());
         } finally {
@@ -79,48 +79,74 @@ window.CampusSocialUI = (() => {
         }
       }, keyPrefix + 'follow:' + person.id);
     control.setAttribute('aria-pressed', String(followed));
-    control.setAttribute('aria-label', (followed ? '取消关注 ' : '关注 ') + person.nickname);
+    control.setAttribute('aria-label', (followed ? 'Unfollow ' : 'Follow ') + person.nickname);
     return control;
   }
-  function personRow(person, notify, keyPrefix = '') {
+  function personRow(person, actions, keyPrefix = '') {
     const row = el('article', 'd-person');
     const identity = link('', social.profileURL(person.id), 'd-person-identity');
     identity.dataset.focus = keyPrefix + 'person:' + person.id;
     const copy = el('div', 'd-person-copy');
-    copy.append(el('strong', '', person.nickname), el('p', '', person.bio || '这位同学还没有填写简介。'));
+    copy.append(el('strong', '', person.nickname), el('p', '', person.bio || 'No bio yet.'));
     identity.append(avatar(person), copy);
-    row.append(identity, followButton(person, notify, keyPrefix));
+    row.append(identity, followButton(person, actions, keyPrefix));
     return row;
   }
   function localImage(src) {
     return /^https:\/\/www\.szu\.edu\.cn\/images\/my\/240626campusview(?:9|6|12)\.jpg$/.test(src)
       ? 'assets/szu-campus.png' : src;
   }
-  function watchImages(root) {
-    // C 点赞时会创建新卡片。仅适配 D 容器中新加入的配图，不改 C 或持久化数据。
+  // The shared like handler replaces the article. Restore only the view decorations.
+  function decorate(wrapper) {
+    const actions = wrapper.querySelector('.post-actions');
+    if (actions) actions.classList.add('row');
+    const name = wrapper.querySelector('.author-meta strong');
+    if (name && !name.closest('a')) {
+      const author = link('', social.profileURL(wrapper.dataset.authorId), 'd-author-link');
+      name.replaceWith(author);
+      author.append(name);
+    }
+    for (const image of wrapper.querySelectorAll('.post-gallery img')) {
+      const src = image.getAttribute('src');
+      const local = localImage(src);
+      if (src !== local) image.src = local;
+    }
+  }
+  function watchCards(root) {
     const observer = new MutationObserver(changes => {
-      for (const change of changes) for (const node of change.addedNodes) {
-        if (node.nodeType !== 1) continue;
-        const images = node.matches('.post-gallery img') ? [node] : node.querySelectorAll('.post-gallery img');
-        for (const image of images) {
-          const src = image.getAttribute('src');
-          const local = localImage(src);
-          if (src !== local) image.src = local;
-        }
+      for (const {target} of changes) {
+        if (target.matches?.('.d-post')) decorate(target);
       }
     });
     observer.observe(root, { childList: true, subtree: true });
     return () => observer.disconnect();
   }
-  function postCard(post) {
+  function postCard(post, full = false) {
     const wrapper = el('div', 'd-post');
+    wrapper.style.overflowWrap = 'anywhere';
     wrapper.dataset.postId = post.id;
-    const person = social.user(post.authorId);
-    // 与 B 的主页一致，已知校园种子图使用仓库内配图，保留用户其他图片。
+    wrapper.dataset.authorId = post.authorId;
+    const actor = db.currentUser()?.id;
     const displayed = { ...post, images: post.images.map(localImage) };
-    wrapper.append(window.CampusPosts.card(displayed));
-    // 链接置于 C 卡片之外，C 点赞替换卡片后仍能访问作者主页。
-    wrapper.append(link('查看 ' + person.nickname + ' 的主页 →', social.profileURL(person.id), 'd-author-link'));
+    wrapper.append(window.CampusPosts.card(displayed, full));
+    decorate(wrapper);
+    wrapper.addEventListener('click', event => {
+      if (!event.target.closest('button.action')) return;
+      if (db.currentUser()?.id !== actor || !social.user(post.authorId)) {
+        event.stopPropagation();
+        window.dispatchEvent(new Event('campus:session'));
+        return;
+      }
+      const like = event.target.closest('.like');
+      if (like && actor) {
+        const current = social.profilePosts(post.authorId).find(item => item.id === post.id);
+        const pressed = like.getAttribute('aria-pressed') === 'true';
+        if (!current || current.likes.includes(actor) !== pressed) {
+          event.stopPropagation();
+          window.dispatchEvent(new Event('campus:posts'));
+        }
+      }
+    }, true);
     return wrapper;
   }
   function subscribe(render) {
@@ -156,11 +182,11 @@ window.CampusSocialUI = (() => {
   }
   function notifyInto(node, text, login = false) {
     node.replaceChildren(document.createTextNode(text));
-    if (login) node.append(document.createTextNode(' '), link('前往登录 →', 'login.html'));
+    if (login) node.append(document.createTextNode(' '), link('Sign in →', 'login.html'));
   }
 
   function mountFeed(root, options = {}) {
-    if (!root || root.nodeType !== 1) throw Error('请传入信息流容器元素。');
+    if (!root || root.nodeType !== 1) throw Error('A feed container is required.');
     // 重复挂载同一容器时先释放旧监听。
     feeds.get(root)?.destroy();
     let mode = options.initialMode === 'following' ? 'following' : 'all';
@@ -168,34 +194,34 @@ window.CampusSocialUI = (() => {
     root.classList.add('d-social');
     const controls = el('div', 'd-tabs');
     controls.setAttribute('role', 'group');
-    controls.setAttribute('aria-label', '动态视图');
+    controls.setAttribute('aria-label', 'Feed filters');
     const stream = el('div', 'd-stream');
     const status = el('p', 'd-feed-status');
     status.setAttribute('role', 'status');
-    const tabs = [['all', '全站动态'], ['following', '关注动态']].map(([value, text]) => {
+    const tabs = [['all', 'All posts'], ['following', 'Following']].map(([value, text]) => {
       const tab = button(text, 'd-tab', () => { mode = value; render(); });
       controls.append(tab);
       return { value, tab };
     });
     root.replaceChildren(controls, status, stream);
-    const stopWatchingImages = watchImages(root);
+    const stopWatchingCards = watchCards(root);
     function render() {
       if (destroyed) return;
       preserveFocus(root, () => {
         try {
           const posts = social.feed(mode);
           tabs.forEach(({ value, tab }) => tab.setAttribute('aria-pressed', String(value === mode)));
-          status.textContent = (mode === 'following' ? '关注动态' : '全站动态') + ' · ' + posts.length + ' 条';
-          stream.replaceChildren(...posts.map(postCard));
+          status.textContent = (mode === 'following' ? 'Following' : 'All posts') + ' · ' + posts.length + (posts.length === 1 ? ' post' : ' posts');
+          stream.replaceChildren(...posts.map(post => postCard(post)));
           if (!posts.length) {
             const guest = mode === 'following' && !db.currentUser();
-            stream.append(empty(guest ? '登录，看看关注的人在分享什么' : mode === 'following' ? '关注之后，故事就在这里相遇' : '还没有动态',
-              guest ? '登录后即可关注同学，建立自己的校园动态流。' : mode === 'following' ? '先去认识几位同学，关注后他们的可见动态会出现在这里。' : '稍后回来看看新的校园日常。',
-              link(guest ? '前往登录' : '认识校园同学', guest ? 'login.html' : 'user.html?view=people', 'btn btn--primary')));
+            stream.append(empty(guest ? 'Sign in to see your feed' : mode === 'following' ? 'No posts to show yet' : 'No posts yet',
+              guest ? 'Follow classmates to see their posts here.' : mode === 'following' ? 'Posts from classmates you follow will appear here.' : 'Check back later for campus updates.',
+              link(guest ? 'Sign in' : 'Find classmates', guest ? 'login.html' : 'user.html?view=people', 'btn btn--primary')));
           }
         } catch (error) {
-          stream.replaceChildren(empty('暂时无法展示动态', errorText(error)));
-          status.textContent = '加载失败';
+          stream.replaceChildren(empty('Feed unavailable', errorText(error)));
+          status.textContent = 'Could not load posts';
         }
       });
     }
@@ -203,7 +229,7 @@ window.CampusSocialUI = (() => {
     const api = { render, destroy() {
       destroyed = true;
       unsubscribe();
-      stopWatchingImages();
+      stopWatchingCards();
       if (feeds.get(root) === api) feeds.delete(root);
     } };
     feeds.set(root, api);
@@ -216,9 +242,18 @@ window.CampusSocialUI = (() => {
     const params = new URLSearchParams(location.search);
     const requested = params.get('id');
     let view = ['followers','following','people'].includes(params.get('view')) ? params.get('view') : 'posts';
+    function selectView(next) {
+      view = next;
+      const url = new URL(location.href);
+      if (view === 'posts') url.searchParams.delete('view');
+      else url.searchParams.set('view', view);
+      history.replaceState(history.state, '', url);
+      render();
+    }
     const notice = document.getElementById('social-notice');
     const notify = (text, login) => notifyInto(notice, text, login);
-    const stopWatchingImages = watchImages(root);
+    const actions = { notify, refresh: render };
+    const stopWatchingCards = watchCards(root);
     function render() {
       preserveFocus(root, () => {
         try {
@@ -226,41 +261,41 @@ window.CampusSocialUI = (() => {
           const person = requested !== null ? social.user(requested) : me;
           root.replaceChildren();
           if (!person && requested !== null) {
-            document.title = '用户不可访问 · 校园圈';
-            root.append(empty('这位同学暂时不可访问', '用户不存在或账号已停用，请从同学名录重新选择。',
-              link('查看校园同学', 'user.html?view=people', 'btn btn--primary')));
+            document.title = 'Profile unavailable · Campus Circle';
+            root.append(empty('Profile unavailable', 'This account is missing or inactive.',
+              link('Find classmates', 'user.html?view=people', 'btn btn--primary')));
             return;
           }
           if (!person || (!requested && view === 'people')) {
-            document.title = '校园同学 · 校园圈';
+            document.title = 'Classmates · Campus Circle';
             const heading = el('div', 'd-directory-heading');
-            heading.append(el('span', 'd-eyebrow', 'CAMPUS CONNECTIONS'), el('h1', '', '从一句你好，开始认识。'),
-              el('p', '', '同一座校园，不同的小日常。在这里，遇见一起学习、运动和记录生活的同学。'));
+            heading.append(el('span', 'd-eyebrow', 'CAMPUS CONNECTIONS'), el('h1', '', 'Meet your classmates'),
+              el('p', '', 'Open a profile to see posts, or follow someone to add their updates to your feed.'));
             root.append(heading);
             const directory = el('section', 'card d-directory');
-            directory.setAttribute('aria-label', '校园同学名录');
-            directory.append(...social.people().map(person => personRow(person, notify, 'directory:')));
-            if (!directory.childElementCount) directory.append(empty('还没有同学', '稍后再回来看看。'));
+            directory.setAttribute('aria-label', 'Classmate directory');
+            directory.append(...social.people().map(person => personRow(person, actions, 'directory:')));
+            if (!directory.childElementCount) directory.append(empty('No classmates yet', 'Check back later.'));
             root.append(directory);
             return;
           }
-          document.title = person.nickname + '的主页 · 校园圈';
+          document.title = person.nickname + ' · Campus Circle';
           const mine = me?.id === person.id;
           const posts = social.profilePosts(person.id);
           const counts = social.counts(person.id);
           const layout = el('div', 'd-layout');
           const profile = el('aside', 'card d-profile');
-          profile.setAttribute('aria-label', '同学资料');
+          profile.setAttribute('aria-label', 'Student profile');
           profile.append(el('div', 'd-cover'));
           const info = el('div', 'd-profile-body');
-          info.append(avatar(person, true), el('span', 'd-eyebrow', '校园圈 · 同学档案'), el('h1', '', person.nickname),
-            el('p', 'd-bio', person.bio || '这位同学还没有填写简介。'));
+          info.append(avatar(person, true), el('span', 'd-eyebrow', 'STUDENT PROFILE'), el('h1', '', person.nickname),
+            el('p', 'd-bio', person.bio || 'No bio yet.'));
           const tags = el('div', 'd-tags');
-          (person.tags || []).forEach(tag => tags.append(el('span', 'tag', '# ' + tag)));
+          (Array.isArray(person.tags) ? person.tags : []).filter(tag => typeof tag === 'string' && tag.trim()).forEach(tag => tags.append(el('span', 'tag', '# ' + tag)));
           info.append(tags);
           const stats = el('div', 'd-stats');
-          for (const [value, total, label] of [['posts', posts.length, '动态'], ['following', counts.following, '关注'], ['followers', counts.followers, '粉丝']]) {
-            const control = button('', 'd-stat', () => { view = value; render(); }, 'stat:' + value);
+          for (const [value, total, label] of [['posts', posts.length, 'Posts'], ['following', counts.following, 'Following'], ['followers', counts.followers, 'Followers']]) {
+            const control = button('', 'd-stat', () => selectView(value), 'stat:' + value);
             control.append(el('strong', '', total), el('span', '', label));
             control.setAttribute('aria-label', label + ' ' + total);
             control.setAttribute('aria-pressed', String(view === value));
@@ -268,43 +303,46 @@ window.CampusSocialUI = (() => {
           }
           info.append(stats);
           const action = el('div', 'd-profile-action');
-          action.append(followButton(person, notify, 'profile:'));
-          if (mine) action.append(link('校园同学 →', 'user.html?view=people', 'd-secondary-link'));
-          else if (!me) action.append(el('small', '', '游客可浏览，登录后即可关注。'));
-          info.append(action, el('p', 'd-profile-foot', '在荔园，分享生活，也认识彼此。'));
+          action.append(followButton(person, actions, 'profile:'));
+          if (mine) action.append(link('Classmates →', 'user.html?view=people', 'd-secondary-link'));
+          else if (!me) action.append(el('small', '', 'Sign in to follow this student.'));
+          if (me && !mine && social.following(person.id).some(other => other.id === me.id))
+            action.append(el('small', '', social.isFollowing(person.id) ? 'You follow each other' : 'Follows you'));
+          info.append(action);
           profile.append(info);
           const content = el('section', 'd-content');
           const header = el('div', 'd-content-header');
-          const title = view === 'followers' ? (mine ? '我的粉丝' : 'TA 的粉丝') : view === 'following' ? (mine ? '我的关注' : 'TA 的关注') : view === 'people' ? '校园同学' : mine ? '我的动态' : 'TA 的动态';
+          const title = { followers: 'Followers', following: 'Following', people: 'Classmates',
+            posts: mine ? 'My posts' : 'Posts' }[view];
           header.append(el('h2', '', title));
-          if (view !== 'posts') header.append(button('返回动态', 'btn btn--ghost btn--sm', () => { view = 'posts'; render(); }, 'back-posts'));
-          else header.append(el('span', 'd-count-note', posts.length + ' 条可见动态'));
+          if (view !== 'posts') header.append(button('Back to posts', 'btn btn--ghost btn--sm', () => selectView('posts'), 'back-posts'));
+          else header.append(el('span', 'd-count-note', posts.length + (posts.length === 1 ? ' visible post' : ' visible posts')));
           content.append(header);
           if (view === 'posts') {
             const stream = el('div', 'd-stream');
-            stream.append(...posts.map(postCard));
-            if (!posts.length) stream.append(empty('这里还没有可见动态', mine ? '分享一件校园小事，让同学认识你。' : '先关注这位同学，等待下一次分享。'));
+            stream.append(...posts.map(post => postCard(post)));
+            if (!posts.length) stream.append(empty('No visible posts', mine ? 'Share a moment from campus life.' : 'New posts you can see will appear here.'));
             content.append(stream);
           } else {
             const people = view === 'followers' ? social.followers(person.id) : view === 'following' ? social.following(person.id) : social.people();
             const list = el('div', 'card d-directory');
-            list.append(...people.map(person => personRow(person, notify, 'list:')));
-            if (!people.length) list.append(empty('这里还没有同学', view === 'following' ? '关注同学后，关注列表会出现在这里。' : '新的相遇，正在路上。',
-              link('认识校园同学', 'user.html?view=people', 'btn btn--primary')));
+            list.append(...people.map(person => personRow(person, actions, 'list:')));
+            if (!people.length) list.append(empty('No connections yet', view === 'following' ? 'This list will show people this student follows.' : 'New followers will appear here.',
+              link('Find classmates', 'user.html?view=people', 'btn btn--primary')));
             content.append(list);
           }
           layout.append(profile, content);
           root.append(layout);
         } catch (error) {
-          root.replaceChildren(empty('暂时无法展示主页', errorText(error)));
+          root.replaceChildren(empty('Profile unavailable', errorText(error)));
         }
       });
     }
     const unsubscribe = subscribe(render);
     render();
-    return { render, destroy() { unsubscribe(); stopWatchingImages(); } };
+    return { render, destroy() { unsubscribe(); stopWatchingCards(); } };
   }
   const profile = document.querySelector('[data-social-page]');
   if (profile) mountProfile(profile);
-  return { mountFeed, mountProfile };
+  return { mountFeed, mountProfile, postCard, watchCards };
 })();
