@@ -1,4 +1,4 @@
-/* 成员 D：只通过 CampusData 读数据，只写 campus_follows。
+/* 成员 D：通过 CampusData 查询，只写 campus_follows。
  * UI 接口与首页接入见 docs/d-integration.md。
  */
 window.CampusSocial = (() => {
@@ -6,10 +6,26 @@ window.CampusSocial = (() => {
   const db = window.CampusData;
   function records(name) {
     const value = db.read(name);
-    if (!Array.isArray(value)) throw Error('校园数据无法读取，请联系组长检查 ' + name + ' 数据。');
+    if (!Array.isArray(value)) throw Error('Cannot read ' + name + ' data.');
     return value;
   }
-  const people = () => records('users').filter(user => user && user.status === 'active');
+  // Shared reads tolerate bad JSON. On writes, distinguish damage from an empty list.
+  function recordsForUpdate(name) {
+    try {
+      const records = JSON.parse(localStorage.getItem(db.keys[name]) ?? '[]');
+      if (Array.isArray(records)) return records;
+    } catch { /* Report the same actionable error for invalid or inaccessible data. */ }
+    throw Error('Cannot read ' + name + '. No changes were saved.');
+  }
+  const validId = id => typeof id === 'string' && id.trim().length > 0;
+  function people() {
+    const seen = new Set();
+    return records('users').filter(person => {
+      if (!validId(person?.id) || seen.has(person.id)) return false;
+      seen.add(person.id);
+      return person.status === 'active';
+    });
+  }
   const user = id => people().find(person => person.id === id) || null;
   function follows() {
     const ids = new Set(people().map(person => person.id));
@@ -39,16 +55,18 @@ window.CampusSocial = (() => {
     return !!me && follows().some(edge => edge.followerId === me.id && edge.followeeId === id);
   }
   async function setFollowing(id, value) {
+    if (typeof value !== 'boolean') throw TypeError('Expected a boolean follow state.');
     const requester = db.currentUser()?.id;
     function write() {
       const me = db.currentUser();
-      if (!me) throw Error('请先登录，再关注同学。');
-      if (me.id !== requester) throw Error('登录身份已变化，请重新操作。');
-      if (me.id === id) throw Error('不能关注自己。');
-      if (!user(id)) throw Error('该用户不存在或已停用。');
-      const edges = records('follows');
-      const matches = edges.filter(edge => edge && edge.followerId === me.id && edge.followeeId === id);
-      const next = edges.filter(edge => !matches.includes(edge));
+      if (!me) throw Error('Sign in to follow classmates.');
+      if (me.id !== requester) throw Error('Your account changed. Please try again.');
+      if (me.id === id) throw Error('You cannot follow yourself.');
+      if (!user(id)) throw Error('This user is unavailable.');
+      const edges = recordsForUpdate('follows');
+      const matchesTarget = edge => edge && edge.followerId === me.id && edge.followeeId === id;
+      const matches = edges.filter(matchesTarget);
+      const next = edges.filter(edge => !matchesTarget(edge));
       if (value) next.push(matches[0] || {
         followerId: me.id, followeeId: id, createTime: new Date().toISOString(),
       });
@@ -67,28 +85,20 @@ window.CampusSocial = (() => {
   }
   function visiblePosts() {
     const active = new Set(people().map(person => person.id));
-    const edges = records('follows');
-    if (edges.every(edge => edge && typeof edge.followerId === 'string' && typeof edge.followeeId === 'string'))
-      return db.visiblePosts().filter(post => active.has(post.authorId));
-    // 存量异常关系不能传入 C 的查询；按同一 public/friends/private 契约做只读投影。
-    // 不修写共享存储，也不把无效关系当成好友权限。
-    const me = db.currentUser()?.id;
-    const valid = follows();
-    const related = (from, to) => valid.some(edge => edge.followerId === from && edge.followeeId === to);
-    return records('posts').filter(post => active.has(post.authorId) &&
-      (post.visibility === 'public' || (me && (post.authorId === me ||
-        (post.visibility === 'friends' && related(me, post.authorId) && related(post.authorId, me))))))
-      .sort((a, b) => Date.parse(b.createTime) - Date.parse(a.createTime));
+    return db.visiblePosts().filter(post => validId(post.id) && active.has(post.authorId));
   }
   const profilePosts = id => visiblePosts().filter(post => post.authorId === id);
-  function feed(mode = 'all') {
-    if (mode !== 'following') return visiblePosts();
+  function followedPosts(visible) {
     const me = db.currentUser();
     if (!me) return [];
     const ids = new Set(following(me.id).map(person => person.id));
-    return visiblePosts().filter(post => ids.has(post.authorId));
+    return visible.filter(post => ids.has(post.authorId));
+  }
+  function feed(mode = 'all') {
+    const visible = visiblePosts();
+    return mode === 'following' ? followedPosts(visible) : visible;
   }
   const profileURL = id => 'user.html?id=' + encodeURIComponent(id);
   return { people, user, follows, following, followers, counts,
-    isFollowing, setFollowing, profilePosts, feed, profileURL };
+    isFollowing, setFollowing, profilePosts, feed, followedPosts, recordsForUpdate, profileURL };
 })();
