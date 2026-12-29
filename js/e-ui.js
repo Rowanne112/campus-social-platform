@@ -1,6 +1,6 @@
 /*
- * e-ui.js — 全站公共壳：填 header 昵称、移动端菜单、滚动描边。
- * 不改 B/C 键名，只读 CampusData.currentUser()。
+ * e-ui.js — shared site shell: fills header nickname, mobile menu, scroll edge.
+ * Reads only CampusData.currentUser(); never changes B/C key names.
  */
 (function () {
   'use strict';
@@ -17,12 +17,12 @@
     var me = currentUser();
     var names = document.querySelectorAll('[data-user-nickname]');
     Array.prototype.forEach.call(names, function (node) {
-      node.textContent = me ? me.nickname : '游客';
+      node.textContent = me ? me.nickname : 'Guest';
     });
     var avatars = document.querySelectorAll('[data-user-avatar]');
     Array.prototype.forEach.call(avatars, function (img) {
       img.src = me && me.avatar ? me.avatar : 'assets/avatar-default.svg';
-      img.alt = me ? me.nickname + ' 的头像' : '';
+      img.alt = me ? me.nickname + "'s avatar" : '';
     });
     var userLink = document.querySelector('.header-user');
     if (userLink) userLink.href = me ? 'profile.html' : 'login.html';
@@ -44,7 +44,7 @@
         var open = header.getAttribute('data-nav-open') === 'true';
         header.setAttribute('data-nav-open', String(!open));
         toggle.setAttribute('aria-expanded', String(!open));
-        toggle.setAttribute('aria-label', open ? '展开导航菜单' : '收起导航菜单');
+        toggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
       });
     }
 
@@ -63,7 +63,7 @@
     var bar = document.createElement('p');
     bar.className = 'e-file-warn';
     bar.setAttribute('role', 'status');
-    bar.textContent = '请用本地服务器打开本站（例如 python -m http.server 4173），双击 html 会导致登录和夜间模式无法跨页。';
+    bar.textContent = 'Please open this site with a local server (e.g. python -m http.server 4173). Opening HTML files directly breaks sign-in and Night Mode across pages.';
     document.body.insertBefore(bar, document.body.firstChild);
   }
 

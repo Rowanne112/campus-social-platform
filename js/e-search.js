@@ -1,6 +1,7 @@
 /*
- * e-search.js — 站内搜索：用户 / 动态关键词筛选，支持 ?q=
- * 有 C 种子时只读 CampusData；为空时用 EFallback（demo fallback only，不写库）。
+ * e-search.js — site search: users / posts keyword filtering with ?q=
+ * Reads CampusData when seeds exist; falls back to EFallback in memory
+ * (demo fallback only, never writes to storage).
  */
 (function () {
   'use strict';
@@ -30,12 +31,19 @@
       var posts = CampusData.visiblePosts
         ? CampusData.visiblePosts()
         : storedPosts;
+      var bannedIds = {};
+      storedUsers.forEach(function (u) {
+        if (u && u.status === 'banned') bannedIds[u.id] = true;
+      });
+      var visiblePosts = (Array.isArray(posts) ? posts : []).filter(function (p) {
+        return p && !bannedIds[p.authorId];
+      });
       return {
         live: !!(storedUsers.length && storedPosts.length),
         users: storedUsers.filter(function (u) {
           return u && u.status !== 'banned';
         }),
-        posts: Array.isArray(posts) ? posts : [],
+        posts: visiblePosts,
         comments: storedComments
       };
     }
@@ -91,7 +99,7 @@
   function stamp(value) {
     var d = new Date(value);
     if (isNaN(d.getTime())) return String(value || '');
-    return d.toLocaleString('zh-CN', {
+    return d.toLocaleString('en-US', {
       month: '2-digit',
       day: '2-digit',
       hour: '2-digit',
@@ -101,14 +109,14 @@
   }
 
   function visibilityLabel(v) {
-    if (v === 'friends') return '好友可见';
-    if (v === 'private') return '仅自己';
-    return '公开';
+    if (v === 'friends') return 'Friends';
+    if (v === 'private') return 'Private';
+    return 'Public';
   }
 
   function initial(name) {
-    var s = String(name || '校');
-    return Array.from(s)[0] || '校';
+    var s = String(name || 'C');
+    return Array.from(s)[0] || 'C';
   }
 
   function safeImage(value) {
@@ -148,8 +156,8 @@
 
   function relabelSource() {
     sourceEl.textContent = data.live
-      ? '正在使用校园圈里的同学和动态'
-      : '演示数据（未写入本地）';
+      ? 'Showing people and posts from Campus Circle'
+      : 'Demo data (not saved locally)';
     sourceEl.classList.toggle('is-fallback', !data.live);
   }
   relabelSource();
@@ -187,16 +195,16 @@
     var copy = el('div', 'e-roster__copy');
     copy.append(
       el('strong', '', user.nickname),
-      el('span', '', user.bio || (user.sid ? '学号 ' + user.sid : '还没有简介'))
+      el('span', '', user.bio || (user.sid ? 'Student ID ' + user.sid : 'No bio yet'))
     );
     row.append(avatar, copy);
-    var tag = (user.tags && user.tags[0]) || (user.role === 'admin' ? '管理员' : '');
+    var tag = (user.tags && user.tags[0]) || (user.role === 'admin' ? 'Admin' : '');
     if (tag) row.appendChild(el('span', 'tag tag--primary', tag));
     return row;
   }
 
   function postCard(post) {
-    var author = authors[post.authorId] || { nickname: '校园用户' };
+    var author = authors[post.authorId] || { nickname: 'Campus user' };
     var card = el('article', 'card e-post');
     var head = el('header', 'card__header');
     var avatar = el('span', 'avatar avatar--sm', initial(author.nickname));
@@ -214,10 +222,10 @@
       var cover = el('div', 'e-post__cover');
       var img = el('img');
       img.src = images[0];
-      img.alt = author.nickname + ' 的动态配图';
+      img.alt = 'Post image by ' + author.nickname;
       img.loading = 'lazy';
       img.addEventListener('error', function () {
-        img.replaceWith(el('p', 'text-muted text-sm mb-0', '图片暂时无法加载'));
+        img.replaceWith(el('p', 'text-muted text-sm mb-0', 'Image failed to load'));
       });
       cover.appendChild(img);
       body.appendChild(cover);
@@ -225,10 +233,10 @@
     var foot = el('footer', 'card__footer');
     var likes = Array.isArray(post.likes) ? post.likes.length : 0;
     foot.append(
-      el('span', 'text-subtle text-sm', '赞 ' + likes),
-      el('span', 'text-subtle text-sm', '评论 ' + (replies[post.id] || 0))
+      el('span', 'text-subtle text-sm', 'Likes ' + likes),
+      el('span', 'text-subtle text-sm', 'Comments ' + (replies[post.id] || 0))
     );
-    var open = el('a', 'text-sm', '查看全文');
+    var open = el('a', 'text-sm', 'View full post');
     open.href = 'post-detail.html?id=' + encodeURIComponent(post.id);
     foot.appendChild(open);
     card.append(head, body, foot);
@@ -253,9 +261,9 @@
       postBox.appendChild(postCard(p));
     });
 
-    var label = terms.length ? '「' + String(keyword).trim() + '」' : '当前可访问内容';
+    var label = terms.length ? '"' + String(keyword).trim() + '"' : 'All accessible content';
     countEl.textContent =
-      '找到 ' + people.length + ' 位同学、' + posts.length + ' 条动态 · ' + label;
+      'Found ' + people.length + ' people, ' + posts.length + ' posts · ' + label;
 
     var none = !people.length && !posts.length;
     emptyEl.hidden = !none;

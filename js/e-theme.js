@@ -1,12 +1,12 @@
 /*
- * e-theme.js — 夜间模式（成员 E）
+ * e-theme.js — Night Mode (member E)
  *
- * 给 A 的一句话：每个页面 <head> 里加 <script src="js/e-theme.js"></script>
- *（放在 css/theme.css 之前即可避免闪白）。本脚本只给 <html> 写
- * data-theme="dark|light"，换色完全走 A 的 css/theme.css 变量，
- * 并自动绑定公共 header 里的 #themeToggle。
+ * One line for member A: add <script src="js/e-theme.js"></script> in <head>
+ * (before css/theme.css to avoid a white flash). This script only writes
+ * data-theme="dark|light" on <html>; colors come from A's css/theme.css
+ * variables, and it auto-binds the shared header #themeToggle.
  *
- * 只读写 localStorage.campus_theme，不碰 C 的数据键。
+ * Only reads/writes localStorage.campus_theme; never touches C's data keys.
  */
 (function (global) {
   'use strict';
@@ -52,7 +52,7 @@
       try {
         fn(theme);
       } catch (e) {
-        /* 单个监听出错不影响主题切换 */
+        /* One failing listener must not break the theme switch */
       }
     });
     syncButtons(theme);
@@ -81,13 +81,13 @@
   function syncButtons(theme) {
     var current = theme || get();
     var isDark = current === DARK;
-    var label = isDark ? '切换到日间模式' : '切换到夜间模式';
+    var label = isDark ? 'Switch to Day Mode' : 'Switch to Night Mode';
     var nodes = global.document.querySelectorAll('#themeToggle, [data-theme-toggle]');
     Array.prototype.forEach.call(nodes, function (btn) {
       btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
       btn.setAttribute('aria-label', label);
       btn.title = label;
-      /* 图标由 CSS 按 data-theme 切换，这里只同步无障碍状态 */
+      /* Icons switch via CSS on data-theme; only sync a11y state here */
     });
     var sw = global.document.getElementById('themeSwitch');
     if (sw) sw.setAttribute('aria-checked', isDark ? 'true' : 'false');
