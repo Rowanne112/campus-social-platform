@@ -18,33 +18,50 @@
 
   <header class="site-header" id="siteHeader">
     <div class="container site-header__inner">
+      <!-- 品牌区：点击回首页 -->
       <a class="site-brand" href="index.html" aria-label="Campus Circle — campus social platform, back to Home">
         <span class="site-brand__mark" aria-hidden="true">W</span>
-        <span class="site-brand__text">Campus Circle<small>Campus Social</small></span>
+        <span class="site-brand__text">
+          Campus Circle
+          <small>Campus Social</small>
+        </span>
       </a>
+
+      <!-- 主导航 -->
       <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
         <a class="site-nav__link" href="index.html">Home</a>
         <a class="site-nav__link" href="search.html">Discover</a>
         <a class="site-nav__link" href="compose.html">New Post</a>
-        <a class="site-nav__link" href="checkin.html">Check-in</a>
+        <a class="site-nav__link" href="user.html">Following</a>
         <a class="site-nav__link" href="profile.html">Profile</a>
-        <a class="site-nav__link is-active" href="settings.html" aria-current="page">Settings</a>
+        <a class="site-nav__link" href="feed.html">Post Feed</a>
       </nav>
+
+      <!-- 右侧操作区 -->
       <div class="site-header__actions">
+        <!-- 站内搜索外壳（成员 E 的 search.html 可直接复用，或改成跳转链接） -->
         <form class="header-search" action="search.html" method="get" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
           <label class="sr-only" for="headerSearchInput">Search the site</label>
-          <input id="headerSearchInput" type="search" name="q" placeholder="Search posts / people" autocomplete="off">
+          <input id="headerSearchInput" type="search" name="q" placeholder="Search posts / people" autocomplete="off" />
         </form>
-        <a class="header-user" href="login.html" title="Profile">
-          <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar>
+
+        <!-- 已登录：头像 + 昵称（昵称和头像由 JS 按 campus_session 填入） -->
+        <a class="header-user" href="login.html">
+          <img class="avatar avatar--sm" src="assets/avatar-default.svg" alt="" data-user-avatar />
           <span class="header-user__name" data-user-nickname>Guest</span>
         </a>
+
+        <!-- 夜间模式开关（成员 E 负责实现，样式变量已就绪） -->
         <button class="btn-icon" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-          <svg class="e-icon" data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
-          <svg class="e-icon" data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+          <svg data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
       </div>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-controls="siteNav" aria-expanded="false">
+
+      <!-- 移动端汉堡按钮 -->
+      <button class="nav-toggle" id="navToggle" type="button"
+              aria-label="Open navigation menu" aria-controls="siteNav" aria-expanded="false">
         <span class="nav-toggle__bar" aria-hidden="true"></span>
         <span class="nav-toggle__bar" aria-hidden="true"></span>
         <span class="nav-toggle__bar" aria-hidden="true"></span>
@@ -123,15 +140,13 @@
       <nav class="site-footer__col" aria-label="Account navigation">
         <h2 class="site-footer__title">My Account</h2>
         <a href="profile.html">Profile</a>
-        <a href="settings.html">Settings</a>
+        <a href="settings.html" aria-current="page">Settings</a>
         <a href="login.html">Log In</a>
         <a href="register.html">Sign Up</a>
       </nav>
       <nav class="site-footer__col" aria-label="About this site">
         <h2 class="site-footer__title">About</h2>
-        <a href="docs/demo-script.md">Demo Script</a>
-        <a href="CONTRIBUTING.md">Contribution Guide</a>
-        <a href="admin-users.html">User Management</a>
+                        <a href="admin-users.html">User Management</a>
       </nav>
     </div>
     <div class="container site-footer__bottom">
