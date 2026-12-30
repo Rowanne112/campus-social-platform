@@ -51,7 +51,7 @@ turns two narrations into one muddle.
 
 | # | Segment | Who speaks | Where | Time |
 |---|---|---|---|---|
-| 1 | Slide 1 - Cover | E (Liu Mingzhi) | live | 0:25 |
+| 1 | Slide 1 - Cover | E (Liu Mingzhi) | live | 0:27 |
 | 2 | Slide 2 - Architecture and team division | E hosts; A, B, C and D each say one line | live | 1:00 |
 | 3 | Slide 3 - Three engineering decisions | E hosts; C, D and E each own one decision | live | 0:38 |
 | 4 | Slide 4 - Recorded tour roadmap | E | live | 0:28 |
@@ -185,14 +185,14 @@ Chrome, use the "enter an image URL" field instead of the file picker.
 
 | Segment | Duration |
 |---|---|
-| PPT, 4 slides, 355 spoken words | 2:22 @150 wpm / **2:32 @140** / 2:44 @130 wpm |
+| PPT, 4 slides, 358 spoken words | 2:23 @150 wpm / **2:33 @140** / 2:45 @130 wpm |
 | Recorded walkthrough playback - the recording narrates it, nobody speaks | 7:00 |
 | Closing line | 0:08 |
-| **Total** | **9:29 / 9:40 / 9:52** |
+| **Total** | **9:30 / 9:41 / 9:54** |
 
 The teacher's hard stop is 10:00. The recording is fixed at 7:00 (420 s, the measured length of the
 delivered file), so only the live parts move with delivery speed - even the slowest case lands at
-9:52, leaving 8 seconds of margin.
+9:54, leaving 6 seconds of margin.
 
 > The previous revision of this table read "8 slides, 642 spoken words, 4:36" with a 4:30 recording.
 > That was the pre-recorded-demo plan and it no longer applies: the brief caps the deck at 3-4
