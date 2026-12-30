@@ -270,9 +270,14 @@ A. Move the data layer behind a small server so accounts are not bound to one br
 | 演示 PPT（4 页，含底稿） | Campus-Circle-Demo-4p-final.pptx | D:/wb/2026-12-27-20-57-36/Campus-Circle-Demo |
 | 本讲稿（可编辑） | Team01_Demo_Script_ByRole.md | D:/wb/2026-12-27-20-57-36/Campus-Circle-Demo |
 | 本讲稿（打印/投影） | Team01_Demo_Script_ByRole.pdf | D:/wb/2026-12-27-20-57-36/Campus-Circle-Demo |
+| 最终提交包（zip，74 个文件） | Team01_WebBasedProgramming_FinalProject.zip | D:/wb/2026-12-27-20-57-36/Submission |
+| 项目设计报告（终版，图文全英） | Team01_WebBasedProgramming_FinalProject.docx | D:/wb/2026-12-27-20-57-36/Submission/Team01_WebBasedProgramming_FinalProject/report |
 | 录屏成片 | Web-成片-带BGM-字幕.mp4 | D:\HONOR Share\Documents\deepseek-harness\default-workspace\课程视频\Web |
 | 录屏旁白原文 | Campus-Circle-English (1).txt | D:\Wechat File\xwechat_files\wxid_sb9g07jt0te022_ccd5\msg\file\2026-12 |
-| 仓库 | github.com/Rowanne112/campus-social-platform | main = 8c4b2a6 |
+| 仓库 | github.com/Rowanne112/campus-social-platform | main = 622ef15 |
+
+> 现场机器打不开网站时，用仓库里的 `docs/screenshots/`（22 张，desktop + mobile）兜底。
+> 这批图已全部重拍成**英文界面且已登录**，另附 `python shot_web.py` 可随时复现。
 
 
 ## 附录 B · 计时口径与量化依据
