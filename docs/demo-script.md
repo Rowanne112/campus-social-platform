@@ -55,7 +55,7 @@ turns two narrations into one muddle.
 | 2 | Slide 2 - Architecture and team division | E hosts; A, B, C and D each say one line | live | 1:00 |
 | 3 | Slide 3 - Three engineering decisions | E hosts; C, D and E each own one decision | live | 0:38 |
 | 4 | Slide 4 - Recorded tour roadmap | E | live | 0:28 |
-| 5 | Recording playback | **nobody** - the recording narrates it | recorded | 6:45 |
+| 5 | Recording playback | **nobody** - the recording narrates it | recorded | 7:00 |
 | 6 | Closing and questions | E | live | 0:08 |
 
 The slide notes in the deck already carry the `[E] [A] [B] [C] [D]` speaker markers, and any slide
@@ -186,16 +186,17 @@ Chrome, use the "enter an image URL" field instead of the file picker.
 | Segment | Duration |
 |---|---|
 | PPT, 4 slides, 355 spoken words | 2:22 @150 wpm / **2:32 @140** / 2:44 @130 wpm |
-| Recorded walkthrough playback - the recording narrates it, nobody speaks | 6:45 |
+| Recorded walkthrough playback - the recording narrates it, nobody speaks | 7:00 |
 | Closing line | 0:08 |
-| **Total** | **9:15 / 9:25 / 9:37** |
+| **Total** | **9:29 / 9:40 / 9:52** |
 
-The teacher's hard stop is 10:00. The recording is fixed at 6:45, so only the live parts move with
-delivery speed - even the slowest case lands at 9:37, leaving 23 seconds of margin.
+The teacher's hard stop is 10:00. The recording is fixed at 7:00 (420 s, the measured length of the
+delivered file), so only the live parts move with delivery speed - even the slowest case lands at
+9:52, leaving 8 seconds of margin.
 
 > The previous revision of this table read "8 slides, 642 spoken words, 4:36" with a 4:30 recording.
 > That was the pre-recorded-demo plan and it no longer applies: the brief caps the deck at 3-4
-> slides, and the recording is the 6:45 cut built on the new English narration.
+> slides, and the recording is the 7:00 cut built on the new English narration.
 
 Full per-slide, per-speaker timing and an emergency cut list live in
 `docs/ppt/Team01_Demo_Script_ByRole.md`.
