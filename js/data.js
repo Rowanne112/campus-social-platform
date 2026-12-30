@@ -16,11 +16,11 @@ window.CampusData = (() => {
   const base = Date.now() - 1000 * 60 * 18;
   const time = (hours) => new Date(base - hours * 3600000).toISOString();
   const users = [
-    ['林小满', '喜欢带着相机散步', '校园随拍'],
-    ['彭坚鑫', '在荔园写代码', '学习日常'],
-    ['阿禾', '运动场见', '运动搭子'],
-    ['南风', '收集好看的建筑', '校园随拍'],
-    ['校园圈管理员', '校园圈值日生', '校园生活'],
+    ['Lin Xiaoman', 'I take my camera on every walk.', 'CampusPhotos'],
+    ['Peng Jianxin', 'Coding at Liyuan', 'Study'],
+    ['Ahe', 'See you at the track!', 'Sports'],
+    ['Nanfeng', 'I photograph buildings that catch my eye.', 'CampusPhotos'],
+    ['Campus Circle Admin', 'Keeping Campus Circle running', 'CampusLife'],
   ].map(([nickname, bio, tag], i) => ({
     id: 'u' + (i + 1),
     sid: String(2026000001 + i),
@@ -40,54 +40,54 @@ window.CampusData = (() => {
   const posts = [
     [
       'u1',
-      '从高处看，荔园藏着一片绿。\n绕着中央草坪走了一圈，把今天最喜欢的校园视角分享给大家。你平时从哪条路去上课？',
-      '校园随拍',
+      'Liyuan from above\nI took a walk around the central lawn today. This is my favorite view of campus. Which route do you take to class?',
+      'CampusPhotos',
       'public',
       'https://www.szu.edu.cn/images/my/240626campusview9.jpg',
     ],
     [
       'u2',
-      '今晚的自习桌还空一个位置\n准备复习 DOM 事件和本地存储，有一起写 Web 作业的吗？',
-      '学习日常',
+      'One seat left at my study table tonight\nI’m reviewing DOM events and local storage. Anyone want to work on the web assignment together?',
+      'Study',
       'public',
     ],
     [
       'u3',
-      '傍晚六点，田径场慢跑三公里。按自己的速度跑，结束后一起拉伸！',
-      '运动搭子',
+      'Meet me at the track at 6 pm for an easy 3 km run. Go at your own pace and we’ll stretch together afterward!',
+      'Sports',
       'public',
     ],
     [
       'u4',
-      '蓝天下的教学楼，转个弯就是另一幅画。',
-      '校园随拍',
+      'Blue skies over the lecture halls. Every turn gives you a different view.',
+      'CampusPhotos',
       'public',
       'https://www.szu.edu.cn/images/my/240626campusview6.jpg',
     ],
-    ['u1', '明天下午一起去拍校园建筑吧，老地方见。', '校园随拍', 'friends'],
+    ['u1', 'Let’s photograph the campus buildings tomorrow afternoon. Meet at our usual spot!', 'CampusPhotos', 'friends'],
     [
       'u4',
-      '路过校名石，总想再按一次快门。',
-      '校园随拍',
+      'I always stop for one more photo when I pass the stone campus sign.',
+      'CampusPhotos',
       'public',
       'https://www.szu.edu.cn/images/my/240626campusview12.jpg',
     ],
     [
       'u2',
-      '给自己留个备忘：下次联调要试一下手机上传照片。',
-      '学习日常',
+      'Note to self: test photo uploads on a phone next time we run the site together.',
+      'Study',
       'private',
     ],
     [
       'u3',
-      '周末羽毛球双打还差一位，想来的同学评论里见。',
-      '运动搭子',
+      'We need one more player for badminton doubles this weekend. Leave a comment if you’re in!',
+      'Sports',
       'public',
     ],
     [
       'u5',
-      '欢迎来到校园圈！在这里记录第一条属于你的荔园日常吧。',
-      '校园生活',
+      'Welcome to Campus Circle! Share your first story from Liyuan here.',
+      'CampusLife',
       'public',
     ],
   ].map(([authorId, text, topic, visibility, photo], i) => ({
@@ -101,8 +101,8 @@ window.CampusData = (() => {
     likes: i === 0 ? ['u3', 'u4'] : [],
   }));
   const comments = [
-    ['u3', '绕草坪那条！傍晚特别舒服。'],
-    ['u4', '这个视角好漂亮。'],
+    ['u3', 'The path around the lawn! I love it in the evening.'],
+    ['u4', 'What a beautiful view!'],
   ].map(([userId, text], i) => ({
     id: 'c' + i,
     postId: 'p1',
@@ -143,18 +143,65 @@ window.CampusData = (() => {
       return name === 'session' ? null : [];
     }
   };
+  // Match each original demo field exactly so edited fields and custom records survive.
+  const previousDemo = {
+    users: {
+      u1: { nickname: '林小满', bio: '喜欢带着相机散步', tags: ['校园随拍'] },
+      u2: { nickname: '彭坚鑫', bio: '在荔园写代码', tags: ['学习日常'] },
+      u3: { nickname: '阿禾', bio: '运动场见', tags: ['运动搭子'] },
+      u4: { nickname: '南风', bio: '收集好看的建筑', tags: ['校园随拍'] },
+      u5: { nickname: '校园圈管理员', bio: '校园圈值日生', tags: ['校园生活'] },
+    },
+    posts: {
+      p1: { text: '从高处看，荔园藏着一片绿。\n绕着中央草坪走了一圈，把今天最喜欢的校园视角分享给大家。你平时从哪条路去上课？', topic: '校园随拍' },
+      p2: { text: '今晚的自习桌还空一个位置\n准备复习 DOM 事件和本地存储，有一起写 Web 作业的吗？', topic: '学习日常' },
+      p3: { text: '傍晚六点，田径场慢跑三公里。按自己的速度跑，结束后一起拉伸！', topic: '运动搭子' },
+      p4: { text: '蓝天下的教学楼，转个弯就是另一幅画。', topic: '校园随拍' },
+      p5: { text: '明天下午一起去拍校园建筑吧，老地方见。', topic: '校园随拍' },
+      p6: { text: '路过校名石，总想再按一次快门。', topic: '校园随拍' },
+      p7: { text: '给自己留个备忘：下次联调要试一下手机上传照片。', topic: '学习日常' },
+      p8: { text: '周末羽毛球双打还差一位，想来的同学评论里见。', topic: '运动搭子' },
+      p9: { text: '欢迎来到校园圈！在这里记录第一条属于你的荔园日常吧。', topic: '校园生活' },
+    },
+    comments: {
+      c0: { text: '绕草坪那条！傍晚特别舒服。' },
+      c1: { text: '这个视角好漂亮。' },
+    },
+  };
+
+  function upgradeDemo(name, defaults) {
+    const records = read(name);
+    let changed = false;
+    for (const record of records) {
+      const seed = defaults.find(item => item.id === record?.id);
+      if (!seed) continue;
+      const old = previousDemo[name][seed.id];
+      if (!old) continue;
+      for (const [field, value] of Object.entries(old)) {
+        if (JSON.stringify(record[field]) === JSON.stringify(value)) {
+          record[field] = seed[field];
+          changed = true;
+        }
+      }
+    }
+    if (changed) save(name, records);
+  }
+
   for (const [name, records] of Object.entries({
     users,
     posts,
     comments,
     follows,
   })) {
-    if (localStorage.getItem(keys[name]) === null) {
-      try {
+    try {
+      if (localStorage.getItem(keys[name]) === null) {
         save(name, records);
-      } catch (e) {
-        /* 首次写入失败时页面仍可打开，后续 save 会把错误交给调用方 */
+      } else if (previousDemo[name]) {
+        upgradeDemo(name, records);
       }
+    } catch (error) {
+      // Keep existing records available if the browser cannot persist the upgrade.
+      console.warn('Could not initialize demo data for ' + name, error);
     }
   }
   const seedRecovery =
