@@ -136,6 +136,18 @@ python -m http.server 4173      # in a second shell
 python shot_web.py               # rewrites docs/screenshots/*.png
 ```
 
+Every image was captured in a clean browser context against the English build:
+
+- the interface is the English one, matching the live site;
+- guarded pages are captured **signed in**, so they show real content instead of
+  the sign-in redirect - the header shows the nickname `Lin Xiaoman`;
+- `search` was captured with `?q=CampusPhotos`, so it shows actual results and the
+  live-data line "Showing people and posts from Campus Circle";
+- `checkin` was captured with a five-day streak, so it shows "Checked in today",
+  the marked calendar cells and a non-zero streak;
+- the script fails if any Chinese character is rendered, so the set cannot silently
+  drift back to the old interface.
+
 | Situation | File |
 |---|---|
 | Home feed | `index-desktop.png` |
@@ -150,6 +162,11 @@ python shot_web.py               # rewrites docs/screenshots/*.png
 | User management | `admin-users-desktop.png` |
 
 Never present an old screenshot as if it were the live site.
+
+One caveat: the "Choose file" button on the publish form is the browser's own file
+picker, drawn by Chrome in the operating system's language. It is not part of the
+page and cannot be translated by the site. If the classroom machine runs a Chinese
+Chrome, use the "enter an image URL" field instead of the file picker.
 
 ---
 
