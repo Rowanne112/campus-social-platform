@@ -5,3 +5,9 @@ desktop.ini
 
 # Local preview entry point
 /local-preview.html
+
+# Bulky local exports of a superseded deck.
+# The current stage deck is docs/ppt/Campus-Circle-Demo-4p-final.pptx.
+docs/ppt/Campus_Social_Platform_English_Presentation.html
+docs/ppt/Campus_Social_Platform_English_Presentation.json
+docs/ppt/Campus_Social_Platform_English_Presentation.pptx

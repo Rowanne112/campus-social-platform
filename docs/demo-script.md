@@ -1,8 +1,11 @@
 # Demo Script - Campus Circle (Team01)
 
 > Owner: Liu Mingzhi (team lead, Module E) - Team01 "World Wide Web Working Wright"
-> Baseline: `main` @ `7d95a07`. All five modules (A-E) are merged into one `main`, and the whole
+> Baseline: `main` @ `8c4b2a6`. All five modules (A-E) are merged into one `main`, and the whole
 > site is English: 12 pages with `lang="en"` and **0 visible Chinese characters**.
+
+The stage deck is `docs/ppt/Campus-Circle-Demo-4p-final.pptx` (4 slides) and the word-for-word
+script with per-speaker markers is `docs/ppt/Team01_Demo_Script_ByRole.md`.
 
 ---
 
@@ -39,6 +42,28 @@ PY
 ---
 
 ## 1. Running order - what to click, in order
+
+### 1a. What actually happens on stage
+
+The stage demo is a **recorded walkthrough**, not a live click-through. Do not click through the
+site while the recording plays: the recording already narrates every action, and talking over it
+turns two narrations into one muddle.
+
+| # | Segment | Who speaks | Where | Time |
+|---|---|---|---|---|
+| 1 | Slide 1 - Cover | E (Liu Mingzhi) | live | 0:25 |
+| 2 | Slide 2 - Architecture and team division | E hosts; A, B, C and D each say one line | live | 1:00 |
+| 3 | Slide 3 - Three engineering decisions | E hosts; C, D and E each own one decision | live | 0:38 |
+| 4 | Slide 4 - Recorded tour roadmap | E | live | 0:28 |
+| 5 | Recording playback | **nobody** - the recording narrates it | recorded | 6:45 |
+| 6 | Closing and questions | E | live | 0:08 |
+
+The slide notes in the deck already carry the `[E] [A] [B] [C] [D]` speaker markers, and any slide
+can be read by E alone if a member is missing.
+
+### 1b. Emergency live fallback - page-by-page order
+
+Use this only if the recording fails to play. It is also the order the recording itself follows.
 
 | # | Page | Owner | What to show | Notes |
 |---|---|---|---|---|
@@ -103,7 +128,13 @@ hash). Recovery code for every account is `Campus-recover-2026` (teaching seed o
 ## 4. Fallback screenshots
 
 If a page fails to load on the classroom machine, switch to the pre-captured images in
-`docs/screenshots/` - desktop and mobile for 11 pages.
+`docs/screenshots/` - desktop and mobile for 11 pages, 22 files, committed to this repository.
+Regenerate them with `shot_web.py` against a local server on port 4173:
+
+```bash
+python -m http.server 4173      # in a second shell
+python shot_web.py               # rewrites docs/screenshots/*.png
+```
 
 | Situation | File |
 |---|---|
@@ -137,12 +168,20 @@ Never present an old screenshot as if it were the live site.
 
 | Segment | Duration |
 |---|---|
-| PPT, 8 slides, 642 spoken words | 4:17 @150 wpm / **4:36 @140** / 4:56 @130 wpm |
-| Recorded demo playback (no live narration) | 4:30 |
-| **Total** | **9:06 / 9:25 / 9:45** |
+| PPT, 4 slides, 355 spoken words | 2:22 @150 wpm / **2:32 @140** / 2:44 @130 wpm |
+| Recorded walkthrough playback - the recording narrates it, nobody speaks | 6:45 |
+| Closing line | 0:08 |
+| **Total** | **9:15 / 9:25 / 9:37** |
 
-The hard stop is 10:00. Full per-slide, per-speaker timing and an emergency cut list live in
-`Team01_Demo_RunSheet.md` (the team's own copy, outside this repository).
+The teacher's hard stop is 10:00. The recording is fixed at 6:45, so only the live parts move with
+delivery speed - even the slowest case lands at 9:37, leaving 23 seconds of margin.
+
+> The previous revision of this table read "8 slides, 642 spoken words, 4:36" with a 4:30 recording.
+> That was the pre-recorded-demo plan and it no longer applies: the brief caps the deck at 3-4
+> slides, and the recording is the 6:45 cut built on the new English narration.
+
+Full per-slide, per-speaker timing and an emergency cut list live in
+`docs/ppt/Team01_Demo_Script_ByRole.md`.
 
 ---
 
