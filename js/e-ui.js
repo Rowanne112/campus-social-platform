@@ -1,6 +1,6 @@
 /*
- * e-ui.js — 全站公共壳：填 header 昵称、移动端菜单、滚动描边。
- * 不改 B/C 键名，只读 CampusData.currentUser()。
+ * e-ui.js — shared site shell: fills header nickname, mobile menu, scroll edge.
+ * Reads only CampusData.currentUser(); never changes B/C key names.
  */
 (function () {
   'use strict';

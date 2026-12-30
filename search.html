@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>发现 · 校园圈</title>
-  <meta name="description" content="按同学昵称、动态正文和话题搜索校园圈。">
+  <title>Discover · Campus Circle</title>
+  <meta name="description" content="Search Campus Circle by nickname, post text, and topic.">
   <script src="js/e-theme.js"></script>
   <link rel="icon" href="assets/avatar-default.svg">
   <link rel="stylesheet" href="css/theme.css">
@@ -15,7 +15,7 @@
   <script defer src="js/e-search.js"></script>
 </head>
 <body>
-  <a class="sr-only" href="#main">跳到主要内容</a>
+  <a class="sr-only" href="#main">Skip to main content</a>
 
   <header class="site-header" id="siteHeader">
     <div class="container site-header__inner">
@@ -55,23 +55,23 @@
 
   <main id="main" class="page e-page">
     <div class="container">
-      <h1>发现同学和动态</h1>
-      <p class="e-lead">在荔园找人或找话题。输入昵称、学号，或动态里出现过的词。</p>
+      <h1>Discover People and Posts</h1>
+      <p class="e-lead">Find people or topics around Liyuan. Enter a nickname, Student ID, or any word from a post.</p>
 
       <section class="card" aria-labelledby="searchTitle">
         <div class="card__body">
-          <h2 id="searchTitle" class="card__title">搜索</h2>
+          <h2 id="searchTitle" class="card__title">Search</h2>
           <form id="searchForm" class="e-toolbar" role="search">
             <label class="e-field" for="searchInput">
-              <span class="sr-only">关键词</span>
+              <span class="sr-only">Keywords</span>
               <svg class="e-field__icon e-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
-              <input id="searchInput" class="e-input" type="search" autocomplete="off" placeholder="Try Liyuan, Lin Xiaoman, CampusPhotos or Study">
+              <input id="searchInput" class="e-input" type="search" autocomplete="off" placeholder="Try a nickname, Student ID, or a word from a post">
             </label>
-            <button class="btn btn--primary" type="submit">搜索</button>
-            <button id="clearBtn" class="btn btn--ghost" type="button">清空</button>
+            <button class="btn btn--primary" type="submit">Search</button>
+            <button id="clearBtn" class="btn btn--ghost" type="button">Clear</button>
           </form>
-          <div class="e-chips" aria-label="快捷关键词">
-            <span class="text-subtle text-sm">快捷词</span>
+          <div class="e-chips" aria-label="Shortcut keywords">
+            <span class="text-subtle text-sm">Shortcuts</span>
             <button class="e-chip" type="button" data-kw="Liyuan" aria-pressed="false">Liyuan</button>
             <button class="e-chip" type="button" data-kw="Lin Xiaoman" aria-pressed="false">Lin Xiaoman</button>
             <button class="e-chip" type="button" data-kw="CampusPhotos" aria-pressed="false">CampusPhotos</button>
@@ -83,13 +83,13 @@
       </section>
 
       <div class="e-meta-line">
-        <span id="resultCount" role="status" aria-live="polite">正在读取数据…</span>
-        <span id="dataSource" class="e-source">数据源检测中…</span>
+        <span id="resultCount" role="status" aria-live="polite">Loading…</span>
+        <span id="dataSource" class="e-source">Detecting data source…</span>
       </div>
 
       <div id="emptyState" class="e-empty" hidden>
-        <strong>没有找到相关内容</strong>
-        换个词，或点下面试试。
+        <strong>No results found</strong>
+        Try a different keyword, or try one below.
         <div class="e-chips">
           <button class="e-chip" type="button" data-kw="Liyuan" aria-pressed="false">Liyuan</button>
           <button class="e-chip" type="button" data-kw="Lin Xiaoman" aria-pressed="false">Lin Xiaoman</button>
@@ -99,11 +99,11 @@
 
       <div class="e-results">
         <section id="peopleSection" aria-labelledby="peopleTitle">
-          <h2 id="peopleTitle" class="e-section-title">同学</h2>
+          <h2 id="peopleTitle" class="e-section-title">People</h2>
           <div id="peopleResults" class="e-roster"></div>
         </section>
         <section id="postSection" aria-labelledby="postTitle">
-          <h2 id="postTitle" class="e-section-title">动态</h2>
+          <h2 id="postTitle" class="e-section-title">Posts</h2>
           <div id="postResults" class="e-feed"></div>
         </section>
       </div>

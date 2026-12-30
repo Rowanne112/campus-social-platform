@@ -1,13 +1,15 @@
 /*
- * e-checkin.js — 打卡签到
- * 只写 localStorage.campus_checkin。按当前登录用户分桶；游客记在 _guest。
- * 兼容旧版「日期字符串数组」格式。
+ * e-checkin.js — daily check-in
+ * Writes only localStorage.campus_checkin. Buckets by current user; guests use _guest.
+ * Backwards compatible with the legacy "date string array" format.
  */
 (function () {
   'use strict';
 
   var KEY = 'campus_checkin';
-  var WEEK = ['一', '二', '三', '四', '五', '六', '日'];
+  var WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   function pad(n) {
     return n < 10 ? '0' + n : String(n);
@@ -35,9 +37,9 @@
   function actorName() {
     try {
       var me = window.CampusData && CampusData.currentUser && CampusData.currentUser();
-      return me ? me.nickname : '游客';
+      return me ? me.nickname : 'Guest';
     } catch (e) {
-      return '游客';
+      return 'Guest';
     }
   }
 
@@ -109,7 +111,7 @@
   var nextMonth = document.getElementById('nextMonth');
 
   function renderCalendar(set, today, todayKey) {
-    calTitle.textContent = viewYear + ' 年 ' + (viewMonth + 1) + ' 月';
+    calTitle.textContent = MONTHS[viewMonth] + ' ' + viewYear;
     nextMonth.disabled = viewYear === today.getFullYear() && viewMonth === today.getMonth();
 
     calendar.replaceChildren();
@@ -151,12 +153,12 @@
       if (set[k]) {
         var mark = document.createElement('span');
         mark.className = 'e-cal-mark';
-        mark.textContent = '已签';
+        mark.textContent = 'Done';
         cell.appendChild(mark);
       } else if (k === todayKey) {
         var todayMark = document.createElement('span');
         todayMark.className = 'e-cal-mark';
-        todayMark.textContent = '今天';
+        todayMark.textContent = 'Today';
         cell.appendChild(todayMark);
       }
       calendar.appendChild(cell);
@@ -183,14 +185,13 @@
     document.getElementById('statMonth').textContent = String(monthCount);
     document.getElementById('statTotal').textContent = String(days.length);
 
-    whoEl.textContent = '当前记录归属：' + actorName() + (id === '_guest' ? '（未登录，记在本机游客名下）' : '');
-    todayText.textContent = '今天 ' + todayKey + (set[todayKey] ? ' · 已签到' : ' · 还未签到');
-    var weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-    document.getElementById('punchWeekday').textContent = weekdays[today.getDay()];
+    whoEl.textContent = 'Signed in as: ' + actorName() + (id === '_guest' ? ' (Not signed in, saved as Guest on this device)' : '');
+    todayText.textContent = 'Today ' + todayKey + (set[todayKey] ? ' · Checked in' : ' · Not checked in yet');
+    document.getElementById('punchWeekday').textContent = WEEKDAYS[today.getDay()];
     document.getElementById('punchDay').textContent = String(today.getDate());
-    document.getElementById('punchMonth').textContent = today.getFullYear() + ' 年 ' + (today.getMonth() + 1) + ' 月';
+    document.getElementById('punchMonth').textContent = MONTHS[today.getMonth()] + ' ' + today.getFullYear();
     checkinBtn.disabled = !!set[todayKey];
-    checkinBtn.textContent = set[todayKey] ? '今日已签到' : '今日签到';
+    checkinBtn.textContent = set[todayKey] ? 'Checked in today' : 'Check in today';
     msg.textContent = message || '';
     renderCalendar(set, today, todayKey);
   }
@@ -201,7 +202,7 @@
     var store = loadStore();
     var days = daysOf(store, id);
     if (days.indexOf(todayKey) !== -1) {
-      render('今天已经签到过了。');
+      render('You have already checked in today.');
       return;
     }
     days.push(todayKey);
@@ -209,22 +210,22 @@
     store.records[id] = days;
     try {
       saveStore(store);
-      render('签到成功，已记入 ' + todayKey + '。');
+      render('Checked in! Saved as ' + todayKey + '.');
     } catch (e) {
-      msg.textContent = '浏览器阻止了本地存储，记录无法保存。';
+      msg.textContent = 'Browser blocked local storage. Your check-in could not be saved.';
     }
   });
 
   resetBtn.addEventListener('click', function () {
-    if (!window.confirm('清空当前账号在本机的签到记录？不影响其他同学。')) return;
+    if (!window.confirm('Clear the check-in records for the current account on this device? Other accounts will not be affected.')) return;
     var id = actorId();
     var store = loadStore();
     delete store.records[id];
     try {
       saveStore(store);
-      render('当前账号的演示记录已清空。');
+      render('Records for this account have been cleared.');
     } catch (e) {
-      msg.textContent = '浏览器阻止了本地存储，无法清空。';
+      msg.textContent = 'Browser blocked local storage. Records could not be cleared.';
     }
   });
 

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>打卡 · 校园圈</title>
-  <meta name="description" content="每日签到、连续天数和月历。今日不可重复签到。">
+  <title>Check-In · Campus Circle</title>
+  <meta name="description" content="Daily check-in with streaks and a monthly calendar. One check-in per day.">
   <script src="js/e-theme.js"></script>
   <link rel="icon" href="assets/avatar-default.svg">
   <link rel="stylesheet" href="css/theme.css">
@@ -14,7 +14,7 @@
   <script defer src="js/e-checkin.js"></script>
 </head>
 <body>
-  <a class="sr-only" href="#main">跳到主要内容</a>
+  <a class="sr-only" href="#main">Skip to main content</a>
 
   <header class="site-header" id="siteHeader">
     <div class="container site-header__inner">
@@ -54,38 +54,38 @@
 
   <main id="main" class="page e-page">
     <div class="container container--narrow">
-      <h1>每日打卡</h1>
-      <p class="e-lead">一天签一次，连续天数按本机日历累计。未登录记在游客名下，登录后各账号分开。</p>
+      <h1>Daily Check-In</h1>
+      <p class="e-lead">Check in once a day. Streaks follow this device calendar. Guests are recorded as Guest; signed-in accounts are tracked separately.</p>
 
-      <section class="e-stat-grid" aria-label="签到统计">
+      <section class="e-stat-grid" aria-label="Check-in stats">
         <article class="card e-stat">
-          <div class="e-stat-label">连续签到</div>
-          <div class="e-stat-value"><span id="statStreak">0</span><small> 天</small></div>
+          <div class="e-stat-label">Current Streak</div>
+          <div class="e-stat-value"><span id="statStreak">0</span><small> days</small></div>
         </article>
         <article class="card e-stat">
-          <div class="e-stat-label">本月已签</div>
-          <div class="e-stat-value"><span id="statMonth">0</span><small> 天</small></div>
+          <div class="e-stat-label">This Month</div>
+          <div class="e-stat-value"><span id="statMonth">0</span><small> days</small></div>
         </article>
         <article class="card e-stat">
-          <div class="e-stat-label">累计签到</div>
-          <div class="e-stat-value"><span id="statTotal">0</span><small> 天</small></div>
+          <div class="e-stat-label">Total</div>
+          <div class="e-stat-value"><span id="statTotal">0</span><small> days</small></div>
         </article>
       </section>
 
       <section class="card" aria-labelledby="actionTitle">
         <div class="card__body e-punch">
           <div class="e-punch__date" aria-hidden="true">
-            <span id="punchWeekday" class="e-punch__weekday">星期</span>
+            <span id="punchWeekday" class="e-punch__weekday">Weekday</span>
             <span id="punchDay" class="e-punch__day">--</span>
-            <span id="punchMonth" class="e-punch__month">年月</span>
+            <span id="punchMonth" class="e-punch__month">Month</span>
           </div>
           <div>
-            <h2 id="actionTitle" class="card__title">今日签到</h2>
-            <p id="checkinWho" class="text-muted text-sm">当前记录归属：游客</p>
-            <p id="todayText" class="text-muted">今天：加载中…</p>
+            <h2 id="actionTitle" class="card__title">Today&apos;s Check-In</h2>
+            <p id="checkinWho" class="text-muted text-sm">Signed in as: Guest</p>
+            <p id="todayText" class="text-muted">Today: Loading…</p>
             <div class="e-checkin-action">
-              <button id="checkinBtn" class="btn btn--primary btn--lg" type="button">今日签到</button>
-              <button id="resetBtn" class="btn btn--ghost" type="button">清空本账号记录</button>
+              <button id="checkinBtn" class="btn btn--primary btn--lg" type="button">Check in today</button>
+              <button id="resetBtn" class="btn btn--ghost" type="button">Clear my records</button>
             </div>
             <p id="checkinMsg" class="e-msg" role="status" aria-live="polite"></p>
           </div>
@@ -95,17 +95,17 @@
       <section class="card mt-6" aria-labelledby="calTitle">
         <div class="card__body">
           <div class="e-cal-bar">
-            <span id="calTitle" class="e-cal-title">签到日历</span>
+            <span id="calTitle" class="e-cal-title">Check-In Calendar</span>
             <div class="e-cal-nav">
-              <button id="prevMonth" class="btn btn--secondary btn--sm" type="button">上个月</button>
-              <button id="nextMonth" class="btn btn--secondary btn--sm" type="button">下个月</button>
+              <button id="prevMonth" class="btn btn--secondary btn--sm" type="button">Previous month</button>
+              <button id="nextMonth" class="btn btn--secondary btn--sm" type="button">Next month</button>
             </div>
           </div>
-          <div id="calendar" class="e-calendar" aria-label="签到日历"></div>
+          <div id="calendar" class="e-calendar" aria-label="Check-in calendar"></div>
           <div class="e-legend">
-            <span><i></i> 未签到</span>
-            <span><i class="is-checked"></i> 已签到</span>
-            <span><i class="is-today"></i> 今天</span>
+            <span><i></i> Missed</span>
+            <span><i class="is-checked"></i> Checked in</span>
+            <span><i class="is-today"></i> Today</span>
           </div>
         </div>
       </section>

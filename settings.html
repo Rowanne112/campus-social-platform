@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>设置 · 校园圈</title>
-  <meta name="description" content="夜间模式一键切换，偏好保存在本机。">
+  <title>Settings · Campus Circle</title>
+  <meta name="description" content="One-click Night Mode. Your preference stays on this device.">
   <script src="js/e-theme.js"></script>
   <link rel="icon" href="assets/avatar-default.svg">
   <link rel="stylesheet" href="css/theme.css">
@@ -14,7 +14,7 @@
   <script defer src="js/e-settings.js"></script>
 </head>
 <body>
-  <a class="sr-only" href="#main">跳到主要内容</a>
+  <a class="sr-only" href="#main">Skip to main content</a>
 
   <header class="site-header" id="siteHeader">
     <div class="container site-header__inner">
@@ -54,32 +54,32 @@
 
   <main id="main" class="page e-page">
     <div class="container container--narrow">
-      <h1>设置</h1>
-      <p class="e-lead">夜间模式保存在这台设备上，刷新后仍然有效。</p>
+      <h1>Settings</h1>
+      <p class="e-lead">Night Mode is saved on this device and persists after refresh.</p>
 
       <section class="card" aria-labelledby="themeTitle">
         <div class="card__body">
           <div class="e-setting-row">
             <div class="e-setting-copy">
-              <h2 id="themeTitle">夜间模式</h2>
-              <p id="themeDesc" class="mb-0">当前为日间模式。打开开关后全站走暗色变量。</p>
+              <h2 id="themeTitle">Night Mode</h2>
+              <p id="themeDesc" class="mb-0">Day Mode is on. Turn the switch on for the dark theme.</p>
             </div>
-            <button id="themeSwitch" class="e-switch" type="button" role="switch" aria-checked="false" aria-label="切换夜间模式">
-              <span id="themeThumb" class="e-switch-thumb">日</span>
+            <button id="themeSwitch" class="e-switch" type="button" role="switch" aria-checked="false" aria-label="Toggle Night Mode">
+              <span id="themeThumb" class="e-switch-thumb">D</span>
             </button>
           </div>
           <div class="e-meta-line">
-            <span id="themeStatus" role="status" aria-live="polite">当前主题：日间</span>
-            <button id="resetTheme" class="btn btn--secondary btn--sm" type="button">恢复日间</button>
+            <span id="themeStatus" role="status" aria-live="polite">Current theme: Day</span>
+            <button id="resetTheme" class="btn btn--secondary btn--sm" type="button">Reset to Day</button>
           </div>
           <div class="e-previews">
             <button type="button" class="e-preview" id="previewLight" data-theme-choice="light">
-              <strong>日间</strong>
-              <span>浅底，适合教室投影</span>
+              <strong>Day</strong>
+              <span>Light background, good for classroom projection</span>
             </button>
             <button type="button" class="e-preview is-dark" id="previewDark" data-theme-choice="dark">
-              <strong>夜间</strong>
-              <span>深底，适合晚上刷动态</span>
+              <strong>Night</strong>
+              <span>Dark background, easy on the eyes at night</span>
             </button>
           </div>
         </div>
@@ -87,16 +87,16 @@
 
       <section class="card mt-6" aria-labelledby="storeTitle">
         <div class="card__body">
-          <h2 id="storeTitle" class="card__title">本机偏好</h2>
-          <p class="card__meta mb-4">外观和打卡只记在这台浏览器里，换设备不会带走。</p>
+          <h2 id="storeTitle" class="card__title">This Device</h2>
+          <p class="card__meta mb-4">Appearance and check-ins stay in this browser only and do not follow you to other devices.</p>
           <dl class="e-kv-grid">
             <div class="e-kv">
-              <dt>当前外观</dt>
-              <dd id="kvTheme">日间</dd>
+              <dt>Current appearance</dt>
+              <dd id="kvTheme">Day</dd>
             </div>
             <div class="e-kv">
-              <dt>打卡记录</dt>
-              <dd id="kvCheckin">尚未使用</dd>
+              <dt>Check-in records</dt>
+              <dd id="kvCheckin">Not used yet</dd>
             </div>
           </dl>
         </div>
