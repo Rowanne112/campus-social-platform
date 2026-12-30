@@ -96,14 +96,14 @@
     await test('默认头像和损坏头像使用文字后备，不显示破图', () => {
       profile();
       let portrait = root.querySelector('.d-profile .d-avatar');
-      assert(portrait?.textContent === '林', '默认头像应有文字后备');
+      assert(portrait?.textContent === 'L', '默认头像应有文字后备');
       const users = db.read('users');
       users.find(u => u.id === 'u1').avatar = 'https://example.invalid/portrait.png';
       db.save('users', users);
       mounted.render();
       portrait = root.querySelector('.d-profile .d-avatar');
       portrait.querySelector('img').dispatchEvent(new Event('error'));
-      assert(portrait.textContent === '林' && !portrait.querySelector('img'), '图片失败后没有显示文字后备');
+      assert(portrait.textContent === 'L' && !portrait.querySelector('img'), '图片失败后没有显示文字后备');
     });
     await test('storage 重绘保留粉丝名单及当前用户链接焦点', () => {
       profile();
