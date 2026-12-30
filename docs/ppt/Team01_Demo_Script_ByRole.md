@@ -12,19 +12,19 @@
 
 1. **全程英语**，不要夹中文词。中文只出现在这一页速查里。
 2. **录屏播放期间全场不说话**——视频自带旁白，你一开口就是双重叙述。
-3. **总时长锁 9:40**；最坏（语速掉到 130 wpm）9:52，最快（150 wpm）9:29。**10:00 是叫停线**，PPT 段只留 2:32，录屏 7:00 不可压缩。
+3. **总时长锁 9:41**；最坏（语速掉到 130 wpm）9:54，最快（150 wpm）9:30。**10:00 是叫停线**，PPT 段只留 2:33，录屏 7:00 不可压缩。
 
 ### 谁在什么时候开口
 
 | 时间轴 | 段 | 讲者 | 词数 | 时长 |
 |---|---|---|---|---|
-| 0:00–0:25 | Slide 1 | E(Liu Mingzhi) | 59 词 | 25 s |
-| 0:25–1:26 | Slide 2 | E(Liu Mingzhi) → A(Zou Wenbo) → E(Liu Mingzhi) → B(Wang Haoran) → E(Liu Mingzhi) → C(Peng Jianxin) → E(Liu Mingzhi) → D(Li Zewen) → E(Liu Mingzhi) | 141 词 | 60 s |
-| 1:26–2:04 | Slide 3 | E(Liu Mingzhi) → C(Peng Jianxin) → D(Li Zewen) → E(Liu Mingzhi) | 89 词 | 38 s |
-| 2:04–2:32 | Slide 4 | E(Liu Mingzhi) | 66 词 | 28 s |
-| 2:32–9:32 | 录屏 | 无人说话（按段由对应负责人走到台前） | 946 词 | 420 s |
-| 9:32–9:40 | 收尾 | E(Liu Mingzhi) | 18 词 | 8 s |
-| 9:40 起 | 提问 | 全员 | — | — |
+| 0:00–0:27 | Slide 1 | E(Liu Mingzhi) | 62 词 | 27 s |
+| 0:27–1:27 | Slide 2 | E(Liu Mingzhi) → A(Zou Wenbo) → E(Liu Mingzhi) → B(Wang Haoran) → E(Liu Mingzhi) → C(Peng Jianxin) → E(Liu Mingzhi) → D(Li Zewen) → E(Liu Mingzhi) | 141 词 | 60 s |
+| 1:27–2:05 | Slide 3 | E(Liu Mingzhi) → C(Peng Jianxin) → D(Li Zewen) → E(Liu Mingzhi) | 89 词 | 38 s |
+| 2:05–2:33 | Slide 4 | E(Liu Mingzhi) | 66 词 | 28 s |
+| 2:33–9:33 | 录屏 | 无人说话（按段由对应负责人走到台前） | 946 词 | 420 s |
+| 9:33–9:41 | 收尾 | E(Liu Mingzhi) | 18 词 | 8 s |
+| 9:41 起 | 提问 | 全员 | — | — |
 
 ### 角色分工速查
 
@@ -42,9 +42,9 @@
 
 | 老师要求 | 本方案 | 状态 |
 |---|---|---|
-| 演示时长 8–10 分钟，总时长 8–11 分钟 | PPT 2:32 + 录屏 7:00 + 收尾 0:08 = **9:40** | ✅ 落在 8–11 分窗口内，距 10 分叫停线余 0:20 |
+| 演示时长 8–10 分钟，总时长 8–11 分钟 | PPT 2:33 + 录屏 7:00 + 收尾 0:08 = **9:41** | ✅ 落在 8–11 分窗口内，距 10 分叫停线余 0:19 |
 | 3–4 张 PowerPoint 幻灯片 | **4 张**（封面 / 架构与分工 / 工程决策 / 演示路线图） | ✅ |
-| 幻灯片时长约 2–3 分钟 | 2:32（按实测 140 wpm 折算，区间 2:21–2:43） | ✅ |
+| 幻灯片时长约 2–3 分钟 | 2:33（按实测 140 wpm 折算，区间 2:22–2:44） | ✅ |
 | 随后进行网站现场演示，约 7–8 分钟 | 录屏 7:00 | ✅ 落在 7–8 分区间内 |
 | 网站演示可采用录屏 | 一镜到底录屏，无旁白停顿、无 mock 屏 | ✅ |
 | 全程必须使用英语 | PPT 底稿 100% 英文；录屏旁白 100% 英文 | ✅ |
@@ -54,15 +54,15 @@
 
 | # | 段 | 讲者 | 词数 | 时长 | 作用 |
 |---|---|---|---|---|---|
-| 1 | Slide 1 封面 | E | 59 | 0–25 s | 开场 + 项目一句话定位 |
-| 2 | Slide 2 架构与分工 | E 主持，A/B/C/D 各 1 句 | 141 | 25–86 s | 点名五个人，点到谁谁讲 |
-| 3 | Slide 3 工程决策 | E + C + D + E | 89 | 86–124 s | 三个取舍，各由决策人自己讲 |
-| 4 | Slide 4 演示路线图 | E | 66 | 124–152 s | 五段路线图 + 交接给录屏 |
+| 1 | Slide 1 封面 | E | 62 | 0–27 s | 开场 + 项目一句话定位 |
+| 2 | Slide 2 架构与分工 | E 主持，A/B/C/D 各 1 句 | 141 | 27–87 s | 点名五个人，点到谁谁讲 |
+| 3 | Slide 3 工程决策 | E + C + D + E | 89 | 87–125 s | 三个取舍，各由决策人自己讲 |
+| 4 | Slide 4 演示路线图 | E | 66 | 125–153 s | 五段路线图 + 交接给录屏 |
 | 5 | 录屏播放 | 无人说话 | 946 | 420 s | 一镜到底 7:00（实测） |
 | 6 | 收尾 | E | 18 | 8 s | 一句收尾 + 邀请提问 |
 
-**合计：1319 词 ≈ 9:40**（PPT 段 2:32 · 录屏 7:00 · 收尾 0:08）<br/>
-计时口径：140 wpm，来自上一版成片实测（637 词 / 269.7 s = 141.7 wpm）。录屏 7:00 是**定值**不随语速变，只有 PPT 与收尾随语速变：130 wpm → 9:52，150 wpm → 9:29。三种情况全部落在 10 分钟内，距叫停线最少 0:08。
+**合计：1322 词 ≈ 9:41**（PPT 段 2:33 · 录屏 7:00 · 收尾 0:08）<br/>
+计时口径：140 wpm，来自上一版成片实测（637 词 / 269.7 s = 141.7 wpm）。录屏 7:00 是**定值**不随语速变，只有 PPT 与收尾随语速变：130 wpm → 9:54，150 wpm → 9:30。三种情况全部落在 10 分钟内，距叫停线最少 0:06。
 
 ## 3 · PPT 逐页讲稿（按出场顺序）
 
@@ -70,11 +70,11 @@
 
 **观众看到**：项目名、一句话定位（模拟校园社交平台）、队名 Team01 / World Wide Web Working Wright、组长姓名、日期。这一页只做开场，不要念副标题。
 
-**讲者**：E　|　**词数**：59　|　**时长**：0:25（25 s）
+**讲者**：E　|　**词数**：62　|　**时长**：0:27（27 s）
 
 **逐字稿**（`[X]` 是角色标记，**不要念出来**）：
 
-> **[E]** Good morning. We are Team01, the World Wide Web Working Wright. Our project is Campus Circle, a campus social platform built for the Web Programming course. In the next three minutes: how we split the work, the three architecture decisions that shaped the codebase, and the trade-offs we had to make. Then the finished site, in a recorded walkthrough.
+> **[E]** Good morning. We are Team01, the World Wide Web Working Wright. Our project is Campus Circle, a campus social platform built for the Web Programming course. In the next two and a half minutes: how we split the work, the three architecture decisions that shaped the codebase, and the trade-offs we had to make. Then the finished site, in a recorded walkthrough.
 
 **交接**：→ 点下一页。各模块负责人准备好了吗？
 
@@ -218,7 +218,7 @@
 | 某位成员临时缺席 | PPT notes 已写成整页可由 E 独读，缺谁就由 E 代读那一句（Slide 2 的四句各 12–17 词） |
 | 老师提前提醒时间 | 立刻跳到 Slide 4 → 起视频。Slide 3 只需保留决策 2、3 两句 |
 | 视频里出现登录失败等意外 | 不要停、不要解释，视频本身是一镜到底；散场后 Q&A 再解释 |
-| 被叫停 | 已锁 9:40；即使语速掉到 130 wpm 也只有 9:52，天然在 10 分钟内 |
+| 被叫停 | 已锁 9:41；即使语速掉到 130 wpm 也只有 9:54，天然在 10 分钟内 |
 
 
 ## 8 · Q&A 备答
@@ -270,12 +270,12 @@ A. Move the data layer behind a small server so accounts are not bound to one br
 | 演示 PPT（4 页，含底稿） | Campus-Circle-Demo-4p-final.pptx | D:/wb/2026-12-27-20-57-36/Campus-Circle-Demo |
 | 本讲稿（可编辑） | Team01_Demo_Script_ByRole.md | D:/wb/2026-12-27-20-57-36/Campus-Circle-Demo |
 | 本讲稿（打印/投影） | Team01_Demo_Script_ByRole.pdf | D:/wb/2026-12-27-20-57-36/Campus-Circle-Demo |
-| 演示录屏（上台播放） | TEAM01-Campus-Circle-Demo-English.mp4 | （E: 盘 · 7:00 · 22.7 MB） |
+| 演示录屏（上台播放） | TEAM01-Campus-Circle-Demo-English.mp4 | 随 TEAM01_5W_Campus-Circle.zip · 7:00 · 22.7 MB |
 | 课程成片（语速校准用） | Web-成片-带BGM-字幕.mp4 | D:\HONOR Share\Documents\deepseek-harness\default-workspace\课程视频\Web |
 | 录屏旁白原文 | Campus-Circle-English (1).txt | D:\Wechat File\xwechat_files\wxid_sb9g07jt0te022_ccd5\msg\file\2026-12 |
-| 最终提交包（zip，74 个文件） | Team01_WebBasedProgramming_FinalProject.zip | D:\wb\2026-12-27-20-57-36\Submission |
+| 最终提交包（zip，76 个文件） | Team01_WebBasedProgramming_FinalProject.zip | D:\wb\2026-12-27-20-57-36\Submission |
 | 项目设计报告（终版，图文全英） | Team01_WebBasedProgramming_FinalProject.docx | D:\wb\2026-12-27-20-57-36\Submission\Team01_WebBasedProgramming_FinalProject\report |
-| 仓库 | github.com/Rowanne112/campus-social-platform | main = f8268ed |
+| 仓库 | github.com/Rowanne112/campus-social-platform | main（与提交包 code/ 逐字节一致） |
 
 
 > 现场机器打不开网站时，用仓库里的 `docs/screenshots/`（22 张，desktop + mobile）兜底。
@@ -286,9 +286,9 @@ A. Move the data layer behind a small server so accounts are not bound to one br
 | 项 | 值 | 依据 |
 |---|---|---|
 | 演讲速度基准 | 140 wpm | 课程成片 Web-成片-带BGM-字幕.mp4 实测：637 词 / 269.7 s = 141.7 wpm，取 140 保守值 |
-| PPT 段词数 | 355 词（不含收尾 18 词） | 由 PPT 底稿自动统计 |
-| PPT 段时长 | 2:32（140 wpm）/ 2:22（150 wpm） / 2:44（130 wpm） | 区间两端都落在 2–3 分钟内 |
+| PPT 段词数 | 358 词（不含收尾 18 词） | 由 PPT 底稿自动统计 |
+| PPT 段时长 | 2:33（140 wpm）/ 2:23（150 wpm） / 2:45（130 wpm） | 区间两端都落在 2–3 分钟内 |
 | 录屏时长 | 7:00 | 演示录屏实测 420 s（定值，不随语速变）；旁白 946 词 |
-| 总时长 | 9:40 | PPT + 录屏 + 收尾 |
-| 叫停余量 | 0:20 | 距 10:00 强制叫停线 |
+| 总时长 | 9:41 | PPT + 录屏 + 收尾 |
+| 叫停余量 | 0:19 | 距 10:00 强制叫停线 |
 | 与旁白的词汇重叠 | 3-gram 1 / 4-gram 0 / 5-gram 0 | 仅剩项目名 Campus Circle 本身，属必须念出项 |
