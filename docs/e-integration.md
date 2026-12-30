@@ -1,34 +1,62 @@
-# E 模块接入说明
+# Module E - Integration Notes
 
-本分支交付的是接上 main 地基后的创新亮点，**不是** 12-01 无 `theme.css` / `data.js` 时的独立演示版。
+Owner: Liu Mingzhi (team lead, Module E) - Team01 "World Wide Web Working Wright".
+This module delivers the innovation features on top of the shared `main` foundation
+(`css/theme.css` + `js/data.js`). It is **not** a standalone demo build.
 
-## 文件
+---
 
-| 文件 | 职责 |
+## Files
+
+| File | Responsibility |
 |---|---|
-| `search.html` + `js/e-search.js` | 用户 / 动态关键词搜索，支持 `?q=` |
-| `settings.html` + `js/e-settings.js` | 夜间模式开关与键值展示 |
-| `checkin.html` + `js/e-checkin.js` | 连续 / 累计 / 月历 / 今日不可重复 |
-| `js/e-theme.js` | 读写 `campus_theme`，写 `html[data-theme]` |
-| `js/e-data.js` | demo fallback only，不写 localStorage |
-| `js/e-ui.js` | 全站 header 昵称与菜单 |
-| `css/e-innovation.css` | 仅零件样式，颜色走 A 的变量 |
-| `docs/demo-script.md` | 演示顺序、测试账号、待联调项 |
+| `search.html` + `js/e-search.js` | Keyword search across users and posts, supports `?q=` |
+| `settings.html` + `js/e-settings.js` | Night-mode switch and key-value display |
+| `checkin.html` + `js/e-checkin.js` | Streak, monthly total, month calendar, one check-in per day |
+| `js/e-theme.js` | Reads/writes `campus_theme`, writes `html[data-theme]` |
+| `js/e-data.js` | Demo fallback only - never writes localStorage |
+| `js/e-ui.js` | Shared header nickname and menu for the whole site |
+| `css/e-innovation.css` | Component styles only - colours come from A's variables |
+| `docs/demo-script.md` | Running order, test accounts, fallbacks, timing |
 
-## 新增键（仅这两个）
+---
 
-- `campus_theme`：`'light'` / `'dark'`
-- `campus_checkin`：`{ version: 1, records: { "<userId>": ["YYYY-MM-DD"] } }`；未登录用 `_guest`
+## Storage keys added by E (exactly two)
 
-不改：`campus_users` / `campus_posts` / `campus_comments` / `campus_follows` / `campus_session`。
+- `campus_theme` - `'light'` / `'dark'`
+- `campus_checkin` - `{ version: 1, records: { "<userId>": ["YYYY-MM-DD"] } }`; guests use `_guest`
 
-## 给 A
+Untouched by E: `campus_users` / `campus_posts` / `campus_comments` / `campus_follows` /
+`campus_session`.
+
+---
+
+## For A
 
 ```html
 <script src="js/e-theme.js"></script>
 <link rel="stylesheet" href="css/theme.css">
 ```
 
-夜间模式 = 给 `<html>` 设置 `data-theme="dark"`。不要再做一套全站皮肤。
+Night mode = setting `data-theme="dark"` on `<html>`. Do not build a second site-wide skin.
 
-登录、注册、个人主页、用户管理已挂 `e-theme.js`，与搜索/设置/打卡共用 `campus_theme`。
+Sign-in, sign-up, profile and user management already load `e-theme.js`, so they share
+`campus_theme` with search, settings and check-in.
+
+---
+
+## For C
+
+Search reads `campus_users` / `campus_posts` / `campus_comments`. When they are empty it falls back
+to the in-memory seed in `js/e-data.js`, and that fallback never writes to localStorage.
+
+Seed data lives in `js/data.js`. Because it is written to localStorage on first run, E's seed
+strings are kept in `previousDemo` so that a browser holding the older Chinese seed is migrated to
+the English seed automatically on the next load.
+
+---
+
+## For B and D
+
+E never renames your keys. Check-in records are bucketed by `campus_session.userId`, so a signed-in
+student and a guest keep separate streaks.
