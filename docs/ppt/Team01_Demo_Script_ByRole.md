@@ -12,7 +12,7 @@
 
 1. **全程英语**，不要夹中文词。中文只出现在这一页速查里。
 2. **录屏播放期间全场不说话**——视频自带旁白，你一开口就是双重叙述。
-3. **总时长锁 9:25**；最坏（语速掉到 130 wpm）9:37，最快（150 wpm）9:14。**10:00 是叫停线**，PPT 段只留 2:32，录屏 6:45 不可压缩。
+3. **总时长锁 9:40**；最坏（语速掉到 130 wpm）9:52，最快（150 wpm）9:29。**10:00 是叫停线**，PPT 段只留 2:32，录屏 7:00 不可压缩。
 
 ### 谁在什么时候开口
 
@@ -22,9 +22,9 @@
 | 0:25–1:26 | Slide 2 | E(Liu Mingzhi) → A(Zou Wenbo) → E(Liu Mingzhi) → B(Wang Haoran) → E(Liu Mingzhi) → C(Peng Jianxin) → E(Liu Mingzhi) → D(Li Zewen) → E(Liu Mingzhi) | 141 词 | 60 s |
 | 1:26–2:04 | Slide 3 | E(Liu Mingzhi) → C(Peng Jianxin) → D(Li Zewen) → E(Liu Mingzhi) | 89 词 | 38 s |
 | 2:04–2:32 | Slide 4 | E(Liu Mingzhi) | 66 词 | 28 s |
-| 2:32–9:17 | 录屏 | 无人说话（按段由对应负责人走到台前） | 946 词 | 405 s |
-| 9:17–9:25 | 收尾 | E(Liu Mingzhi) | 18 词 | 8 s |
-| 9:25 起 | 提问 | 全员 | — | — |
+| 2:32–9:32 | 录屏 | 无人说话（按段由对应负责人走到台前） | 946 词 | 420 s |
+| 9:32–9:40 | 收尾 | E(Liu Mingzhi) | 18 词 | 8 s |
+| 9:40 起 | 提问 | 全员 | — | — |
 
 ### 角色分工速查
 
@@ -42,10 +42,10 @@
 
 | 老师要求 | 本方案 | 状态 |
 |---|---|---|
-| 演示时长 8–10 分钟，总时长 8–11 分钟 | PPT 2:32 + 录屏 6:45 + 收尾 0:08 = **9:25** | ✅ 落在 8–11 分窗口内，距 10 分叫停线余 0:35 |
+| 演示时长 8–10 分钟，总时长 8–11 分钟 | PPT 2:32 + 录屏 7:00 + 收尾 0:08 = **9:40** | ✅ 落在 8–11 分窗口内，距 10 分叫停线余 0:20 |
 | 3–4 张 PowerPoint 幻灯片 | **4 张**（封面 / 架构与分工 / 工程决策 / 演示路线图） | ✅ |
 | 幻灯片时长约 2–3 分钟 | 2:32（按实测 140 wpm 折算，区间 2:21–2:43） | ✅ |
-| 随后进行网站现场演示，约 7–8 分钟 | 录屏 6:45 | ✅ 落在 7–8 分区间内 |
+| 随后进行网站现场演示，约 7–8 分钟 | 录屏 7:00 | ✅ 落在 7–8 分区间内 |
 | 网站演示可采用录屏 | 一镜到底录屏，无旁白停顿、无 mock 屏 | ✅ |
 | 全程必须使用英语 | PPT 底稿 100% 英文；录屏旁白 100% 英文 | ✅ |
 
@@ -58,11 +58,11 @@
 | 2 | Slide 2 架构与分工 | E 主持，A/B/C/D 各 1 句 | 141 | 25–86 s | 点名五个人，点到谁谁讲 |
 | 3 | Slide 3 工程决策 | E + C + D + E | 89 | 86–124 s | 三个取舍，各由决策人自己讲 |
 | 4 | Slide 4 演示路线图 | E | 66 | 124–152 s | 五段路线图 + 交接给录屏 |
-| 5 | 录屏播放 | 无人说话 | 946 | 405 s | 一镜到底 6 分 45 秒 |
+| 5 | 录屏播放 | 无人说话 | 946 | 420 s | 一镜到底 7:00（实测） |
 | 6 | 收尾 | E | 18 | 8 s | 一句收尾 + 邀请提问 |
 
-**合计：1319 词 ≈ 9:25**（PPT 段 2:32 · 录屏 6:45 · 收尾 0:08）<br/>
-计时口径：140 wpm，来自上一版成片实测（637 词 / 269.7 s = 141.7 wpm）。录屏 6:45 是**定值**不随语速变，只有 PPT 与收尾随语速变：130 wpm → 9:37，150 wpm → 9:14。三种情况全部落在 10 分钟内，距叫停线最少 0:23。
+**合计：1319 词 ≈ 9:40**（PPT 段 2:32 · 录屏 7:00 · 收尾 0:08）<br/>
+计时口径：140 wpm，来自上一版成片实测（637 词 / 269.7 s = 141.7 wpm）。录屏 7:00 是**定值**不随语速变，只有 PPT 与收尾随语速变：130 wpm → 9:52，150 wpm → 9:29。三种情况全部落在 10 分钟内，距叫停线最少 0:08。
 
 ## 3 · PPT 逐页讲稿（按出场顺序）
 
@@ -115,7 +115,7 @@
 
 ### Slide 4 · Live Walkthrough — One Recorded Tour, Five Segments
 
-**观众看到**：五段路线图（Guest Browse / Account & Profile / Post & Interact / Follow & Privacy / Search·Theme·Check-In）+ 三张说明卡 + NEXT 条（写明录屏 6 分 45 秒、一镜到底、之后接受提问）。这一页讲完就起视频。
+**观众看到**：五段路线图（Guest Browse / Account & Profile / Post & Interact / Follow & Privacy / Search·Theme·Check-In）+ 三张说明卡 + NEXT 条（写明录屏 7 分 00 秒、一镜到底、之后接受提问）。这一页讲完就起视频。
 
 **讲者**：E　|　**词数**：66　|　**时长**：0:28（28 s）
 
@@ -133,32 +133,32 @@
 
 ## 4 · 录屏段角色对照表（P01–P22）
 
-录屏总长 6:45，旁白 946 词。下面的时间窗是**按词数比例推算的估算值**（误差 ±10 s），用于现场心理预期与站位，**不要当成精确时码去卡**。
+录屏总长 7:00，旁白 946 词。下面的时间窗是**按词数比例推算的估算值**（误差 ±10 s），用于现场心理预期与站位，**不要当成精确时码去卡**。
 
 | 段 | 估算时间窗 | 词数 | 归属 | 画面内容 |
 |---|---|---|---|---|
-| P01 | 0:00–0:18 | 42 | E Liu Mingzhi | 项目开场，引入 Maya 一条故事线 |
-| P02 | 0:18–0:38 | 46 | A Zou Wenbo | 访客浏览公共信息流；未登录点赞被要求登录 |
-| P03 | 0:38–0:57 | 45 | A Zou Wenbo | 两种筛选：Photos 只看带图帖，topic 聚合同话题 |
-| P04 | 0:57–1:15 | 42 | B Wang Haoran | 注册：10 位学号、昵称、简介、兴趣标签 |
-| P05 | 1:15–1:34 | 44 | B Wang Haoran | 设密码、明文回显、生成找回码 |
-| P06 | 1:34–1:52 | 43 | B Wang Haoran | 登录；Remember Me 记住本机 / 共享电脑不勾选 |
-| P07 | 1:52–2:10 | 42 | B Wang Haoran | 编辑资料：改简介、加兴趣、保存后回显 |
-| P08 | 2:10–2:29 | 45 | C Peng Jianxin | 打开 New Post，写标题、选 topic |
-| P09 | 2:29–2:48 | 44 | C Peng Jianxin | 可见性选择（Friends Only / Only Me / Public）+ 配图预览 |
-| P10 | 2:48–3:07 | 43 | C Peng Jianxin | 发布后进入详情页；点赞 heart 变形、计数 +1 |
-| P11 | 3:07–3:26 | 45 | C Peng Jianxin | 发表评论；刷新后留言与点赞数仍在 |
-| P12 | 3:26–3:44 | 43 | C Peng Jianxin | 回到信息流切换「全部 / 我的」两种模式 |
-| P13 | 3:44–4:02 | 41 | D Li Zewen | Following 里打开同学资料 |
-| P14 | 4:02–4:21 | 44 | D Li Zewen | 点关注：按钮即时变化、粉丝数 +1 |
-| P15 | 4:21–4:40 | 45 | D Li Zewen | All Posts 与 Following 两个信息流的差别 |
-| P16 | 4:40–4:59 | 44 | E Liu Mingzhi | Discover 按话题搜索（sports / badminton） |
-| P17 | 4:59–5:19 | 46 | E Liu Mingzhi | 按姓名搜索（Lin Xiaoman），结果分「人」与「帖」 |
-| P18 | 5:19–5:38 | 45 | E Liu Mingzhi | 设置里切换夜间模式，刷新后仍然保留 |
-| P19 | 5:38–5:57 | 46 | E Liu Mingzhi | 每日签到：连续天数、日历标记、一天只计一次 |
-| P20 | 5:57–6:18 | 47 | B Wang Haoran | 切换到管理员账号，进入用户管理 |
-| P21 | 6:18–6:36 | 43 | B Wang Haoran | 封禁一个账号 → 状态变化 → 解封恢复 |
-| P22 | 6:36–6:45 | 21 | E Liu Mingzhi | 收尾 |
+| P01 | 0:00–0:19 | 42 | E Liu Mingzhi | 项目开场，引入 Maya 一条故事线 |
+| P02 | 0:19–0:39 | 46 | A Zou Wenbo | 访客浏览公共信息流；未登录点赞被要求登录 |
+| P03 | 0:39–0:59 | 45 | A Zou Wenbo | 两种筛选：Photos 只看带图帖，topic 聚合同话题 |
+| P04 | 0:59–1:18 | 42 | B Wang Haoran | 注册：10 位学号、昵称、简介、兴趣标签 |
+| P05 | 1:18–1:37 | 44 | B Wang Haoran | 设密码、明文回显、生成找回码 |
+| P06 | 1:37–1:56 | 43 | B Wang Haoran | 登录；Remember Me 记住本机 / 共享电脑不勾选 |
+| P07 | 1:56–2:15 | 42 | B Wang Haoran | 编辑资料：改简介、加兴趣、保存后回显 |
+| P08 | 2:15–2:35 | 45 | C Peng Jianxin | 打开 New Post，写标题、选 topic |
+| P09 | 2:35–2:54 | 44 | C Peng Jianxin | 可见性选择（Friends Only / Only Me / Public）+ 配图预览 |
+| P10 | 2:54–3:14 | 43 | C Peng Jianxin | 发布后进入详情页；点赞 heart 变形、计数 +1 |
+| P11 | 3:14–3:34 | 45 | C Peng Jianxin | 发表评论；刷新后留言与点赞数仍在 |
+| P12 | 3:34–3:53 | 43 | C Peng Jianxin | 回到信息流切换「全部 / 我的」两种模式 |
+| P13 | 3:53–4:11 | 41 | D Li Zewen | Following 里打开同学资料 |
+| P14 | 4:11–4:30 | 44 | D Li Zewen | 点关注：按钮即时变化、粉丝数 +1 |
+| P15 | 4:30–4:50 | 45 | D Li Zewen | All Posts 与 Following 两个信息流的差别 |
+| P16 | 4:50–5:10 | 44 | E Liu Mingzhi | Discover 按话题搜索（sports / badminton） |
+| P17 | 5:10–5:30 | 46 | E Liu Mingzhi | 按姓名搜索（Lin Xiaoman），结果分「人」与「帖」 |
+| P18 | 5:30–5:50 | 45 | E Liu Mingzhi | 设置里切换夜间模式，刷新后仍然保留 |
+| P19 | 5:50–6:11 | 46 | E Liu Mingzhi | 每日签到：连续天数、日历标记、一天只计一次 |
+| P20 | 6:11–6:32 | 47 | B Wang Haoran | 切换到管理员账号，进入用户管理 |
+| P21 | 6:32–6:51 | 43 | B Wang Haoran | 封禁一个账号 → 状态变化 → 解封恢复 |
+| P22 | 6:51–7:00 | 21 | E Liu Mingzhi | 收尾 |
 
 
 ## 5 · 三栏分工：PPT 讲什么 / 录屏讲什么 / 谁讲
@@ -218,7 +218,7 @@
 | 某位成员临时缺席 | PPT notes 已写成整页可由 E 独读，缺谁就由 E 代读那一句（Slide 2 的四句各 12–17 词） |
 | 老师提前提醒时间 | 立刻跳到 Slide 4 → 起视频。Slide 3 只需保留决策 2、3 两句 |
 | 视频里出现登录失败等意外 | 不要停、不要解释，视频本身是一镜到底；散场后 Q&A 再解释 |
-| 被叫停 | 已锁 9:25；即使语速掉到 130 wpm 也只有 9:37，天然在 10 分钟内 |
+| 被叫停 | 已锁 9:40；即使语速掉到 130 wpm 也只有 9:52，天然在 10 分钟内 |
 
 
 ## 8 · Q&A 备答
@@ -270,24 +270,25 @@ A. Move the data layer behind a small server so accounts are not bound to one br
 | 演示 PPT（4 页，含底稿） | Campus-Circle-Demo-4p-final.pptx | D:/wb/2026-12-27-20-57-36/Campus-Circle-Demo |
 | 本讲稿（可编辑） | Team01_Demo_Script_ByRole.md | D:/wb/2026-12-27-20-57-36/Campus-Circle-Demo |
 | 本讲稿（打印/投影） | Team01_Demo_Script_ByRole.pdf | D:/wb/2026-12-27-20-57-36/Campus-Circle-Demo |
-| 最终提交包（zip，74 个文件） | Team01_WebBasedProgramming_FinalProject.zip | D:/wb/2026-12-27-20-57-36/Submission |
-| 项目设计报告（终版，图文全英） | Team01_WebBasedProgramming_FinalProject.docx | D:/wb/2026-12-27-20-57-36/Submission/Team01_WebBasedProgramming_FinalProject/report |
-| 录屏成片 | Web-成片-带BGM-字幕.mp4 | D:\HONOR Share\Documents\deepseek-harness\default-workspace\课程视频\Web |
+| 演示录屏（上台播放） | TEAM01-Campus-Circle-Demo-English.mp4 | （E: 盘 · 7:00 · 22.7 MB） |
+| 课程成片（语速校准用） | Web-成片-带BGM-字幕.mp4 | D:\HONOR Share\Documents\deepseek-harness\default-workspace\课程视频\Web |
 | 录屏旁白原文 | Campus-Circle-English (1).txt | D:\Wechat File\xwechat_files\wxid_sb9g07jt0te022_ccd5\msg\file\2026-12 |
-| 仓库 | github.com/Rowanne112/campus-social-platform | main = 622ef15 |
+| 最终提交包（zip，74 个文件） | Team01_WebBasedProgramming_FinalProject.zip | D:\wb\2026-12-27-20-57-36\Submission |
+| 项目设计报告（终版，图文全英） | Team01_WebBasedProgramming_FinalProject.docx | D:\wb\2026-12-27-20-57-36\Submission\Team01_WebBasedProgramming_FinalProject\report |
+| 仓库 | github.com/Rowanne112/campus-social-platform | main = f8268ed |
+
 
 > 现场机器打不开网站时，用仓库里的 `docs/screenshots/`（22 张，desktop + mobile）兜底。
 > 这批图已全部重拍成**英文界面且已登录**，另附 `python shot_web.py` 可随时复现。
-
 
 ## 附录 B · 计时口径与量化依据
 
 | 项 | 值 | 依据 |
 |---|---|---|
-| 演讲速度基准 | 140 wpm | 上一版成片实测：637 词 / 269.7 s = 141.7 wpm，取 140 保守值 |
+| 演讲速度基准 | 140 wpm | 课程成片 Web-成片-带BGM-字幕.mp4 实测：637 词 / 269.7 s = 141.7 wpm，取 140 保守值 |
 | PPT 段词数 | 355 词（不含收尾 18 词） | 由 PPT 底稿自动统计 |
 | PPT 段时长 | 2:32（140 wpm）/ 2:22（150 wpm） / 2:44（130 wpm） | 区间两端都落在 2–3 分钟内 |
-| 录屏时长 | 6:45 | 成片实测；旁白 946 词 |
-| 总时长 | 9:25 | PPT + 录屏 + 收尾 |
-| 叫停余量 | 0:35 | 距 10:00 强制叫停线 |
+| 录屏时长 | 7:00 | 演示录屏实测 420 s（定值，不随语速变）；旁白 946 词 |
+| 总时长 | 9:40 | PPT + 录屏 + 收尾 |
+| 叫停余量 | 0:20 | 距 10:00 强制叫停线 |
 | 与旁白的词汇重叠 | 3-gram 1 / 4-gram 0 / 5-gram 0 | 仅剩项目名 Campus Circle 本身，属必须念出项 |
