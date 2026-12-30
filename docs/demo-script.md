@@ -1,90 +1,159 @@
-# 演示脚本（E · 创新亮点）
+# Demo Script - Campus Circle (Team01)
 
-> 负责人：刘名芝（组长 E） · 队名：五 w 匠队 / World Wide Web Working Wright  
-> 状态：**E 三个页面已接 main 的 `css/theme.css` + `js/data.js`，不是 12-01 的独立演示版。**  
-> 全站联调尚未完成：`index.html`（A）以及 C 的 `feed.html` / `compose.html` / `post-detail.html` 远端仍可能 404。卡住时用文末备用截图位，不要现场假装首页已通。
+> Owner: Liu Mingzhi (team lead, Module E) - Team01 "World Wide Web Working Wright"
+> Baseline: `main` @ `7d95a07`. All five modules (A-E) are merged into one `main`, and the whole
+> site is English: 12 pages with `lang="en"` and **0 visible Chinese characters**.
 
-**不要双击 html（`file://`）**：各页 localStorage 不通，登录哈希也可能失败。在仓库根目录开静态服务：
+---
+
+## 0. Before the demo - non-negotiable
+
+**Do not double-click any `.html` file (`file://`).** localStorage does not carry across pages there,
+and `crypto.subtle` needs a secure context, so sign-in and password hashing will fail.
 
 ```bash
 python -m http.server 4173
 ```
 
-然后访问 `http://127.0.0.1:4173/search.html`（不要用 `npx serve`，它会把 `.html` 吃掉导致 404）。
+Then open `http://127.0.0.1:4173/index.html`.
+Do **not** use `npx serve` - it swallows `.html` and returns 404.
+
+Thirty-second pre-flight check (must print `non-English pages: none`):
+
+```bash
+python - <<'PY'
+import re, glob
+bad = []
+for f in sorted(glob.glob('*.html')):
+    s = open(f, encoding='utf-8').read()
+    lang = re.search(r'<html[^>]*lang="([^"]*)"', s)
+    body = re.sub(r'<!--.*?-->', '', s, flags=re.S)
+    body = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', '', body, flags=re.S)
+    zh = len(re.findall(r'[\u4e00-\u9fff]', re.sub(r'<[^>]+>', ' ', body)))
+    if not lang or lang.group(1) != 'en' or zh:
+        bad.append((f, lang.group(1) if lang else '-', zh))
+print('non-English pages:', bad if bad else 'none')
+PY
+```
 
 ---
 
-## 一、打开顺序
+## 1. Running order - what to click, in order
 
-| 步 | 页面 | 谁的模块 | 预期 | 若 404 |
+| # | Page | Owner | What to show | Notes |
 |---|---|---|---|---|
-| 1 | `login.html` | B，已合入 main | 能登录种子账号 | — |
-| 2 | `search.html` | E | 用户/动态可搜，有 C 种子时数据源显示 localStorage | — |
-| 3 | `settings.html` | E | 一键夜间，刷新保持 | — |
-| 4 | `checkin.html` | E | 签到、连续/累计、月历、今日不可重复 | — |
-| 5 | `profile.html` | B | 登录后看自己的资料和历史动态 | — |
-| 6 | `index.html` | 联调骨架（接 C 的 `posts.js`） | 公开动态流、话题筛选 | A 可替换视觉 |
-| 7 | `compose.html` / `post-detail.html` | 联调骨架（接 C 的 JS） | 发帖、点赞、评论 | C 可替换版式 |
-| 8 | `user.html` | 联调骨架 | 关注列表 / `?id=` 他人主页 | D 可替换 |
+| 1 | `login.html` | B | Sign in with a seeded account | see section 2 |
+| 2 | `search.html` | E | Search users and posts, live data-source line | E |
+| 3 | `settings.html` | E | Night mode, survives a refresh | E |
+| 4 | `checkin.html` | E | Check-in, streak, month calendar, one per day | E |
+| 5 | `profile.html` | B | Own profile and own posts | |
+| 6 | `index.html` | A | Public feed, topic filter | |
+| 7 | `compose.html` / `post-detail.html` | C | Publish, like, comment | |
+| 8 | `user.html` | D | Follow / unfollow, follower counts, following-only feed | |
 
-首页、发帖、详情、关注已用现有 JS 接成可点击骨架；A/C/D 可用自己的版式替换，不要改 `campus_*` 键名。
+> Earlier drafts of this file warned that `index.html`, `feed.html`, `compose.html` and
+> `post-detail.html` might still 404 on `main`. **That is no longer true** - all four are merged and
+> working. Do not use that excuse on stage; if a page does fail, fall back to section 4.
 
 ---
 
-## 二、两个测试账号
+## 2. The demo accounts
 
-种子来自 C 的 `js/data.js`。密码均为 `Campus2026!`（`pwdHash` 为该明文的 SHA-256）。忘记密码时恢复码均为 `Campus-recover-2026`（仅教学种子；本地若是更早的种子、没有恢复码，清掉 `campus_users` 后刷新即可）。
+Seeded by C in `js/data.js`. Password for every account is `Campus2026!` (stored only as its SHA-256
+hash). Recovery code for every account is `Campus-recover-2026` (teaching seed only).
 
-| 角色 | 学号 | 昵称 | 说明 |
+| Role | Student ID | Nickname | What they posted |
 |---|---|---|---|
-| 账号 1 | `2026000001` | 林小满 | 发过「荔园」校园随拍；与彭坚鑫互关 |
-| 账号 2 | `2026000002` | 彭坚鑫 | 发过「自习桌」学习日常 |
+| Account 1 | `2026000001` | Lin Xiaoman | `p1`, `p5` - campus photos |
+| Account 2 | `2026000002` | Peng Jianxin | `p2`, `p7` - study notes |
+| Admin | `2026000005` | Campus Circle Admin | `p9` - welcome post |
 
-管理员备选：学号 `2026000005`，昵称「校园圈管理员」，同密码，用于 B 的 `admin-users.html`。
-
-登录路径：打开 `login.html` → 填学号和密码 → 进入 `profile.html`。
-
----
-
-## 三、推荐讲解路径（能点的先点）
-
-1. **登录** 林小满（`2026000001` / `Campus2026!`）。
-2. **发现**：打开 `search.html`，确认顶部数据源为「正在使用校园圈里的同学和动态」。
-   - 点快捷词「荔园」→ 命中林小满的动态。
-   - 点「林小满」→ 同学卡片 + 其动态。
-   - 点「自习」→ 彭坚鑫的动态。
-   - 也可直接打开 `search.html?q=校园随拍`。
-3. **夜间**：`settings.html` 拨开关，或点顶栏「夜/日」。再开 `search.html`、`checkin.html`，配色应保持；刷新仍在。
-4. **打卡**：`checkin.html` 点「今日签到」→ 连续 1 天、月历今天格「已签」、按钮变「今日已签到」且不可再点。刷新后仍在。
-5. **发帖 → 点赞 → 关注**：
-   - 发帖：`compose.html`（需先登录）。
-   - 点赞/评论：首页卡片或 `post-detail.html?id=p1`。
-   - 关注：`user.html?id=u2`（林小满看彭坚鑫）。
-   - 点赞：待 `post-detail.html` / `feed.html`。种子帖 `p1` 已被 u3、u4 点赞，搜索卡片上能看到赞数。
-   - 关注：待 `user.html`。种子里 u1↔u2 互关，u3 关注 u1；好友可见帖 `p5` 仅互关双方能在搜索里看到。
+`u1` and `u2` follow each other; `u3` follows `u1`. Post `p5` is `friends`-only, so it is visible
+**only** to mutual followers - that is the cleanest way to demonstrate the privacy rule.
 
 ---
 
-## 四、卡住时备用截图位
+## 3. Recommended walkthrough
 
-演示现场若 A/C/D 页面 404，切到本仓库 `docs/screenshots/`（可先空着，彩排时补）：
+1. **Sign in.** `login.html`, student ID `2026000001`, password `Campus2026!`. You land on
+   `profile.html`. The admin console for the admin account is `admin-users.html`.
+2. **Discover (E).** Open `search.html`.
+   - The line under the search box reads **"Showing people and posts from Campus Circle"** - that is
+     the live-data indicator. A fallback would read "Demo data (not saved locally)".
+   - Click the shortcut **Liyuan** -> hits Lin Xiaoman's post `p1`.
+   - Click **Lin Xiaoman** -> student card plus that person's posts.
+   - Click **Study** -> Peng Jianxin's posts.
+   - Or open `search.html?q=CampusPhotos` directly.
+   - Search results never include a banned author's posts (fixed in this release).
+3. **Night mode (E).** `settings.html`, flip the switch. The header button reads
+   "Switch to dark mode" / "Switch to light mode". Re-open `search.html` and `checkin.html` - the
+   theme follows across pages. Refresh: it stays.
+4. **Check-in (E).** `checkin.html`. Click **Check in today** -> the button becomes
+   **Checked in today** and can no longer be clicked; today's cell in the month grid is marked
+   **Done**; the line under the calendar reads `Today YYYY-MM-DD · Checked in`. `Current Streak` and
+   `This Month` update. Refresh: still signed in for the day.
+5. **Publish -> like -> follow.**
+   - Publish: `compose.html` (sign in first).
+   - Like / comment: a card on the home feed, or `post-detail.html?id=p1`.
+   - Follow: `user.html?id=u2` while signed in as Lin Xiaoman.
+   - `p5` is friends-only, so a non-mutual follower searching for it gets nothing back.
 
-| 文件名 | 拍什么 |
+---
+
+## 4. Fallback screenshots
+
+If a page fails to load on the classroom machine, switch to the pre-captured images in
+`docs/screenshots/` - desktop and mobile for 11 pages.
+
+| Situation | File |
 |---|---|
-| `home-feed.png` | A 首页动态流（待 A） |
-| `compose-publish.png` | C 发布页填好正文后的状态（待 C html） |
-| `post-like.png` | 点赞后的动态卡片（待 C html） |
-| `follow-user.png` | D 他人主页关注按钮（待 D） |
-| `search-liyuan.png` | E 搜索「荔园」命中结果（本模块可先拍） |
-| `theme-dark.png` | E 设置页夜间模式（本模块可先拍） |
-| `checkin-today.png` | E 签到后的月历（本模块可先拍） |
+| Home feed | `index-desktop.png` |
+| Sign-in page | `login-desktop.png` |
+| Search results | `search-desktop.png` |
+| Night mode | `settings-desktop.png` |
+| Check-in calendar | `checkin-desktop.png` |
+| Publish form | `compose-desktop.png` |
+| Post detail | `post-detail-desktop.png` |
+| Another user's page | `user-desktop.png` |
+| Profile | `profile-desktop.png` |
+| User management | `admin-users-desktop.png` |
 
-不要用独立演示版的旧截图冒充全站联调。
+Never present an old screenshot as if it were the live site.
 
 ---
 
-## 五、给其他成员的一句话
+## 5. Notes for the other members
 
-- **A**：每个页面 `<head>` 加 `<script src="js/e-theme.js"></script>`（放在 `css/theme.css` 前）。公共 header 的 `#themeToggle` 会被自动绑定。换色已由你的 `[data-theme="dark"]` 变量完成。
-- **C**：搜索只读 `campus_users` / `campus_posts` / `campus_comments`，空数组时才 fallback，fallback 不写库。
-- **B/D**：E 不改你们的键名；签到按 `campus_session.userId` 分桶。
+- **A** - every page loads `js/e-theme.js` in `<head>` before `css/theme.css`. The shared header's
+  `#themeToggle` is bound automatically. Colours come from the `[data-theme="dark"]` variables; do
+  not build a second site-wide skin.
+- **C** - search reads `campus_users` / `campus_posts` / `campus_comments` only. It falls back to an
+  in-memory seed when they are empty, and the fallback never writes to localStorage.
+- **B / D** - E never renames your keys. Check-in is bucketed by `campus_session.userId`.
+
+---
+
+## 6. Timing for the stage
+
+| Segment | Duration |
+|---|---|
+| PPT, 8 slides, 642 spoken words | 4:17 @150 wpm / **4:36 @140** / 4:56 @130 wpm |
+| Recorded demo playback (no live narration) | 4:30 |
+| **Total** | **9:06 / 9:25 / 9:45** |
+
+The hard stop is 10:00. Full per-slide, per-speaker timing and an emergency cut list live in
+`Team01_Demo_RunSheet.md` (the team's own copy, outside this repository).
+
+---
+
+## 7. Current status of this module
+
+| Area | State |
+|---|---|
+| `search.html` / `settings.html` / `checkin.html` | English, `lang="en"`, 0 visible Chinese |
+| `js/e-search.js` / `e-checkin.js` / `e-settings.js` | 0 Chinese string literals |
+| `js/e-theme.js` / `js/e-ui.js` | Chinese kept only as an unreachable fallback branch |
+| Banned-author leak in search | Fixed - results are filtered by author status |
+| Date formatting | `en-US` everywhere |
+| Seed data | English; old Chinese cached seed is migrated automatically on load |
+| Storage keys added by E | `campus_theme`, `campus_checkin` only |
