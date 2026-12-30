@@ -56,18 +56,18 @@ test('following persists once and unfollow removes the relationship', async () =
 
 test('guests cannot follow', async () => {
   const { social, db } = setup(null);
-  await assert.rejects(async () => social.setFollowing('u1', true), /登录/);
+  await assert.rejects(async () => social.setFollowing('u1', true), /Sign in/i);
   assert.equal(db.read('follows').length, 3);
 });
 
 test('self, unknown, and banned targets cannot be followed', async () => {
   const { social, db } = setup();
-  await assert.rejects(async () => social.setFollowing('u2', true), /自己/);
-  await assert.rejects(async () => social.setFollowing('missing', true), /用户/);
+  await assert.rejects(async () => social.setFollowing('u2', true), /yourself/i);
+  await assert.rejects(async () => social.setFollowing('missing', true), /user/i);
   const users = db.read('users');
   users.find(u => u.id === 'u4').status = 'banned';
   db.save('users', users);
-  await assert.rejects(async () => social.setFollowing('u4', true), /用户/);
+  await assert.rejects(async () => social.setFollowing('u4', true), /user/i);
   assert.equal(social.user('u4'), null);
 });
 
@@ -79,7 +79,7 @@ test('the current session is checked on each operation', async () => {
   const users = db.read('users');
   users.find(u => u.id === 'u3').status = 'banned';
   db.save('users', users);
-  await assert.rejects(async () => social.setFollowing('u1', false), /登录/);
+  await assert.rejects(async () => social.setFollowing('u1', false), /Sign in/i);
 });
 
 test('duplicate, self, deleted and banned edges do not inflate counts', () => {
@@ -205,6 +205,37 @@ test('a queued follow rechecks the requesting identity after acquiring its lock'
   await Promise.resolve();
   db.save('session', { userId: 'u3' });
   release();
-  await assert.rejects(pending, /身份/);
+  await assert.rejects(pending, /account/i);
   assert.ok(!db.read('follows').some(f => f.followeeId === 'u4'));
+});
+
+test('directory counts distinct active users with nonempty string IDs', () => {
+  const { db, social } = setup();
+  const users = db.read('users');
+  db.save('users', [...users, users[1], { status: 'active' }, { id: ' ', status: 'active' }]);
+  assert.deepEqual(plain(social.people()).map(p => p.id), ['u1','u2','u3','u4','u5']);
+  assert.equal(social.counts('u1').followers, 2);
+});
+
+test('invalid follow intent cannot silently remove a connection', async () => {
+  const { social } = setup();
+  await assert.rejects(social.setFollowing('u1', undefined), /boolean/i);
+  assert.equal(social.isFollowing('u1'), true);
+});
+
+test('corrupt storage cannot be overwritten by a new follow', async () => {
+  const { social, memory } = setup();
+  for (const raw of ['[', '{}']) {
+    memory.set('campus_follows', raw);
+    await assert.rejects(social.setFollowing('u4', true), /read/i);
+    assert.equal(memory.get('campus_follows'), raw);
+  }
+});
+
+test('damaged posts and relationships still use shared visibility and normalization', () => {
+  const { social, db } = setup();
+  db.save('follows', [...db.read('follows'), null]);
+  db.save('posts', [null, { authorId:'u1', visibility:'public' },
+    { id:'x', authorId:'u1', visibility:'friends', images:null }]);
+  assert.deepEqual(plain(social.feed('following')).map(p => [p.id,p.images]), [['x',[]]]);
 });

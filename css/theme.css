@@ -19,6 +19,8 @@
            document.documentElement.dataset.theme = 'dark';   // 开
            document.documentElement.dataset.theme = 'light';  // 关（或 delete 该属性）
      · 只改本文件即全局生效，所以本文件由 A / 组长统一改，其他成员请勿直接改动。
+     · 全站文案：页面可见文字与无障碍文本（aria-label / title / placeholder / alt）一律英文；
+       代码注释一律中文。公共 header / footer 片段见 partials/ 目录。
      · 断点（媒体查询里无法用 var，故用字面量，改动请同步改注释）：
            手机  ≤ 599px     平板 600–899px     桌面 900–1199px     大屏 ≥ 1200px
    ========================================================================== */

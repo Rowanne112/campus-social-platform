@@ -124,7 +124,14 @@ window.CampusData = (() => {
   };
   const read = (name) => {
     try {
-      const raw = localStorage.getItem(keys[name]);
+      let raw = localStorage.getItem(keys[name]);
+      if (
+        raw === null &&
+        name === 'session' &&
+        typeof sessionStorage !== 'undefined'
+      ) {
+        raw = sessionStorage.getItem(keys.session);
+      }
       if (raw === null) return name === 'session' ? null : [];
       const value = JSON.parse(raw);
       if (name === 'session')

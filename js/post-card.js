@@ -20,8 +20,8 @@ window.CampusPosts = (() => {
   }
   function author(id) {
     return (
-      db.read('users').find((user) => user.id === id) || {
-        nickname: '校园用户',
+      db.read('users').find((user) => user?.id === id) || {
+        nickname: 'Campus user',
       }
     );
   }
@@ -29,7 +29,7 @@ window.CampusPosts = (() => {
     const span = el(
       'span',
       'post-avatar',
-      Array.from(user.nickname || '我')[0],
+      Array.from(user.nickname || '?')[0],
     );
     if (safeImage(user.avatar) && user.avatar !== 'assets/avatar-default.svg') {
       const img = el('img');
@@ -43,7 +43,7 @@ window.CampusPosts = (() => {
     const time = el(
       'time',
       'muted',
-      new Date(value).toLocaleString('zh-CN', {
+      new Date(value).toLocaleString('en-GB', {
         year: 'numeric',
         month: '2-digit',
         day: '2-digit',
@@ -56,19 +56,19 @@ window.CampusPosts = (() => {
     return time;
   }
   const detail = (id) => 'post-detail.html?id=' + encodeURIComponent(id);
-  const scope = { public: '公开', friends: '好友可见', private: '仅自己' };
+  const scope = { public: 'Public', friends: 'Friends only', private: 'Only me' };
   function change(id, operation) {
     const me = db.currentUser();
-    if (!me) throw Error('请先登录后再互动。');
+    if (!me) throw Error('Sign in to interact with posts.');
     const posts = db.read('posts');
-    const post = posts.find((p) => p.id === id);
-    if (!post || !db.visiblePosts().some((p) => p.id === id))
-      throw Error('这条动态已无法访问。');
+    const post = posts.find((p) => p?.id === id);
+    if (!post || !db.visiblePosts().some((p) => p?.id === id))
+      throw Error('This post is no longer available.');
     operation({ me, post, posts });
   }
   function errorText(error) {
     return error.name === 'QuotaExceededError'
-      ? '本地存储空间不足，请缩小图片后重试。'
+      ? 'Browser storage is full. Free up space and try again.'
       : error.message;
   }
   function card(post, full = false) {
@@ -103,7 +103,7 @@ window.CampusPosts = (() => {
     for (const src of post.images.filter(safeImage)) {
       const img = el('img');
       img.src = src;
-      img.alt = by.nickname + '分享的动态配图';
+      img.alt = 'Image shared by ' + by.nickname;
       if (full) {
         gallery.append(img);
       } else {
@@ -113,7 +113,7 @@ window.CampusPosts = (() => {
         gallery.append(link);
       }
       img.addEventListener('error', () =>
-        img.replaceWith(el('p', 'muted', '图片暂时无法加载')),
+        img.replaceWith(el('p', 'muted', 'Image unavailable')),
       );
     }
     if (gallery.childElementCount) box.append(gallery);
@@ -123,7 +123,7 @@ window.CampusPosts = (() => {
     const like = el(
       'button',
       'action like',
-      (liked ? '♥ ' : '♡ ') + '点赞 ' + post.likes.length,
+      (liked ? '♥ Liked ' : '♡ Like ') + post.likes.length,
     );
     like.type = 'button';
     like.setAttribute('aria-pressed', String(liked));
@@ -132,9 +132,10 @@ window.CampusPosts = (() => {
     like.onclick = () => {
       try {
         change(post.id, ({ me, post, posts }) => {
-          post.likes = post.likes.includes(me.id)
-            ? post.likes.filter((id) => id !== me.id)
-            : [...post.likes, me.id];
+          const likes = Array.isArray(post.likes) ? post.likes : [];
+          post.likes = likes.includes(me.id)
+            ? likes.filter((id) => id !== me.id)
+            : [...likes, me.id];
           db.save('posts', posts);
           const fresh = card(post, full);
           box.replaceWith(fresh);
@@ -146,25 +147,25 @@ window.CampusPosts = (() => {
     };
     const count = db
       .read('comments')
-      .filter((c) => c.postId === post.id).length;
-    const replies = el('a', 'action', '评论 ' + count);
+      .filter((c) => c?.postId === post.id).length;
+    const replies = el('a', 'action', count + (count === 1 ? ' comment' : ' comments'));
     replies.href = (full ? '' : detail(post.id)) + '#comments';
     actions.append(like, replies);
-    if (me?.id === post.authorId) {
-      const remove = el('button', 'action', '删除');
+    if (me && me.id === post.authorId) {
+      const remove = el('button', 'action', 'Delete');
       remove.type = 'button';
       remove.onclick = () => {
-        if (!confirm('删除这条动态及其全部评论？')) return;
+        if (!confirm('Delete this post and all its comments?')) return;
         try {
           change(post.id, ({ me, post, posts }) => {
-            if (me.id !== post.authorId) throw Error('只能删除自己的动态。');
+            if (me.id !== post.authorId) throw Error('You can only delete your own posts.');
             db.save(
               'posts',
-              posts.filter((p) => p.id !== post.id),
+              posts.filter((p) => p?.id !== post.id),
             );
             db.save(
               'comments',
-              db.read('comments').filter((c) => c.postId !== post.id),
+              db.read('comments').filter((c) => c?.postId !== post.id),
             );
           });
           box.remove();
@@ -176,7 +177,7 @@ window.CampusPosts = (() => {
       actions.append(remove);
     }
     if (!full) {
-      const open = el('a', 'detail-link', '查看全文 →');
+      const open = el('a', 'detail-link', 'View post →');
       open.href = detail(post.id);
       actions.append(open);
     }

@@ -68,7 +68,7 @@
       db.save('session', { userId: 'u3' });
       stale.click();
       assert(db.read('follows').some(f => f.followerId === 'u3' && f.followeeId === 'u1'), '旧按钮取消了新账号的关注');
-      assert(notice.textContent.includes('身份'), '应提示身份变化后重新操作');
+      assert(notice.textContent.includes('account'), '应提示身份变化后重新操作');
     });
     await test('重复的旧关注按钮保持关注意图，不会反向取关', async () => {
       db.save('follows', []);
@@ -77,20 +77,20 @@
       // 模拟同一账号另一页先写入，storage 尚未重绘当前旧按钮。
       db.save('follows', [{ followerId: 'u2', followeeId: 'u1', createTime: '2026-12-01T00:00:00Z' }]);
       stale.click();
-      await until(() => notice.textContent.includes('已关注'));
+      await until(() => notice.textContent.includes('Following'));
       assert(CampusSocial.isFollowing('u1'), '关注意图被错误反转');
     });
     await test('关注与取关同时更新粉丝数、可见动态和焦点', async () => {
       profile();
       follow().focus();
       follow().click();
-      await until(() => root.querySelector('[aria-label="粉丝 1"]'));
-      assert(root.querySelector('[aria-label="粉丝 1"]'), '粉丝数未减少');
+      await until(() => root.querySelector('[aria-label="Followers 1"]'));
+      assert(root.querySelector('[aria-label="Followers 1"]'), '粉丝数未减少');
       assert(root.querySelectorAll('.d-post').length === 1, '好友动态没有隐藏');
       assert(document.activeElement === follow(), '关注按钮丢失焦点');
       follow().click();
-      await until(() => root.querySelector('[aria-label="粉丝 2"]'));
-      assert(root.querySelector('[aria-label="粉丝 2"]'), '粉丝数未恢复');
+      await until(() => root.querySelector('[aria-label="Followers 2"]'));
+      assert(root.querySelector('[aria-label="Followers 2"]'), '粉丝数未恢复');
       assert(root.querySelectorAll('.d-post').length === 2, '互关动态未恢复');
     });
     await test('默认头像和损坏头像使用文字后备，不显示破图', () => {
@@ -107,24 +107,24 @@
     });
     await test('storage 重绘保留粉丝名单及当前用户链接焦点', () => {
       profile();
-      root.querySelector('[aria-label="粉丝 2"]').click();
+      root.querySelector('[aria-label="Followers 2"]').click();
       const identity = root.querySelector('a[href="user.html?id=u3"]');
       identity.focus();
       window.dispatchEvent(new StorageEvent('storage', { key: db.keys.follows }));
-      assert(root.querySelector('h2').textContent === 'TA 的粉丝', '名单视图丢失');
+      assert(root.querySelector('h2').textContent === 'Followers', '名单视图丢失');
       assert(document.activeElement.getAttribute('href') === 'user.html?id=u3', '名单链接焦点丢失');
     });
     await test('两种 feed、跨页关系更新和动态按钮焦点', () => {
       feed();
       assert(root.querySelectorAll('.d-post').length === 9, '全站动态数量错误');
-      [...root.querySelectorAll('.d-tab')].find(b => b.textContent === '关注动态').click();
+      [...root.querySelectorAll('.d-tab')].find(b => b.textContent === 'Following').click();
       assert(root.querySelectorAll('.d-post').length === 2, '关注动态数量错误');
       const like = root.querySelector('.like');
       like.focus();
       db.save('follows', [...db.read('follows'), { followerId: 'u2', followeeId: 'u3', createTime: '2026-12-01T00:00:00Z' }]);
       window.dispatchEvent(new StorageEvent('storage', { key: db.keys.follows }));
       assert(root.querySelectorAll('.d-post').length === 4, '跨页关注未刷新');
-      assert(root.querySelector('.d-tab[aria-pressed="true"]').textContent === '关注动态', '关注视图丢失');
+      assert(root.querySelector('.d-tab[aria-pressed="true"]').textContent === 'Following', '关注视图丢失');
       assert(document.activeElement === root.querySelector('.like'), '动态按钮焦点丢失');
     });
     await test('无关注空态和游客关注流分别给出正确入口', () => {
@@ -139,7 +139,7 @@
     await test('无效用户不会回退到当前账号', () => {
       history.replaceState(null, '', '?id=missing');
       profile();
-      assert(root.textContent.includes('不可访问'), '无效用户未显示错误');
+      assert(root.textContent.includes('unavailable'), '无效用户未显示错误');
       assert(!root.querySelector('.d-profile'), '无效用户回退到了账号主页');
     });
     await test('用户 HTML 当成文字显示，不创建可执行元素', () => {
@@ -173,6 +173,95 @@
         assert(tag.scrollWidth <= tag.clientWidth + 1, '标签文字被横向裁切');
         assert(rect.height > parseFloat(getComputedStyle(tag).lineHeight) * 2, '长标签没有完整换行');
       }
+    });
+    await test('A malformed interests field cannot hide the profile', () => {
+      const users = db.read('users');
+      users[0].tags = 'invalid';
+      db.save('users', users);
+      profile();
+      assert(root.querySelector('.d-profile'), 'Profile did not render');
+    });
+    await test('The selected list survives refresh and switching back to posts', () => {
+      profile();
+      root.querySelector('[data-focus="stat:following"]').click();
+      assert(new URL(location.href).searchParams.get('view') === 'following', 'Missing list URL');
+      mounted.destroy();
+      profile();
+      assert(root.querySelector('.d-person'), 'List was lost on reload');
+      root.querySelector('[data-focus="back-posts"]').click();
+      assert(!new URL(location.href).searchParams.has('view'), 'Stale list URL');
+    });
+    await test('A stale like cannot vote as the next account', () => {
+      profile();
+      const before = JSON.stringify(db.read('posts'));
+      db.save('session', { userId: 'u4' });
+      root.querySelector('.like').click();
+      assert(JSON.stringify(db.read('posts')) === before, 'Changed another account’s likes');
+    });
+    await test('An outdated Like button cannot undo a like from another tab', () => {
+      profile();
+      const posts = db.read('posts');
+      posts.find(post => post.id === 'p1').likes.push('u2');
+      db.save('posts', posts);
+      root.querySelector('.like').click();
+      assert(db.read('posts').find(post => post.id === 'p1').likes.includes('u2'), 'Stale like reversed the vote');
+      assert(root.querySelector('.like').getAttribute('aria-pressed') === 'true', 'Vote was not refreshed');
+    });
+    // Exercise the real entry points. A standalone mount cannot catch a missing toolbar binding.
+    async function withPage(url, ready, check) {
+      const frame = document.createElement('iframe');
+      frame.hidden = true;
+      frame.src = url;
+      document.body.append(frame);
+      try {
+        await until(() => frame.contentDocument?.querySelector(ready));
+        await check(frame.contentDocument);
+      } finally {
+        frame.remove();
+      }
+    }
+    for (const url of ['index.html', 'feed.html']) {
+      await test(url + ' switches the real stream and retains the author link after a like', async () => {
+        await withPage(url, '#stream .like', async doc => {
+          const ids = () => Array.from(doc.querySelectorAll('#stream [data-post-id]'), n => n.dataset.postId);
+          assert(ids().length === 9, 'Expected nine visible posts');
+          doc.querySelector('[data-mode="following"]').click();
+          assert(ids().join(',') === 'p1,p5', 'Incorrect following feed');
+          doc.querySelector('.like').click();
+          await until(() => doc.querySelector('.like[aria-pressed="true"]'));
+          assert(doc.querySelector('#stream .d-author-link')?.getAttribute('href') === 'user.html?id=u1', 'Missing profile link');
+          doc.querySelector('[data-mode="all"]').click();
+          assert(ids().length === 9, 'All posts did not return');
+        });
+      });
+    }
+    await test('Damaged comment storage remains intact on submit', async () => {
+      localStorage.setItem(db.keys.comments, '[');
+      await withPage('post-detail.html?id=p1', '#article .like', async doc => {
+        const input = doc.querySelector('#reply');
+        input.value = 'Keep my draft';
+        doc.querySelector('#reply-form').requestSubmit();
+        await until(() => !input.disabled);
+        assert(input.value === 'Keep my draft', 'Draft lost');
+        assert(localStorage.getItem(db.keys.comments) === '[', 'Damaged storage overwritten');
+      });
+    });
+    await test('Comments are saved once and the next account cannot see a previous draft', async () => {
+      await withPage('post-detail.html?id=p1', '#article .like', async doc => {
+        const input = doc.querySelector('#reply');
+        input.value = '   ';
+        doc.querySelector('#reply-form').requestSubmit();
+        assert(db.read('comments').length === 2, 'Blank comment was stored');
+        input.value = 'One comment';
+        doc.querySelector('#reply-form').requestSubmit();
+        await until(() => doc.querySelector('#reply-count').textContent === '3');
+        assert(db.read('comments').at(-1).userId === 'u2', 'Wrong comment author');
+        input.value = 'Private draft';
+        db.save('session', { userId: 'u3' });
+        await until(() => input.value === '');
+        const stamp = doc.querySelector('.reply time');
+        assert(stamp.previousSibling.textContent.trim() === '·', 'Missing author and time separator');
+      });
     });
   } finally {
     mounted?.destroy();

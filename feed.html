@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus feed · Campus Circle</title>
+    <script src="js/e-theme.js"></script>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/posts.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <script defer src="js/data.js"></script>
+    <script defer src="js/post-card.js"></script>
+    <script defer src="js/posts.js"></script>
+    <script defer src="js/layout.js"></script>
+    <script defer src="js/e-ui.js"></script>
+  </head>
+  <body data-page="feed">
+  <a class="sr-only" href="#main">Skip to main content</a>
+
+  <header class="site-header" data-shared-header>
+    <div class="container site-header__inner">
+      <a href="index.html">Home</a>
+      <a href="feed.html">Post Feed</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container feed-layout" id="feed" aria-labelledby="feedTitle">
+      <div class="feed-main">
+        <div class="feed-head">
+          <div>
+            <p class="home-eyebrow">Live from campus</p>
+            <h1 class="feed-head__title" id="feedTitle">Campus feed</h1>
+          </div>
+          <!-- 身份与日期由 posts.js 写入；首屏先给英文占位 -->
+          <p class="feed-meta">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span id="identity">Guest browsing</span>
+            <span aria-hidden="true">·</span>
+            <span id="today"></span>
+          </p>
+        </div>
+
+        <!-- 筛选按钮：data-mode 三个值 all / photo / mine 由 posts.js 读取 -->
+        <div class="feed-toolbar" role="group" aria-label="Feed filters">
+          <button class="btn btn--ghost btn--sm" type="button" data-mode="all" aria-pressed="true">All posts</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-mode="photo" aria-pressed="false">With photos</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-mode="mine" aria-pressed="false">My posts</button>
+        </div>
+
+        <div id="active-topic"></div>
+        <section id="stream" aria-label="Posts"></section>
+      </div>
+
+      <aside class="feed-side" aria-label="Sidebar">
+        <section class="card card--side" aria-labelledby="topicsTitle">
+          <h2 class="card__title" id="topicsTitle">Trending topics</h2>
+          <p class="feed-side__hint">Choose a hashtag to filter the feed.</p>
+          <div id="topics"></div>
+        </section>
+
+        <a class="btn btn--primary btn--block" href="compose.html">New Post</a>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__bottom"><p>Campus Circle · Shenzhen University social platform</p></div>
+  </footer>
+</body>
+</html>

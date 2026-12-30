@@ -1,67 +1,102 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>注册 · 校园圈</title>
+  <meta name="description" content="Create your Campus Circle student account to share campus life and connect with classmates.">
+  <title>Sign Up · Campus Circle</title>
   <script src="js/e-theme.js"></script>
   <link rel="icon" href="assets/avatar-default.svg">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/user.css">
   <script defer src="js/data.js"></script>
-  <script defer src="js/user.js"></script>
+  <script defer src="js/layout.js"></script>
   <script defer src="js/e-ui.js"></script>
+  <script defer src="js/user.js"></script>
 </head>
 <body>
-  <a class="sr-only" href="#main">跳到主要内容</a>
-  <header class="site-header" id="siteHeader">
+  <a class="sr-only" href="#main">Skip to main content</a>
+  <header class="site-header" data-shared-header>
     <div class="container site-header__inner">
-      <a class="site-brand" href="index.html" aria-label="校园圈，返回首页">
-        <span class="site-brand__mark" aria-hidden="true">W</span>
-        <span class="site-brand__text">校园圈<small>Campus Social</small></span>
-      </a>
-      <nav class="site-nav" id="siteNav" aria-label="主导航">
-        <a class="site-nav__link" href="search.html">发现</a>
-        <a class="site-nav__link" href="checkin.html">打卡</a>
-        <a class="site-nav__link" href="profile.html">个人主页</a>
-        <a class="site-nav__link" href="settings.html">设置</a>
-      </nav>
-      <div class="site-header__actions">
-        <nav aria-label="用户导航" id="user-nav"></nav>
-        <button class="btn-icon" id="themeToggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
-          <svg data-icon="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
-          <svg data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        </button>
-      </div>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航菜单" aria-controls="siteNav" aria-expanded="false">
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-        <span class="nav-toggle__bar" aria-hidden="true"></span>
-      </button>
+      <a href="index.html">Home</a>
+      <a href="login.html">Sign In</a>
     </div>
   </header>
   <main id="main" class="container user-main" data-page="register">
     <section class="card card__body">
-      <h1>注册校园圈账号</h1>
+      <h1>Create your Campus Circle account</h1>
+      <p class="text-muted text-sm">Register with your 10-digit student ID to post updates and connect on campus.</p>
       <form id="register">
         <div class="fields">
-          <label>学号<input name="sid" type="text" inputmode="numeric" autocomplete="username" required maxlength="20"></label>
-          <label>密码（至少 8 位，含字母和数字）<input name="password" type="password" required autocomplete="new-password"></label>
+          <label>Student ID<input name="sid" type="text" inputmode="numeric" autocomplete="username" required maxlength="20" placeholder="10-digit student ID"></label>
+          <label>Password (8+ chars with letters and numbers)
+            <span class="password-field">
+              <input name="password" type="password" required autocomplete="new-password" placeholder="At least 8 characters">
+              <button type="button" class="btn btn--secondary btn--sm" data-toggle-password="password" aria-pressed="false">Show</button>
+            </span>
+          </label>
         </div>
         <div class="fields">
-          <label>昵称<input name="nickname" type="text" required maxlength="32"></label>
-          <label>头像链接<input name="avatar" type="url" placeholder="https://…（可选）"></label>
+          <label>Nickname<input name="nickname" type="text" required maxlength="32" placeholder="Display name"></label>
+          <label>Avatar URL<input name="avatar" type="url" placeholder="https://... (optional)"></label>
         </div>
-        <label>个人简介<textarea name="bio" rows="2" maxlength="300"></textarea></label>
-        <label>兴趣标签<input name="tags" type="text" placeholder="用逗号或顿号分隔" maxlength="120"></label>
-        <button class="btn btn--primary">注册</button>
+        <div class="avatar-upload">
+          <img class="avatar-preview" id="avatar-preview" src="assets/avatar-default.svg" alt="Avatar preview">
+          <label class="avatar-upload__field">Or upload an avatar image (optional)
+            <input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+        </div>
+        <label>Bio<textarea name="bio" rows="2" maxlength="300" placeholder="Tell classmates a little about yourself"></textarea></label>
+        <label>Interest tags<input name="tags" type="text" placeholder="Separated by commas, e.g. Photography, Study, Sports" maxlength="120"></label>
+        <button class="btn btn--primary" type="submit">Sign Up</button>
       </form>
-      <a href="login.html">已有账号，前往登录</a>
+      <div class="actions">
+        <a href="login.html">Already have an account? Sign in</a>
+      </div>
     </section>
-    <p id="notice" role="status" aria-live="polite"></p>
+    <div id="notice" role="status" aria-live="polite"></div>
   </main>
   <footer class="site-footer">
-    <div class="container">五 w 匠队 · 校园生活交友平台</div>
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="site-brand" href="index.html" aria-label="Campus Circle — campus social platform, back to Home">
+          <span class="site-brand__mark" aria-hidden="true">W</span>
+          <span class="site-brand__text">
+            Campus Circle
+            <small>Campus Social</small>
+          </span>
+        </a>
+        <p class="site-footer__desc">
+          Built by World Wide Web Working Wright (Team 5W).<br>
+          A course project for Web-Based Programming at Shenzhen University —
+          a space for sharing and making friends on campus.
+        </p>
+      </div>
+      <nav class="site-footer__col" aria-label="Site navigation">
+        <h2 class="site-footer__title">Explore</h2>
+        <a href="index.html">Home Feed</a>
+        <a href="search.html">Discover / Search</a>
+        <a href="compose.html">New Post</a>
+        <a href="user.html">Following</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="Account navigation">
+        <h2 class="site-footer__title">My Account</h2>
+        <a href="profile.html">Profile</a>
+        <a href="settings.html">Settings</a>
+        <a href="login.html">Log In</a>
+        <a href="register.html">Sign Up</a>
+      </nav>
+      <nav class="site-footer__col" aria-label="Campus tools">
+        <h2 class="site-footer__title">More</h2>
+        <a href="feed.html">Post Feed</a>
+        <a href="checkin.html">Daily Check-in</a>
+        <a href="admin-users.html">User Management</a>
+      </nav>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>© 2026 Team 5W · Course project demo — all data stays in your browser</p>
+      <p>HTML5 + CSS3 + Vanilla JS · No frameworks · UTF-8</p>
+    </div>
   </footer>
 </body>
 </html>
